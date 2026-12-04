@@ -1,0 +1,311 @@
+import React from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { Bell, BellOff } from 'lucide-react';
+import { useOSStore, setOSState } from '../../store/useOSStore';
+import { StatusBar } from './StatusBar';
+import { DynamicIsland } from './DynamicIsland';
+import { LockScreen } from './LockScreen';
+import { ControlCenter } from './ControlCenter';
+import { AppSwitcher } from './AppSwitcher';
+import { Spotlight } from './Spotlight';
+import { HomeIndicator } from './HomeIndicator';
+import { IOSKeyboard } from './IOSKeyboard';
+import { HomeScreen } from './HomeScreen';
+import { NotificationCenter } from '../notifications/NotificationCenter';
+import { NotificationBanner } from '../notifications/NotificationBanner';
+import { ToastBanner } from './ToastBanner';
+import { FolderModal } from './FolderModal';
+import { WidgetGallery } from '../widgets/WidgetGallery';
+import { getWallpaperById } from '../../data/wallpapers';
+
+interface DeviceFrameProps {
+  children: React.ReactNode;
+}
+
+// Natural titanium reads as a brushed horizontal sweep with a soft vertical
+// falloff, not the flat zinc gradient a phone case would have.
+const TITANIUM_BAND = [
+  'linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 22%, rgba(0,0,0,0.28) 100%)',
+  'linear-gradient(96deg, rgba(226,222,216,0.95) 0%, rgba(150,146,140,1) 9%, rgba(196,192,186,1) 20%, rgba(112,109,105,1) 34%, rgba(178,174,168,1) 48%, rgba(96,93,89,1) 62%, rgba(168,164,158,1) 78%, rgba(120,117,113,1) 90%, rgba(214,210,204,0.96) 100%)'
+].join(', ');
+
+const TITANIUM_BUTTON =
+  'linear-gradient(180deg, rgba(232,228,222,0.95) 0%, rgba(158,154,148,1) 45%, rgba(104,101,97,1) 100%)';
+
+const SIDE_BUTTON_SHADOW =
+  'inset 0 1px 0 rgba(255,255,255,0.45), inset 0 -1px 0 rgba(0,0,0,0.35), 2px 2px 5px rgba(0,0,0,0.55)';
+
+type SideHud = 'volume' | 'silent' | null;
+
+export const DeviceFrame: React.FC<DeviceFrameProps> = ({ children }) => {
+  const {
+    isLocked,
+    toggleLock,
+    brightness,
+    activeApp,
+    wallpaperId,
+    perspectiveZoom,
+    flashlight,
+    flashlightLevel,
+    reduceMotion,
+    volume,
+    setVolume,
+    silentMode,
+    toggleSilentMode
+  } = useOSStore();
+
+  const viewportRef = React.useRef<HTMLDivElement | null>(null);
+  const [sideHud, setSideHud] = React.useState<SideHud>(null);
+  const hudTimer = React.useRef<number | null>(null);
+
+  // Hardware buttons have no screen of their own, so iOS answers every press
+  // with an on-screen HUD. One transient slot serves both volume and ringer.
+  const flashHud = React.useCallback((kind: Exclude<SideHud, null>, ms: number) => {
+    setSideHud(kind);
+    if (hudTimer.current) window.clearTimeout(hudTimer.current);
+    hudTimer.current = window.setTimeout(() => setSideHud(null), ms);
+  }, []);
+
+  React.useEffect(() => () => {
+    if (hudTimer.current) window.clearTimeout(hudTimer.current);
+  }, []);
+
+  const bumpVolume = (delta: number) => {
+    setVolume(volume + delta);
+    flashHud('volume', 1100);
+  };
+
+  const pressActionButton = () => {
+    toggleSilentMode();
+    flashHud('silent', 1500);
+  };
+
+  // Reduce Motion has a single source of truth: the store flag. It seeds from
+  // the host's own preference on first run, and keeps tracking that preference
+  // whenever the host changes it mid-visit.
+  React.useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => setOSState({ reduceMotion: query.matches });
+    query.addEventListener?.('change', sync);
+    return () => query.removeEventListener?.('change', sync);
+  }, []);
+
+  // The device viewport clips its content with overflow-hidden, but such an
+  // element is still a scroll container. Any inner scrollIntoView()/focus()
+  // could therefore scroll it and shift the whole iOS UI (broken home screen
+  // layout after using an app). Keep it pinned to the origin.
+  React.useEffect(() => {
+    const el = viewportRef.current;
+    if (!el) return;
+    const reset = () => {
+      if (el.scrollTop !== 0) el.scrollTop = 0;
+      if (el.scrollLeft !== 0) el.scrollLeft = 0;
+    };
+    reset();
+    const raf = requestAnimationFrame(reset);
+    const timer = window.setTimeout(reset, 450);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
+    };
+  }, [activeApp, isLocked]);
+
+  const wallpaper = getWallpaperById(wallpaperId);
+
+  return (
+    <div className={`iphone-shell${reduceMotion ? ' ios-reduce-motion' : ''} relative h-[100dvh] min-h-0 w-full flex items-center justify-center p-0 sm:p-4 md:p-6 bg-neutral-950 font-sans antialiased overflow-hidden`}>
+      <div className="absolute inset-0 bg-radial from-neutral-900 via-black to-black opacity-90 pointer-events-none" />
+
+      {/* The torch lives on the back of the device, so a browser cannot light
+          the room. What it can do is spill that light onto the desk behind the
+          phone — the layer sits under the frame, so the glow only reads around
+          the hardware, exactly where a real torch would bleed. */}
+      {flashlight && (
+        <div
+          data-torch-spill="true"
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: `radial-gradient(48% 38% at 50% 14%, rgba(255,240,190,${(0.08 + flashlightLevel * 0.07).toFixed(3)}) 0%, rgba(255,240,190,0.03) 45%, rgba(255,240,190,0) 72%)`,
+            transition: 'background 180ms ease-out'
+          }}
+        />
+      )}
+
+      {/* Hardware stack: band → bezel → screen. The buttons live on the outer
+          wrapper, because the band clips its own overflow and a button that
+          protrudes past it would simply disappear. */}
+      <div className="iphone-frame relative w-full max-w-[430px] h-[100dvh] min-h-0 sm:h-[860px] sm:max-h-[96dvh]">
+        <div
+          className="relative w-full h-full flex flex-col overflow-hidden p-0 sm:p-[3px] sm:rounded-[54px]"
+          style={{
+            background: TITANIUM_BAND,
+            boxShadow:
+              '0 25px 60px -15px rgba(0,0,0,0.9), inset 0 0 0 1px rgba(255,255,255,0.22), inset 0 0 0 2px rgba(0,0,0,0.28)'
+          }}
+        >
+          <div className="relative flex-1 min-h-0 w-full flex flex-col bg-black sm:rounded-[51px] sm:p-[9px]">
+            <div
+              ref={viewportRef}
+              className="ios-device-viewport relative flex-1 min-h-0 w-full sm:rounded-[42px] overflow-hidden flex flex-col bg-black text-white"
+              style={{ touchAction: 'pan-y' }}
+            >
+              {/* Wallpaper sits on its own layer so home-screen paging can slide it
+                  with parallax (--ios-home-parallax) without touching the 700ms
+                  wallpaper cross-fade on the inner element. */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 pointer-events-none"
+                style={{ transform: 'translate3d(var(--ios-home-parallax, 0px), 0, 0)' }}
+              >
+                <div
+                  className={`absolute inset-0 transition-all duration-700 ${wallpaper.className} ${
+                    perspectiveZoom ? 'scale-105' : 'scale-100'
+                  }`}
+                  style={{ background: wallpaper.thumbnailStyle }}
+                />
+              </div>
+
+              {/* Home / app content — below status bar. The Home Screen stays
+                  mounted under the app windows: they cache against it, so tearing
+                  it down on every close would also throw away the cached windows. */}
+              <div className="relative z-10 flex-1 min-h-0 w-full overflow-hidden flex flex-col">
+                <HomeScreen />
+                {children}
+              </div>
+
+              {/* Status bar ABOVE content so time + battery are never overlapped */}
+              <StatusBar />
+
+              {/* The island lives outside the status bar's stacking context: the
+                  Notification/Control Center drag hotspots (z 124/125) sit over the
+                  entire top strip, so a nested island would never receive taps. */}
+              <div className="absolute left-1/2 -translate-x-1/2 top-[5px] z-[126] pointer-events-auto">
+                <DynamicIsland />
+              </div>
+
+              {isLocked && <LockScreen />}
+              <NotificationCenter />
+              <NotificationBanner />
+              <ToastBanner />
+              <ControlCenter />
+              <AppSwitcher />
+              <Spotlight />
+              <FolderModal />
+              <WidgetGallery />
+              <IOSKeyboard />
+              <HomeIndicator />
+
+              {/* Hardware buttons answer on screen, the way iOS does: a slim volume
+                  bar on the left edge, a ringer pill under the island. */}
+              <AnimatePresence>
+                {sideHud === 'volume' && (
+                  <motion.div
+                    key="volume-hud"
+                    data-testid="volume-hud"
+                    aria-hidden="true"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.16 }}
+                    className="absolute left-[9px] top-[26%] z-[190] w-[7px] h-[128px] rounded-full overflow-hidden pointer-events-none"
+                    style={{
+                      background: 'rgba(255,255,255,0.22)',
+                      backdropFilter: 'blur(14px) saturate(160%)',
+                      WebkitBackdropFilter: 'blur(14px) saturate(160%)'
+                    }}
+                  >
+                    <div
+                      className="absolute bottom-0 left-0 w-full rounded-full bg-white"
+                      style={{ height: `${volume}%`, transition: 'height 120ms linear' }}
+                    />
+                  </motion.div>
+                )}
+                {sideHud === 'silent' && (
+                  <div
+                    className="absolute left-1/2 -translate-x-1/2 z-[190] pointer-events-none"
+                    style={{ top: 'calc(var(--ios-statusbar-total, 3.4rem) + 44px)' }}
+                  >
+                    <motion.div
+                      key="silent-hud"
+                      data-testid="silent-hud"
+                      role="status"
+                      initial={{ opacity: 0, y: -8, scale: 0.96 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.98 }}
+                      transition={{ duration: 0.2 }}
+                      className="flex items-center gap-2 rounded-full px-3.5 py-2 whitespace-nowrap"
+                      style={{
+                        background: 'rgba(20,20,22,0.82)',
+                        backdropFilter: 'blur(28px) saturate(180%)',
+                        WebkitBackdropFilter: 'blur(28px) saturate(180%)',
+                        boxShadow: '0 10px 26px rgba(0,0,0,0.45)'
+                      }}
+                    >
+                      {silentMode ? (
+                        <BellOff className="w-4 h-4 text-[#ff9f0a]" />
+                      ) : (
+                        <Bell className="w-4 h-4 text-[#30d158]" />
+                      )}
+                      <span className="text-[12px] font-semibold text-white">
+                        {silentMode ? 'Silent mode on' : 'Silent mode off'}
+                      </span>
+                    </motion.div>
+                  </div>
+                )}
+              </AnimatePresence>
+
+              {/* Screen brightness. A CSS `filter` on the viewport would push the
+                  whole tree through an offscreen buffer every frame and make the
+                  app-open spring stutter, so dim with a composited black layer. */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 z-[200] pointer-events-none bg-black"
+                style={{ opacity: Math.min(0.92, Math.max(0, 1 - brightness / 100)), transition: 'opacity 120ms linear' }}
+              />
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => toggleLock()}
+          data-testid="side-button"
+          aria-label={isLocked ? 'Side button — wake the phone' : 'Side button — lock the phone'}
+          title="Side Button (Lock / Power)"
+          className="hidden sm:block absolute -right-[4px] top-[214px] w-[4px] h-[86px] rounded-r-md cursor-pointer transition-[filter] duration-100 active:brightness-70 focus:outline-none focus-visible:brightness-150"
+          style={{ background: TITANIUM_BUTTON, boxShadow: SIDE_BUTTON_SHADOW }}
+        />
+        <button
+          type="button"
+          onClick={pressActionButton}
+          data-testid="action-button"
+          aria-pressed={silentMode}
+          aria-label={`Action button — ${silentMode ? 'turn silent mode off' : 'turn silent mode on'}`}
+          title="Action Button (Silent Mode)"
+          className="hidden sm:block absolute -left-[4px] top-[132px] w-[4px] h-[32px] rounded-l-md cursor-pointer transition-[filter] duration-100 active:brightness-70 focus:outline-none focus-visible:brightness-150"
+          style={{ background: TITANIUM_BUTTON, boxShadow: SIDE_BUTTON_SHADOW }}
+        />
+        <button
+          type="button"
+          onClick={() => bumpVolume(10)}
+          data-testid="volume-up"
+          aria-label="Volume up"
+          title="Volume Up"
+          className="hidden sm:block absolute -left-[4px] top-[192px] w-[4px] h-[54px] rounded-l-md cursor-pointer transition-[filter] duration-100 active:brightness-70 focus:outline-none focus-visible:brightness-150"
+          style={{ background: TITANIUM_BUTTON, boxShadow: SIDE_BUTTON_SHADOW }}
+        />
+        <button
+          type="button"
+          onClick={() => bumpVolume(-10)}
+          data-testid="volume-down"
+          aria-label="Volume down"
+          title="Volume Down"
+          className="hidden sm:block absolute -left-[4px] top-[258px] w-[4px] h-[54px] rounded-l-md cursor-pointer transition-[filter] duration-100 active:brightness-70 focus:outline-none focus-visible:brightness-150"
+          style={{ background: TITANIUM_BUTTON, boxShadow: SIDE_BUTTON_SHADOW }}
+        />
+      </div>
+    </div>
+  );
+};

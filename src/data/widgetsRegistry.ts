@@ -85,7 +85,7 @@ export const WIDGETS_REGISTRY: WidgetDefinition[] = [
     type: 'recruiter_glance',
     title: 'Recruiter Brief',
     category: 'Portfolio',
-    description: 'Executive snapshot of candidate credentials, CGPA 8.32, and 2027 availability.',
+    description: 'Executive snapshot of candidate credentials, CGPA 9.01, and 2027 availability.',
     supportedSizes: ['medium', 'large'],
     defaultSize: 'medium',
     appId: 'recruiter'

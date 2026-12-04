@@ -28,8 +28,15 @@ const loginExitVariants = {
   },
 };
 
-import Mobile from "@aakash/pages/Mobile";
 import { useWindowSize } from "@aakash/hooks/useWindowSize";
+
+import { lazy, Suspense } from "react";
+
+// iOS 18 shell — lives entirely in src/iphone, swapped in for phones only.
+// The macOS desktop branch below is deliberately left untouched.
+const IPhoneView = lazy(() =>
+  import("../iphone/IPhoneView").then((m) => ({ default: m.IPhoneView }))
+);
 import { useGlobalHaptics } from "@aakash/hooks/useHaptics";
 
 const desktopEnterVariants = {
@@ -163,12 +170,15 @@ export default function App() {
             style={{ position: "absolute", inset: 0, zIndex: 1 }}
           >
             {isMobile ? (
-              <Mobile
-                setLogin={setLogin}
-                shutMac={shutMac}
-                sleepMac={sleepMac}
-                restartMac={restartMac}
-              />
+              <Suspense
+                fallback={
+                  <div className="fixed inset-0 grid place-items-center bg-black text-white">
+                    Starting iOS…
+                  </div>
+                }
+              >
+                <IPhoneView />
+              </Suspense>
             ) : (
               <Desktop
                 setLogin={setLogin}

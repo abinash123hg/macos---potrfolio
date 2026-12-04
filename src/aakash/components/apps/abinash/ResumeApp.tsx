@@ -26,9 +26,40 @@ export const ResumeApp: React.FC = () => {
     setDownloading(true);
     setDynamicIslandMode('resume');
 
-    // Create a structured printable summary file download
-    const content = `ABINASH SWAIN
-AI/ML Developer | LLM & RAG Systems
+    // Structured printable summary, generated straight from the portfolio data so it
+    // always mirrors the CV (experience, education, projects, skills, certifications).
+    const educationText = PORTFOLIO_DATA.education
+      .map(
+        (edu) =>
+          `- ${edu.degree}${edu.specialization ? ` (${edu.specialization})` : ''}\n` +
+          `  ${edu.institution}, ${edu.period}` +
+          (edu.cgpa ? `\n  ${edu.degree.toLowerCase().includes('b.tech') ? 'CGPA' : 'Score'}: ${edu.cgpa}` : '')
+      )
+      .join('\n');
+
+    const projectsText = PORTFOLIO_DATA.projects
+      .map(
+        (proj, i) =>
+          `${i + 1}. ${proj.title}\n` +
+          `   Technologies: ${proj.technologies.join(', ')}\n` +
+          `   - ${proj.tagline}`
+      )
+      .join('\n\n');
+
+    const experienceText = PORTFOLIO_DATA.experience
+      .map((exp) => `- ${exp.company} — ${exp.role} (${exp.period})\n${exp.responsibilities.map((r) => `  • ${r}`).join('\n')}`)
+      .join('\n');
+
+    const skillsText = PORTFOLIO_DATA.skillsCategorized
+      .map((group) => `${group.category}: ${group.skills.map((s) => s.name).join(', ')}`)
+      .join('\n');
+
+    const certsText = PORTFOLIO_DATA.certifications
+      .map((c) => `- ${c.title} — ${c.issuer} (${c.date})`)
+      .join('\n');
+
+    const content = `${PORTFOLIO_DATA.personal.name.toUpperCase()}
+${PORTFOLIO_DATA.personal.title}
 Location: ${PORTFOLIO_DATA.personal.location}
 Email: ${PORTFOLIO_DATA.personal.email} | Phone: ${PORTFOLIO_DATA.personal.phone}
 GitHub: ${PORTFOLIO_DATA.personal.github} | LinkedIn: ${PORTFOLIO_DATA.personal.linkedin}
@@ -37,36 +68,19 @@ SUMMARY:
 ${PORTFOLIO_DATA.personal.bio}
 
 EDUCATION:
-- B.Tech in Computer Science & Engineering (AI & ML)
-  Centurion University of Technology and Management (CUTM), 2024–Present
-  CGPA: 8.32 / 10.0
-
-CORE PROJECTS:
-1. MLOps & Autonomous Data Agent with MCP
-   Technologies: Python, FastMCP, ChromaDB, Ollama, Scikit-learn, Streamlit
-   - Automated profiling, model training, evaluation and local Ollama RAG integration.
-
-2. DocuRAG — Multimodal Document RAG & Knowledge Engine
-   Technologies: LlamaIndex, Qdrant, ChromaDB, FlashRank, BM25, FastAPI
-   - Context Precision: 94.2%, Latency: <580ms, 42% Hallucination reduction.
-
-3. TeamCopilot — Autonomous Engineering & Support Copilot
-   Technologies: LangGraph, FastAPI, pgvector, Redis, Tool Calling
-   - MTTA Reduction: 68%, Tool Calling Accuracy: 96.8%.
-
-4. SemCache AI — Local Semantic Cache for LLMs
-   Technologies: Python, FastAPI, SQLite, Ollama, Qwen 2.5 3B, nomic-embed-text
-   - Reuses exact and semantically similar answers locally; saved 4 of 10 LLM calls in the README baseline.
+${educationText}
 
 EXPERIENCE:
-- TutorialsPoint Academy — AI/ML Developer (RAG, Fine-Tuning & Deep Learning) (June 2026 – Present)
-- InternPe — Data Analyst Intern (August 2026 – Present)
+${experienceText}
+
+PROJECTS:
+${projectsText}
+
+SKILLS:
+${skillsText}
 
 CERTIFICATIONS:
-- Oracle Certified Associate — Agentic AI (17 August 2026)
-- Adobe AI Essentials for Marketers (1 September 2026)
-- GenAI Powered Data Analytics Job Simulation — Tata / Forage
-- Deloitte Data Analytics Job Simulation
+${certsText}
 `;
 
     const blob = new Blob([content], { type: 'text/plain' });
@@ -86,7 +100,7 @@ CERTIFICATIONS:
     if (navigator.share) {
       navigator.share({
         title: 'Abinash Swain - AI/ML Resume',
-        text: 'Abinash Swain — AI/ML Developer (RAG & Neural Networks) Resume',
+        text: `${PORTFOLIO_DATA.personal.name} — ${PORTFOLIO_DATA.personal.title} Resume`,
         url: window.location.href
       }).catch(() => {});
     } else {
@@ -187,11 +201,23 @@ CERTIFICATIONS:
               <span>Education</span>
             </h3>
             <div className="space-y-1">
-              <div className="flex justify-between font-semibold text-white">
-                <span>Centurion University of Technology and Management (CUTM)</span>
-                <span className="text-emerald-400 font-mono">CGPA: 8.32 / 10.0</span>
-              </div>
-              <p className="text-[11px] text-zinc-400">B.Tech Computer Science & Engineering (AI & ML) • 2024–Present</p>
+              {PORTFOLIO_DATA.education.slice(0, 2).map((edu) => (
+                <div key={edu.id} className="space-y-0.5">
+                  <div className="flex justify-between font-semibold text-white">
+                    <span>{edu.institution}</span>
+                    {edu.cgpa && (
+                      <span className="text-emerald-400 font-mono">
+                        {edu.degree.toLowerCase().includes('b.tech') ? 'CGPA: ' : ''}
+                        {edu.cgpa}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-[11px] text-zinc-400">
+                    {edu.degree}
+                    {edu.specialization ? ` (${edu.specialization})` : ''} • {edu.period}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -245,7 +271,7 @@ CERTIFICATIONS:
               <span>Verified Certifications</span>
             </h3>
             <p className="text-[11px] text-zinc-300">
-              Oracle Certified Associate — Agentic AI, Adobe AI Essentials, GenAI Data Analytics (Tata/Forage), Deloitte Data Analytics, TutorialsPoint Smart Inventory ML, InternPe Data Analyst, Anthropic Claude MCP, TCS iON.
+              {PORTFOLIO_DATA.certifications.map((c) => `${c.title} (${c.issuer})`).join(', ')}.
             </p>
           </div>
         </div>

@@ -1,6 +1,5 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import react from "@vitejs/plugin-react";
 import unocss from "unocss/vite";
 import tailwindcss from "@tailwindcss/vite";
 import autoImport from "unplugin-auto-import/vite";

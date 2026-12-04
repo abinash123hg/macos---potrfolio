@@ -65,11 +65,11 @@ const terminal: TerminalData[] = [
               Linkedin:{" "}
               <a
                 className="text-blue-300"
-                href="https://www.linkedin.com/in/abinash-swain-a941a3330"
+                href="https://www.linkedin.com/in/abinashswain-"
                 target="_blank"
                 rel="noreferrer"
               >
-                abinash-swain
+                abinashswain-
               </a>
             </li>
             <li>

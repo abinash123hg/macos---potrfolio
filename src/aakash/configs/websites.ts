@@ -20,7 +20,7 @@ const websites: WebsitesData = {
         id: "my-linkedin",
         title: "Linkedin",
         img: "img/sites/linkedin.svg",
-        link: "https://www.linkedin.com/in/abinash-swain-a941a3330",
+        link: "https://www.linkedin.com/in/abinashswain-",
       },
       {
         id: "my-orcid",

@@ -7,7 +7,6 @@
 const LOCAL_MEDIA_ALIASES: Record<string, string> = {
   'Gen-AI-Powered-Data-Analytics-Job-Simulation-page-0001.jpg': '/assets/certifications/GenAI Powered Data Analytics Job Simulation_page-0001.avif',
   'deloitte-page-0001.jpg': '/assets/certifications/deloitte_page-0001.avif',
-  'internship-tutorialspoint-page-0001.jpg': '/assets/certifications/internship_tutorialspoint_page-0001.avif',
   'breakingbad.jpg': '/assets/favorites/breakingbad.avif',
   'Dark.jpg': '/assets/favorites/Dark.avif',
   'Money-Heist.jpg': '/assets/favorites/Money Heist.avif',

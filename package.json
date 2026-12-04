@@ -67,5 +67,10 @@
     "unplugin-auto-import": "^0.17.5",
     "vite": "^5.2.10"
   },
-  "packageManager": "pnpm@9.0.6"
+  "packageManager": "pnpm@9.0.6",
+  "allowScripts": {
+    "esbuild@0.20.2": true,
+    "esbuild@0.28.2": true,
+    "esbuild@0.21.5": true
+  }
 }

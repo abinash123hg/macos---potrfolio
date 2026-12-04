@@ -137,7 +137,7 @@ export const chatbotDataset = [
   {
     id: "certifications",
     keywords: ["certification", "certifications", "courses", "certificates"],
-    answer: "Relevant certifications include: AI-powered Smart Inventory Management System using Python, GenAI Powered Data Analytics Job Simulation, and TutorialsPoint certified credentials in related technologies."
+    answer: "Relevant certifications include: the Anthropic Claude Certification Program, Oracle Agentic AI Foundations Associate, Get Started with Databricks for Generative AI, AI Essentials for Marketers from Adobe, Elements of AI from the University of Helsinki, and the Deloitte and TATA GenAI Powered Data Analytics job simulations on Forage."
   },
   {
     id: "location",
@@ -147,7 +147,7 @@ export const chatbotDataset = [
   {
     id: "hire_1",
     keywords: ["hire", "contact", "email", "how can i hire", "reach", "connect"],
-    answer: "You can contact Abinash at swainabinash839@gmail.com. LinkedIn: https://www.linkedin.com/in/abinash-swain-a941a3330/. GitHub: https://github.com/abinash123hg. He is open to full-time, internship, and freelance opportunities in AI/ML and RAG systems."
+    answer: "You can contact Abinash at swainabinash839@gmail.com. LinkedIn: https://www.linkedin.com/in/abinashswain-/. GitHub: https://github.com/abinash123hg. He is open to full-time, internship, and freelance opportunities in AI/ML and RAG systems."
   },
   {
     id: "hire_2",

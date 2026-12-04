@@ -4,31 +4,35 @@
 
 Hey there! 👋
 
-I'm a B.Tech student at the [Computer Science and Engineering](https://www.mbm.ac.in/deptt-of-computer-science-engineering) department of [MBM University](https://www.mbm.ac.in/).
+I'm Abinash Swain, an AI/ML developer and B.Tech Computer Science and Engineering (AI & ML) student at [Centurion University of Technology and Management](https://cutm.ac.in/), Bhubaneswar.
 
-🚀 Passionate about Open Source, I've contributed to various organizations, helping build and improve projects that benefit the community. Coding for Open Source is not just a hobby for me — *it's a way of life!*
+🚀 I build fully local Retrieval-Augmented Generation (RAG) and Large Language Model applications over PDFs, images, and handwritten pages — using embeddings, vector databases (FAISS, ChromaDB), hybrid retrieval and reranking, with built-in hallucination prevention.
 
-💻 With 6 months of experience as a full stack developer, I'm constantly evolving and embracing new technologies.
+🤖 On the backend I write FastAPI REST services in Python, and on the modelling side I train machine learning models with Scikit-learn and neural networks.
 
-🌱 Currently diving deep into Next.js, TypeScript, and WebSockets, while also working on building my own library.
+🌱 Currently deep in OCR pipelines (Tesseract, TrOCR), local inference through Ollama, and claim-by-claim verification for grounded answers.
 
-🤝 Always excited to collaborate on impactful Open Source projects.
+🤝 Always excited to collaborate on AI and data-driven projects.
 
-Let's build something amazing together! 🌟
+Let's build something useful together! 🌟
 
+## Education
+
+- B.Tech in Computer Science & Engineering (AI & ML), Centurion University of Technology and Management — Aug 2024 – Expected 2028, CGPA 9.01/10
+- Higher Secondary (Mathematics & Computer Science), Royal Higher Secondary Education, Bhubaneswar — Aug 2022 – Feb 2024, 78%
+
+## Experience
+
+- Data Analyst Intern — InternPe, Bhubaneswar, Odisha (Aug 2026 – Present): delivered 4 end-to-end machine learning projects in Python covering preprocessing, EDA and feature engineering.
 
 ## Contact
 
 Contact me by:
 
-- Email: [aakash@gmail.com](mailto:aakash6263264@gmail.com)
-- Github: [@aakashsharma003](https://github.com/macOS-Portfolio)
-- GSSOC: [GSSOC Contributer](https://gssoc.girlscript.tech/)
-- Linkedin: [aakashsharma003](https://www.linkedin.com/in/aakashsharma003)
-- Personal Website: [dev.me](https://aakash-sharma.vercel.app)
-
+- Email: [swainabinash839@gmail.com](mailto:swainabinash839@gmail.com)
+- Github: [@abinash123hg](https://github.com/abinash123hg)
+- Linkedin: [abinashswain-](https://www.linkedin.com/in/abinashswain-)
 
 ## Resume
 
-- download: [English](https://drive.google.com/file/d/1EDQQZQvAWodAMgEdycBP7E_6UmmVlz-x/view?usp=sharing)
-
+- download: [English](/Abinash-Swain-Resume.pdf)

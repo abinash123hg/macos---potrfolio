@@ -4,35 +4,131 @@ export const PORTFOLIO_DATA = {
   personal: {
     name: 'Abinash Swain',
     role: 'AI/ML Developer',
-    title: 'AI/ML Developer (RAG & Neural Networks)',
-    targetRole: 'LLM Engineer – RAG, AI Assistants & Knowledge Systems',
-    headline: 'AI/ML Developer building RAG systems, neural-network models, and practical predictive pipelines',
-    bio: 'B.Tech Computer Science and Engineering student specializing in Artificial Intelligence and Machine Learning at Centurion University of Technology and Management. I build end-to-end machine learning pipelines, neural-network classifiers, RAG systems, and actionable data products.',
-    positioning: 'Specializing in production RAG pipelines, autonomous tool-calling copilots, and AI/ML automation systems with a focus on MLOps and grounded analysis.',
+    title: 'AI/ML Developer (RAG & LLM Applications)',
+    targetRole: 'AI/ML Engineer \u2014 RAG, LLM Applications & Knowledge Systems',
+    headline: 'AI/ML Developer building fully local RAG and LLM applications over PDFs, images, and handwritten pages',
+    bio: 'AI/ML developer who builds fully local Retrieval-Augmented Generation (RAG) and Large Language Model (LLM) applications over PDFs, images, and handwritten pages, using embeddings, vector databases (FAISS, ChromaDB), hybrid retrieval, and reranking, with built-in hallucination prevention. Develops FastAPI REST backends in Python and trains machine learning (ML) models with Scikit-learn and neural networks. Seeking an AI/ML engineer role.',
+    positioning: 'Building fully local RAG pipelines over PDFs, images and handwritten pages \u2014 FAISS, ChromaDB, hybrid retrieval, reranking and hallucination prevention \u2014 alongside FastAPI REST backends and Scikit-learn neural models.',
     location: 'Bhubaneswar, Odisha, India',
-    locationShort: 'Bhubaneswar, India — Remote-Friendly',
-    status: 'Open to Full-Time Roles & High-Impact Opportunities',
-    statusBadge: 'Open to Work (2027 / Immediate)',
+    locationShort: 'Bhubaneswar, Odisha \u2014 Remote-Friendly',
+    status: 'Open to Full-Time AI/ML Engineer Roles',
+    statusBadge: 'Open to Work (AI/ML Engineer)',
     college: 'Centurion University of Technology and Management (CUTM)',
-    degree: 'B.Tech CSE — AI & ML',
-    cgpa: '8.32 / 10.0',
+    degree: 'B.Tech CSE \u2014 AI & ML',
+    cgpa: '9.01 / 10',
     email: 'swainabinash839@gmail.com',
-    phone: '+91-7077475818',
+    phone: '+91 7077475818',
     github: 'https://github.com/abinash123hg',
-    linkedin: 'https://www.linkedin.com/in/abinash-swain-a941a3330',
+    linkedin: 'https://www.linkedin.com/in/abinashswain-',
     resumeFileName: 'Abinash-Swain-Resume.pdf',
     primaryAreas: [
-      'Production RAG Systems',
-      'AI Assistants & Copilots',
-      'ML Ranking & Search',
-      'AI/ML Engineering',
-      'MCP & Tool Calling',
-      'Full-Stack AI Applications'
+      'Local RAG Systems',
+      'LLM Applications',
+      'Document AI & OCR',
+      'FastAPI Backends',
+      'Machine Learning',
+      'Hallucination Prevention'
     ]
   },
 
   projects: [
     {
+      id: 'doculens',
+      title: 'DocuLens \u2014 Local Multimodal RAG Assistant for PDFs & Images',
+      category: 'LLM & RAG Systems',
+      tagline: 'Fully local multimodal RAG over PDFs and images with page-level citations and a strict refusal path',
+      description:
+        'A fully offline multimodal RAG assistant for PDFs, images and handwritten pages, with per-document memory (OCR, nomic-embed-text embeddings, FAISS + BM25 retrieval, Qwen2.5 via Ollama), served as a FastAPI REST API with a React interface for private document Q&A.',
+      technologies: [
+        'Python',
+        'FastAPI',
+        'React',
+        'FAISS',
+        'BM25',
+        'Ollama',
+        'Qwen2.5',
+        'Tesseract',
+        'PyMuPDF'
+      ],
+      metrics: [
+        { label: 'Answer accuracy', value: '83.3%' },
+        { label: 'Citation accuracy', value: '91.7%' },
+        { label: 'Median latency', value: '9.4 s' },
+        { label: '250-page books', value: '80.6%' }
+      ],
+      architecture: [
+        'Per-document upload with isolated document memory',
+        'Native text from PyMuPDF, OCR via Tesseract for scans and images',
+        'nomic-embed-text embeddings written to a FAISS index',
+        'Hybrid FAISS + BM25 retrieval',
+        'Qwen2.5 via Ollama answering only from retrieved evidence',
+        'Numeric verification and strict refusal when evidence is insufficient',
+        'FastAPI REST API with a React interface'
+      ],
+      highlights: [
+        'Reached 83.3% answer accuracy and 91.7% page-level citation accuracy on a 50-question benchmark at 9.4 s median latency',
+        '80.6% answer accuracy on two 250-page real books',
+        'Runs entirely locally through Ollama with no cloud API key',
+        'Numeric verification rejects any multi-digit figure that is missing from the evidence',
+        'Refuses to answer whenever no chunk clears the similarity threshold'
+      ],
+      challenges:
+        'Keeping a local model from inventing facts: no cloud API and no fine-tuning, while still returning an answer a reviewer can trace back to a specific page.',
+      results:
+        '83.3% answer accuracy and 91.7% citation accuracy on a 50-question benchmark at 9.4 s median latency, and 80.6% accuracy on two 250-page real books.',
+      evaluation:
+        'A 50-question benchmark scored for answer accuracy and page-level citation accuracy, plus an 80.6% accuracy run over two 250-page real books.',
+      githubUrl: 'https://github.com/abinash123hg/retrieval-augmented-vision-ai-assistant',
+      featured: true
+    },,
+    {
+      id: 'handwriterag',
+      title: 'HandwriteRAG \u2014 Offline Hybrid RAG for Handwritten Documents',
+      category: 'AI / Machine Learning',
+      tagline: 'Offline hybrid RAG for handwritten documents with OCR confidence gating and claim-by-claim verification',
+      description:
+        'A handwriting OCR pipeline (binarization, deskewing, line segmentation) combining TrOCR for handwriting and Tesseract for printed scans, indexed in ChromaDB and queried through hybrid retrieval (dense + BM25) with cross-encoder reranking, claim-by-claim verification and OCR confidence gating.',
+      technologies: [
+        'Python',
+        'TrOCR',
+        'Tesseract',
+        'ChromaDB',
+        'BM25',
+        'Cross-Encoder',
+        'FastAPI'
+      ],
+      metrics: [
+        { label: 'Character error rate', value: '0.017' },
+        { label: 'Word error rate', value: '0.204' },
+        { label: 'Token confidence', value: '0.993' },
+        { label: 'Retrieval', value: 'Dense + BM25' }
+      ],
+      architecture: [
+        'Page preprocessing: binarization, deskewing, line segmentation',
+        'TrOCR for handwriting, Tesseract for printed scans',
+        'Text normalisation and chunking',
+        'Embedding and ChromaDB indexing',
+        'Hybrid retrieval (dense + BM25) with cross-encoder reranking',
+        'Claim-by-claim verification and OCR confidence gating',
+        'FastAPI service returning cited excerpts'
+      ],
+      highlights: [
+        'Combines TrOCR handwriting recognition with Tesseract printed-scan OCR in a single pipeline',
+        'Measured CER 0.017, WER 0.204 and 0.993 mean token confidence on synthetic pages',
+        'Hybrid dense + BM25 retrieval with cross-encoder reranking over the fused candidates',
+        'Claim-by-claim verification keeps unsupported statements out of every answer',
+        'OCR confidence gating drops low-confidence transcriptions before retrieval'
+      ],
+      challenges:
+        'Handwriting recognition errors propagate straight into retrieval, so low-confidence OCR output has to be gated before it can be indexed or cited.',
+      results:
+        'CER 0.017, WER 0.204 and 0.993 mean token confidence on synthetic pages, with claim-by-claim verification over the retrieved excerpts.',
+      evaluation:
+        'Character error rate, word error rate and mean token confidence measured on synthetic handwritten pages.',
+      githubUrl: 'https://github.com/abinash123hg/document-understanding-agent',
+      featured: true
+    },,
+{
       id: 'mlops-agent-mcp',
       title: 'MLOps & Autonomous Data Agent with MCP',
       category: 'AI / Machine Learning',
@@ -79,7 +175,7 @@ export const PORTFOLIO_DATA = {
       githubUrl: 'https://github.com/abinash123hg/agentic-mlops-mcp-engine.git',
       featured: true
     },
-    {
+{
       id: 'docurag-engine',
       title: 'DocuRAG — Multimodal Document RAG & Knowledge Engine',
       category: 'LLM & RAG Systems',
@@ -123,7 +219,7 @@ export const PORTFOLIO_DATA = {
       githubUrl: 'https://github.com/abinash123hg/Document-RAG-Agent',
       featured: true
     },
-    {
+{
       id: 'team-copilot',
       title: 'TeamCopilot — Autonomous Engineering & Support Copilot',
       category: 'AI Assistants & Agents',
@@ -167,7 +263,7 @@ export const PORTFOLIO_DATA = {
       githubUrl: 'https://github.com/abinash123hg/team-copilot-agent',
       featured: true
     },
-    {
+{
       id: 'semcache-ai',
       title: 'SemCache AI — Local Semantic Cache for LLMs',
       category: 'Semantic Caching & LLM Systems',
@@ -218,51 +314,26 @@ export const PORTFOLIO_DATA = {
 
   experience: [
     {
-      id: 'tutorialspoint',
-      company: 'TutorialsPoint Academy',
-      role: 'AI/ML Developer (RAG, Fine-Tuning & Deep Learning)',
-      location: 'Remote',
-      period: 'June 2026 – Present',
-      responsibilities: [
-        'Develop AI-powered Smart Inventory Management System using deep learning and semantic intelligence',
-        'Execute supervised fine-tuning on open-source LLMs for warehouse terminology and operations tracking',
-        'Design RAG framework with vector search over corporate inventory logs',
-        'Engineer neural networks for product demand forecasting and safety-stock workflows',
-        'Tune token embeddings and similarity thresholds',
-        'Build data orchestration pipelines for model evaluation and deployment'
-      ],
-      skills: [
-        'Python',
-        'RAG',
-        'Fine-Tuning',
-        'Deep Learning',
-        'Vector Databases',
-        'Embeddings',
-        'Demand Forecasting'
-      ]
-    },
-    {
       id: 'internpe',
       company: 'InternPe',
       role: 'Data Analyst Intern',
-      location: 'Bhubaneswar',
-      period: 'August 2026 – Present',
+      location: 'Bhubaneswar, Odisha',
+      period: 'August 2026 \u2013 Present',
       responsibilities: [
-        'Build end-to-end data preprocessing and exploratory data analysis workflows',
-        'Develop machine-learning classification systems',
-        'Build IPL match prediction workflow',
-        'Develop used-car price regression',
-        'Develop diabetes risk prediction models',
-        'Use Python, Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn, Google Colab'
+        'Delivered 4 end-to-end machine learning projects in Python (Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn), covering preprocessing, exploratory data analysis (EDA), and feature engineering',
+        'Trained a neural network for breast cancer classification and a classification pipeline for diabetes risk; predicted IPL match outcomes using one-hot encoding',
+        'Achieved an R\u00b2 of 0.83 with a Random Forest Regressor for used-car price prediction, evaluated with MAE and RMSE'
       ],
       skills: [
         'Python',
-        'Neural Networks',
-        'Scikit-learn',
         'Pandas',
         'NumPy',
+        'Scikit-learn',
+        'Matplotlib',
+        'Seaborn',
         'EDA',
-        'Predictive Modeling'
+        'Neural Networks',
+        'Random Forest'
       ]
     }
   ] as Experience[],
@@ -274,15 +345,17 @@ export const PORTFOLIO_DATA = {
       degree: 'B.Tech in Computer Science & Engineering',
       specialization: 'Artificial Intelligence & Machine Learning',
       location: 'Bhubaneswar, Odisha, India',
-      period: 'August 2024 – Present',
-      cgpa: '8.32 / 10.0',
-      focus: 'RAG Architectures, Deep Learning, Natural Language Processing, Autonomous Agents, Data Structures'
+      period: 'August 2024 \u2013 Expected 2028',
+      cgpa: '9.01 / 10',
+      focus: 'Large Language Models, Retrieval-Augmented Generation, Machine Learning, Natural Language Processing, Data Structures'
     },
     {
       id: 'higher-secondary',
       institution: 'Royal Higher Secondary Education, Bhubaneswar',
-      degree: 'Higher Secondary School Certificate (+2 Science)',
-      period: 'August 2022 – February 2024',
+      degree: 'Higher Secondary (Mathematics & Computer Science)',
+      location: 'Bhubaneswar, Odisha, India',
+      period: 'August 2022 \u2013 February 2024',
+      cgpa: '78%',
       focus: 'Mathematics and Computer Science'
     },
     {
@@ -296,47 +369,64 @@ export const PORTFOLIO_DATA = {
 
   certifications: [
     {
-      id: 'oracle-agentic-ai',
-      title: 'Oracle Certified Associate — Agentic AI',
+      id: 'anthropic-claude-certification',
+      title: 'Anthropic Claude Certification Program',
+      issuer: 'Anthropic',
+      date: '2026',
+      skills: ['Claude Platform', 'Amazon Bedrock', 'Google Vertex AI', 'AI Fluency'],
+      accentColor: 'from-amber-600 to-orange-700',
+      badgeLabel: 'Anthropic Certified',
+      description: 'Covers the Claude Platform, running Claude on Amazon Bedrock, running Claude on Google Vertex AI, and AI Fluency.'
+    },
+    {
+      id: 'oracle-agentic-ai-foundations',
+      title: 'Oracle Agentic AI Foundations Associate',
       issuer: 'Oracle',
       date: '17 August 2026',
       credentialId: '1Z0-1135-25',
-      skills: ['Agentic Workflows', 'Oracle Cloud Infrastructure', 'Autonomous Agents', 'LLM Planning'],
+      skills: ['Agentic Workflows', 'Autonomous Agents', 'LLM Planning', 'Oracle Cloud'],
       accentColor: 'from-red-600 to-amber-600',
       badgeLabel: 'Oracle Certified',
       imageSrc: '/assets/certifications/oracle_page-0001.avif',
-      description: 'Official credential verifying expertise in Autonomous Agent design, OCI generative AI services, structured tool calling, and enterprise agentic planning.'
+      description: 'Oracle Agentic AI Foundations Associate credential covering autonomous agent design, structured tool calling and enterprise agentic planning.'
+    },
+    {
+      id: 'databricks-genai',
+      title: 'Get Started with Databricks for Generative AI',
+      issuer: 'Databricks',
+      date: '2026',
+      skills: ['Generative AI', 'Databricks', 'Lakehouse', 'Applied AI'],
+      accentColor: 'from-red-500 to-orange-600',
+      badgeLabel: 'Databricks',
+      description: 'Introductory Databricks course on getting started with generative AI on the Databricks platform.'
     },
     {
       id: 'adobe-ai-essentials',
-      title: 'Adobe AI Essentials for Marketers',
+      title: 'AI Essentials for Marketers',
       issuer: 'Adobe',
       date: '1 September 2026',
-      credentialId: 'ADOBE-AI-ESS-9281',
-      skills: ['Generative AI', 'Prompt Engineering', 'Creative Intelligence', 'Workflow Integration'],
+      skills: ['Generative AI', 'Prompt Engineering', 'AI Workflows', 'Marketing Automation'],
       accentColor: 'from-rose-500 to-red-600',
       badgeLabel: 'Adobe Credential',
       imageSrc: '/assets/certifications/Adobe.avif',
-      description: 'Certification validating generative intelligence workflows, multi-modal prompt engineering, creative pipeline automation, and AI ethics.'
+      description: 'Adobe certification validating generative intelligence workflows, multi-modal prompt engineering, creative pipeline automation, and AI ethics.'
     },
     {
-      id: 'tata-genai-data',
-      title: 'GenAI Powered Data Analytics Job Simulation',
-      issuer: 'Tata / Forage',
-      date: 'July 2026',
-      credentialId: 'FORAGE-TATA-GENAI-883',
-      skills: ['GenAI Data Analysis', 'Executive Reporting', 'Pattern Discovery', 'Predictive Insights'],
-      accentColor: 'from-blue-600 to-cyan-600',
-      badgeLabel: 'Tata Simulation',
-      imageSrc: '/assets/certifications/GenAI Powered Data Analytics Job Simulation_page-0001.avif',
-      description: 'Job simulation focused on applying generative AI to business analytics, automated reporting, anomaly detection, and decision support.'
+      id: 'elements-of-ai',
+      title: 'Elements of AI (2 ECTS credits)',
+      issuer: 'University of Helsinki and MinnaLearn',
+      date: '2026',
+      skills: ['Introduction to AI', 'Practical AI', 'Responsible AI'],
+      accentColor: 'from-sky-500 to-blue-700',
+      badgeLabel: 'University Course',
+      description: 'Free university-level course worth 2 ECTS credits, covering the basics of artificial intelligence and how to apply it.'
     },
     {
       id: 'deloitte-data-analytics',
       title: 'Deloitte Data Analytics Job Simulation',
-      issuer: 'Deloitte',
+      issuer: 'Deloitte / Forage',
       date: '14 August 2026',
-      credentialId: 'DELOITTE-DA-SIM-2026',
+      verificationUrl: 'https://forage.com/verify/6a7f3098aa694bdf89596229',
       skills: ['Business Intelligence', 'Data Strategy', 'Statistical Modeling', 'Tableau/Analytics'],
       accentColor: 'from-emerald-600 to-teal-600',
       badgeLabel: 'Deloitte Verified',
@@ -344,115 +434,82 @@ export const PORTFOLIO_DATA = {
       description: 'Simulation exploring enterprise data architecture, business intelligence dashboards, client advisory, and statistical risk modeling.'
     },
     {
-      id: 'tutorialspoint-inventory',
-      title: 'AI-Powered Smart Inventory Management System using Python',
-      issuer: 'TutorialsPoint Academy / Skill India / NSDC',
-      date: 'June 2026',
-      credentialId: 'TUT-NSDC-SMARTINV-99',
-      skills: ['Deep Learning', 'Inventory Forecasting', 'Fine-Tuning', 'Python ML'],
-      accentColor: 'from-orange-500 to-amber-500',
-      badgeLabel: 'Skill India / NSDC',
-      imageSrc: '/assets/certifications/internship_tutorialspoint_page-0001.avif',
-      description: 'Hands-on industrial training on building deep learning neural networks for inventory replenishment and demand forecasting.'
-    },
-    {
-      id: 'internpe-data-analyst',
-      title: 'Data Analyst Internship Certificate',
-      issuer: 'InternPe',
-      date: '15 July 2026',
-      credentialId: 'INTERNPE-DA-7729',
-      skills: ['Exploratory Data Analysis', 'Scikit-learn', 'Regression & Classification', 'NumPy/Pandas'],
-      accentColor: 'from-indigo-600 to-purple-600',
-      badgeLabel: 'Internship Certified',
-      imageSrc: '/assets/certifications/internpay.avif',
-      description: 'Completed a hands-on internship in data analytics, tabular modeling, feature engineering, and predictive classification systems.'
-    },
-    {
-      id: 'anthropic-claude-mcp',
-      title: 'Core Claude Platforms, APIs, and AI Agent Automation',
-      issuer: 'Anthropic',
-      date: 'May 2026',
-      credentialId: 'ANTHROPIC-CLAUDE-MCP-01',
-      skills: ['Claude APIs', 'Model Context Protocol (MCP)', 'Tool Calling', 'System Prompting'],
-      accentColor: 'from-amber-600 to-orange-700',
-      badgeLabel: 'Anthropic Partner',
-      description: 'Comprehensive evaluation in tool use schemas, Claude 3.5 Sonnet prompt design, and FastMCP stdio server architecture.'
-    },
-    {
-      id: 'tcs-ion-communication',
-      title: 'Communication and Interview Skills',
-      issuer: 'TCS iON',
-      date: 'March 2026',
-      credentialId: 'TCS-ION-COMM-5142',
-      skills: ['Professional Communication', 'Technical Articulation', 'Interview Strategy', 'Collaboration'],
-      accentColor: 'from-sky-600 to-blue-700',
-      badgeLabel: 'TCS iON Certified',
-      description: 'Professional communication, technical articulation, cross-functional collaboration, and structured interviewing methodology.'
+      id: 'tata-genai-data',
+      title: 'GenAI Powered Data Analytics Job Simulation',
+      issuer: 'TATA (Forage)',
+      date: 'July 2026',
+      skills: ['GenAI Data Analysis', 'Executive Reporting', 'Pattern Discovery', 'Predictive Insights'],
+      accentColor: 'from-blue-600 to-cyan-600',
+      badgeLabel: 'Tata Simulation',
+      imageSrc: '/assets/certifications/GenAI Powered Data Analytics Job Simulation_page-0001.avif',
+      description: 'Job simulation focused on applying generative AI to business analytics, automated reporting, anomaly detection, and decision support.'
     }
   ] as Certification[],
 
   skillsCategorized: [
     {
-      category: 'LLM & RAG Systems',
+      category: 'LLM & RAG',
       skills: [
-        { name: 'RAG Architecture', level: 5, highlight: true },
-        { name: 'RAG & Vector Search', level: 5, highlight: true },
-        { name: 'LlamaIndex', level: 5, highlight: true },
-        { name: 'LangChain', level: 4 },
-        { name: 'Qdrant', level: 4 },
+        { name: 'Retrieval-Augmented Generation (RAG)', level: 5, highlight: true },
+        { name: 'Large Language Models (LLMs)', level: 5, highlight: true },
+        { name: 'NLP', level: 4 },
+        { name: 'Embeddings', level: 5, highlight: true },
+        { name: 'Vector Databases', level: 5 },
+        { name: 'Semantic Search', level: 5 },
+        { name: 'FAISS', level: 5, highlight: true },
         { name: 'ChromaDB', level: 5, highlight: true },
-        { name: 'Faiss', level: 4 },
-        { name: 'Hybrid Search (Dense + Sparse)', level: 5, highlight: true },
-        { name: 'BM25', level: 4 },
-        { name: 'Cross-Encoder Re-Ranking', level: 5, highlight: true },
-        { name: 'Ragas Evaluation', level: 4 }
+        { name: 'Hybrid Retrieval', level: 5, highlight: true },
+        { name: 'BM25', level: 5 },
+        { name: 'Reranking', level: 5 },
+        { name: 'Ollama', level: 5 },
+        { name: 'Tesseract OCR', level: 4 },
+        { name: 'TrOCR', level: 4 }
       ]
     },
     {
-      category: 'AI Agents & Tool Calling',
-      skills: [
-        { name: 'LangGraph', level: 5, highlight: true },
-        { name: 'Function Calling', level: 5, highlight: true },
-        { name: 'Tool Schemas (JSON/OpenAPI)', level: 5 },
-        { name: 'Gemini SDK', level: 4 },
-        { name: 'Prompt Engineering', level: 5 },
-        { name: 'Grounding & Citations', level: 5, highlight: true },
-        { name: 'Human-in-the-Loop Safeguards', level: 4 },
-        { name: 'Anthropic APIs', level: 5 },
-        { name: 'MCP (Model Context Protocol)', level: 5, highlight: true },
-        { name: 'Amazon Bedrock', level: 4 },
-        { name: 'Vertex AI', level: 4 }
-      ]
-    },
-    {
-      category: 'Machine Learning',
+      category: 'Languages & ML',
       skills: [
         { name: 'Python', level: 5, highlight: true },
-        { name: 'Java', level: 4 },
         { name: 'SQL', level: 4 },
+        { name: 'Machine Learning', level: 5, highlight: true },
         { name: 'Scikit-learn', level: 5, highlight: true },
-        { name: 'PyTorch', level: 4, highlight: true },
+        { name: 'PyTorch', level: 4 },
         { name: 'Neural Networks', level: 5 },
-        { name: 'Deep Learning', level: 4 },
-        { name: 'XGBoost', level: 5 },
-        { name: 'LambdaMART', level: 4 },
-        { name: 'Pandas & NumPy', level: 5, highlight: true },
-        { name: 'Data Analysis & EDA', level: 5 },
-        { name: 'Model Evaluation (NDCG, Precision, ROC)', level: 5 }
+        { name: 'Random Forest', level: 4 },
+        { name: 'Pandas', level: 5, highlight: true },
+        { name: 'NumPy', level: 5, highlight: true },
+        { name: 'EDA', level: 5 },
+        { name: 'Matplotlib', level: 4 },
+        { name: 'Seaborn', level: 4 }
       ]
     },
     {
-      category: 'Full-Stack AI',
+      category: 'Backend',
       skills: [
-        { name: 'React', level: 4 },
-        { name: 'TypeScript', level: 4 },
-        { name: 'Tailwind CSS', level: 5 },
         { name: 'FastAPI', level: 5, highlight: true },
         { name: 'REST APIs', level: 5 },
-        { name: 'Express.js', level: 4 },
-        { name: 'SSE Streaming', level: 4 },
-        { name: 'VS Code & Cursor', level: 5 },
-        { name: 'Google Colab', level: 5 }
+        { name: 'React', level: 4 },
+        { name: 'MySQL', level: 4 },
+        { name: 'SQLite', level: 4 }
+      ]
+    },
+    {
+      category: 'Claude & Agents',
+      skills: [
+        { name: 'Claude API', level: 5, highlight: true },
+        { name: 'Claude Code', level: 4 },
+        { name: 'Model Context Protocol (MCP)', level: 5, highlight: true },
+        { name: 'Sub-agents', level: 4 },
+        { name: 'Agent Skills', level: 4 }
+      ]
+    },
+    {
+      category: 'Tools',
+      skills: [
+        { name: 'Git', level: 4 },
+        { name: 'GitHub', level: 4 },
+        { name: 'Google Colab', level: 4 },
+        { name: 'Jupyter', level: 4 }
       ]
     }
   ] as SkillCategory[],
@@ -491,35 +548,43 @@ export const PORTFOLIO_DATA = {
   calendarEvents: [
     {
       id: 'cal-1',
-      title: 'Oracle Certified Associate — Agentic AI',
+      title: 'Oracle Agentic AI Foundations Associate',
       date: '2026-08-17',
       time: '10:00 AM',
       type: 'certification',
-      description: 'Achieved OCA Agentic AI credential for enterprise autonomous workflows.'
+      description: 'Earned the Oracle Agentic AI Foundations Associate credential.'
     },
     {
       id: 'cal-2',
-      title: 'InternPe Data Analyst Internship Milestone',
-      date: '2026-07-15',
-      time: '09:00 AM',
-      type: 'internship',
-      description: 'Commenced predictive modeling and regression analysis internship.'
-    },
-    {
-      id: 'cal-3',
-      title: 'Deloitte Data Analytics Credential',
+      title: 'Deloitte Data Analytics Job Simulation',
       date: '2026-08-14',
       time: '02:30 PM',
       type: 'certification',
-      description: 'Completed corporate business intelligence and analytics simulation.'
+      description: 'Completed the Deloitte data analytics job simulation on Forage.'
+    },
+    {
+      id: 'cal-3',
+      title: 'GenAI Powered Data Analytics Job Simulation',
+      date: '2026-07-15',
+      time: '11:00 AM',
+      type: 'certification',
+      description: 'Completed the TATA GenAI powered data analytics job simulation on Forage.'
     },
     {
       id: 'cal-4',
-      title: 'Adobe AI Essentials for Marketers Certification',
+      title: 'AI Essentials for Marketers',
       date: '2026-09-01',
       time: '11:00 AM',
       type: 'certification',
-      description: 'Completed generative intelligence workflow and prompt design credential.'
+      description: 'Adobe certification in AI essentials for marketers.'
+    },
+    {
+      id: 'cal-5',
+      title: 'InternPe Data Analyst Internship',
+      date: '2026-08-10',
+      time: '09:00 AM',
+      type: 'internship',
+      description: 'Started the Data Analyst internship at InternPe, Bhubaneswar \u2014 ongoing.'
     }
   ] as CalendarEvent[],
 

@@ -10,22 +10,22 @@ export const portfolioData: PortfolioData = {
   bio: 'B.Tech Computer Science and Engineering student specializing in Artificial Intelligence and Machine Learning at Centurion University of Technology and Management. I build end-to-end machine learning pipelines, neural-network classifiers, RAG systems, and actionable data products.',
   aboutEditorial: `I am an AI/ML Developer focused on turning complex data into predictive systems and practical insights. My work spans Retrieval-Augmented Generation (RAG), neural networks, supervised learning, exploratory data analysis, and production-minded model workflows.
 
-I am currently expanding my real-world experience through roles at InternPe and TutorialsPoint Academy, while pursuing industry certifications in Agentic AI, Claude platforms, communication, and modern cloud AI tooling.
+I am currently building real-world experience in my Data Analyst internship at InternPe, while pursuing industry certifications in Agentic AI, Claude platforms, generative data analytics, and cloud AI tooling.
 
 Based in Bhubaneswar, Odisha, India, I am actively seeking AI/ML engineering internships, technical collaborations, and data science opportunities.`,
   location: 'Bhubaneswar, Odisha, India',
   email: 'swainabinash839@gmail.com',
   phone: '+91-7077475818',
   github: 'https://github.com/abinash123hg',
-  linkedin: 'https://www.linkedin.com/in/abinash-swain-a941a3330',
-  cgpa: '8.32 / 10.0',
+  linkedin: 'https://www.linkedin.com/in/abinashswain-',
+  cgpa: '9.01 / 10',
   college: 'Centurion University of Technology and Management (CUTM)',
   
   quickStats: [
     { label: 'Current Role', value: 'AI/ML Developer', subtext: 'RAG & Neural Networks' },
     { label: 'Primary Focus', value: 'Predictive ML', subtext: 'Classification & Regression' },
     { label: 'RAG Systems', value: 'Active', subtext: 'Vector Search & Grounding' },
-    { label: 'Certifications', value: '8+', subtext: 'Oracle, Anthropic, TCS iON, TutorialsPoint, InternPe' }
+    { label: 'Certifications', value: '7', subtext: 'Anthropic, Oracle, Databricks, Adobe, Helsinki, Forage' }
   ],
 
   projects: [
@@ -336,19 +336,6 @@ Based in Bhubaneswar, Odisha, India, I am actively seeking AI/ML engineering int
       imageSrc: 'https://i.ibb.co/hJ1VG4Qy/deloitte-page-0001.jpg'
     },
     {
-      id: 'cert-skill-india-inventory',
-      title: 'AI-Powered Smart Inventory Management System using Python',
-      issuer: 'TutorialsPoint Academy • Skill India / NSDC',
-      date: 'July 29, 2026',
-      credentialId: 'TP-1OTGS7EX',
-      verificationUrl: 'https://verify.tutorialspoint.com',
-      badge: 'Skill India / NSDC Certified',
-      category: 'Industry Training',
-      description: 'Completed intensive 6-week online training on TutorialsPoint Academy covering AI-driven inventory demand forecasting, pattern detection algorithms, automated replenishment pipelines, and ISO 9001/27001 compliant workflows.',
-      skills: ['Python Inventory AI', 'Demand Forecasting', 'Pattern Detection', 'Workflow Automation'],
-      imageSrc: 'https://i.ibb.co/W4NbXGh7/internship-tutorialspoint-page-0001.jpg'
-    },
-    {
       id: 'cert-internpe-data-analyst',
       title: 'Data Analyst Internship Certificate',
       issuer: 'InternPe',
@@ -368,18 +355,7 @@ Based in Bhubaneswar, Odisha, India, I am actively seeking AI/ML engineering int
       category: 'Cloud & AI',
       description: 'Professional certification covering Claude platforms, APIs, and AI agent automation workflows.',
       skills: ['Claude Platforms', 'Anthropic APIs', 'AI Agent Automation', 'Prompt Engineering']
-    },
-    {
-      id: 'cert-tcs-ion-communication',
-      title: 'Communication and Interview Skills',
-      issuer: 'TCS iON',
-      date: '2026',
-      badge: 'Professional Development',
-      category: 'Industry Training',
-      description: 'Professional development certification focused on communication and interview readiness.',
-      skills: ['Communication', 'Interview Skills', 'Professional Development']
-    }
-  ],
+    },],
 
   education: [
     {
@@ -389,7 +365,7 @@ Based in Bhubaneswar, Odisha, India, I am actively seeking AI/ML engineering int
       location: 'Bhubaneswar, Odisha, India',
       score: 'Currently pursuing',
       scoreLabel: 'Computer Science & Engineering',
-      period: 'August 2024 - Present',
+      period: 'August 2024 - Expected 2028',
       highlights: [
         'Specialization in Artificial Intelligence and Machine Learning',
         'Coursework spanning neural networks, predictive modeling, data analysis, and software development'
@@ -438,25 +414,7 @@ Based in Bhubaneswar, Odisha, India, I am actively seeking AI/ML engineering int
         'Use Python, Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn, and Google Colab'
       ],
       skills: ['Python', 'Neural Networks', 'Scikit-Learn', 'Pandas', 'NumPy', 'EDA', 'Predictive Modeling']
-    },
-    {
-      id: 'exp-tutorialspoint',
-      role: 'AI/ML Developer (RAG, Fine-Tuning & Deep Learning)',
-      company: 'TutorialsPoint Academy',
-      location: 'Remote',
-      period: 'June 2026 - Present',
-      type: 'Developer',
-      responsibilities: [
-        'Develop an AI-powered Smart Inventory Management System using deep learning and semantic intelligence',
-        'Execute supervised fine-tuning on open-source LLMs for warehouse terminology and operations tracking',
-        'Design a RAG framework with vector search over corporate inventory logs',
-        'Engineer neural networks for product demand forecasting and safety-stock workflows',
-        'Tune token embeddings and similarity thresholds to improve retrieval precision and reduce hallucinations',
-        'Build data orchestration pipelines for model evaluation and production deployment'
-      ],
-      skills: ['Python', 'RAG', 'Fine-Tuning', 'Deep Learning', 'Vector Databases', 'Embeddings', 'Demand Forecasting']
-    }
-  ],
+    },],
 
   skills: [
     {
@@ -700,17 +658,6 @@ Based in Bhubaneswar, Odisha, India, I am actively seeking AI/ML engineering int
       thumbnail: 'https://i.ibb.co/hJ1VG4Qy/deloitte-page-0001.jpg',
       mediaUrl: 'https://i.ibb.co/hJ1VG4Qy/deloitte-page-0001.jpg',
       description: 'Forensic analytics, corporate data integrity, and high-stakes risk quantification simulation.',
-      favorite: true,
-      year: '2026'
-    },
-    {
-      id: 'cert-skill-india',
-      title: 'Skill India / NSDC AI Inventory Management Certification',
-      category: 'Certificates',
-      type: 'image',
-      thumbnail: 'https://i.ibb.co/W4NbXGh7/internship-tutorialspoint-page-0001.jpg',
-      mediaUrl: 'https://i.ibb.co/W4NbXGh7/internship-tutorialspoint-page-0001.jpg',
-      description: 'Skill India and TutorialsPoint Academy certified training in AI-driven predictive replenishment.',
       favorite: true,
       year: '2026'
     },
@@ -1004,10 +951,10 @@ Key Projects & Case Studies:
 3. TeamCopilot — Autonomous Incident Triage Copilot (LangGraph agent with dynamic Jira/GitHub tool calling, 68% MTTA reduction)
 4. NeuralRank & Explain (Two-stage Faiss + LambdaMART ranking with streaming LLM attribution, 0.892 NDCG@10)
 
-Education: B.Tech AI/ML @ Centurion University CUTM (8.32 CGPA)
+Education: B.Tech AI/ML @ Centurion University CUTM (9.01 CGPA)
 Certifications: Oracle Certified Foundations Associate (Agentic AI), Tata GenAI Job Simulation, Deloitte Data Analytics
 
-Contact: swainabinash839@gmail.com | Phone: +91-7077475818 | LinkedIn: https://www.linkedin.com/in/abinash-swain-a941a3330/`
+Contact: swainabinash839@gmail.com | Phone: +91-7077475818 | LinkedIn: https://www.linkedin.com/in/abinashswain-/`
   }
 };
 
