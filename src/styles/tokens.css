@@ -1,0 +1,166 @@
+:root {
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-bg-canvas: #111318;
+  --color-bg-surface: rgba(23, 27, 34, 0.86);
+  --color-bg-elevated: rgba(36, 43, 53, 0.82);
+  --color-bg-overlay: rgba(17, 19, 24, 0.98);
+  --color-bg-control: rgba(32, 38, 48, 0.9);
+
+  --color-text-primary: #e8edf3;
+  --color-text-secondary: rgba(169, 179, 192, 0.88);
+  --color-text-tertiary: rgba(127, 138, 152, 0.82);
+  --color-text-inverse: #111318;
+  --color-text-disabled: rgba(127, 138, 152, 0.5);
+
+  --color-border-subtle: rgba(52, 61, 73, 0.82);
+  --color-border-default: rgba(52, 61, 73, 0.96);
+  --color-border-strong: rgba(129, 140, 248, 0.5);
+
+  --color-action-primary: #ffffff;
+  --color-action-primary-hover: #dfefff;
+  --color-action-primary-active: #cfe3ff;
+  --color-action-secondary: rgba(255, 255, 255, 0.07);
+
+  --color-focus-ring: #67e8f9;
+
+  --color-status-success: #54e39b;
+  --color-status-warning: #ffc98a;
+  --color-status-danger: #ff6b6b;
+  --color-status-info: #818cf8;
+
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 8px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  --shadow-subtle: 0 8px 18px rgba(0, 0, 0, 0.18);
+  --shadow-surface: 0 14px 34px rgba(0, 0, 0, 0.28);
+  --shadow-window: 0 24px 60px rgba(0, 0, 0, 0.38);
+}
+
+.portfolio-landing--day {
+  --color-bg-canvas: #f6fbff;
+  --color-bg-surface: rgba(248, 253, 255, 0.82);
+  --color-bg-elevated: rgba(224, 247, 255, 0.62);
+  --color-bg-overlay: rgba(255, 255, 255, 0.76);
+  --color-bg-control: rgba(255, 255, 255, 0.66);
+
+  --color-text-primary: #18343e;
+  --color-text-secondary: rgba(24, 52, 62, 0.82);
+  --color-text-tertiary: rgba(24, 52, 62, 0.64);
+  --color-text-inverse: #f2fbff;
+  --color-text-disabled: rgba(24, 52, 62, 0.42);
+
+  --color-border-subtle: rgba(8, 27, 37, 0.14);
+  --color-border-default: rgba(8, 27, 37, 0.2);
+  --color-border-strong: rgba(0, 137, 206, 0.44);
+
+  --color-action-primary: #18343e;
+  --color-action-primary-hover: #102832;
+  --color-action-primary-active: #091d27;
+  --color-action-secondary: rgba(255, 255, 255, 0.48);
+
+  --color-focus-ring: #087681;
+
+  --color-status-success: #117a59;
+  --color-status-warning: #b66a00;
+  --color-status-danger: #bf3f3f;
+  --color-status-info: #006fc4;
+}
+
+/* ========== macOS materials ========== */
+/* One glass recipe for every desktop surface (menu bar, Dock rail, window
+   titlebars, Spotlight, Control Center, Finder). Blur + saturation are the
+   material; each surface keeps its own tint and border. */
+.mac-glass {
+  backdrop-filter: blur(25px) saturate(180%);
+  -webkit-backdrop-filter: blur(25px) saturate(180%);
+}
+
+/* ========== macOS motion system ==========
+   One timing vocabulary for the desktop. --mac-ease-system is the settle curve window
+   geometry already used; --mac-ease-out is the expo curve panels pop with; --mac-slow
+   is reserved for travel (minimise), the rest are appearance/disappearance. */
+:root {
+  --mac-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --mac-ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
+  --mac-ease-system: cubic-bezier(0.32, 0.72, 0, 1);
+  --mac-fast: 150ms;
+  --mac-normal: 250ms;
+  --mac-slow: 400ms;
+}
+
+/* Window frames animate geometry only for Zoom/restore, never during a pointer
+   gesture: the gesture layer sets transition:none while it runs. */
+.window-geom {
+  transition: left .3s var(--mac-ease-system), top .3s var(--mac-ease-system),
+              width .3s var(--mac-ease-system), height .3s var(--mac-ease-system);
+}
+
+/* tailwindcss-animate is not a dependency here, so the animate-in family these
+   fourteen surfaces already reference (menus, Control Center, Spotlight, Finder,
+   app modals, boot + lock screens) is defined against the tokens above.
+   fill-mode stays backwards, never forwards: a pinned scale(1) would outrank every
+   hover transform on the same element. */
+@keyframes mac-fade-in { from { opacity: 0 } }
+@keyframes mac-zoom-in { from { opacity: 0; transform: scale(var(--mac-zoom-from, .95)) } }
+
+.animate-in {
+  animation-duration: var(--mac-normal);
+  animation-timing-function: var(--mac-ease-out);
+  animation-fill-mode: backwards;
+}
+.animate-in.fade-in { animation-name: mac-fade-in; }
+/* after fade-in so the paired class wins, and the zoom keyframe already fades */
+.animate-in.zoom-in-95 { animation-name: mac-zoom-in; --mac-zoom-from: .95; }
+.animate-in.zoom-in-90 { animation-name: mac-zoom-in; --mac-zoom-from: .9; }
+.animate-in.duration-100 { animation-duration: 100ms; }
+.animate-in.duration-150 { animation-duration: var(--mac-fast); }
+.animate-in.duration-200 { animation-duration: 200ms; }
+.animate-in.duration-300 { animation-duration: 300ms; }
+.animate-in.duration-500 { animation-duration: 500ms; }
+.animate-in.duration-700 { animation-duration: 700ms; }
+
+/* App launch bounce: three damped arcs and the icon rests. macOS bounces once per
+   launch, not on a loop, and it rides the icon wrapper so the Dock tile keeps its
+   own magnification transform. */
+@keyframes mac-dock-bounce {
+  0%, 100% { transform: translateY(0); }
+  15% { transform: translateY(-16px); }
+  30% { transform: translateY(0); }
+  45% { transform: translateY(-8px); }
+  60% { transform: translateY(0); }
+  75% { transform: translateY(-3px); }
+  90% { transform: translateY(0); }
+}
+.dock-bounce { animation: mac-dock-bounce 1.15s var(--mac-ease-in-out); }
+
+/* Settings > Motion switches, and the OS preference, both land on these rules. */
+.mac-no-motion .animate-in,
+.mac-no-motion .dock-bounce,
+.mac-no-motion .window-geom,
+.mac-no-motion.animate-in,
+.mac-no-motion.dock-bounce,
+.mac-no-motion.window-geom {
+  animation: none;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window-geom,
+  .animate-in,
+  .dock-bounce {
+    animation: none;
+    transition: none;
+  }
+}

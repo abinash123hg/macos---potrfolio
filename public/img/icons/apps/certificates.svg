@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#FFD264" />
+      <stop offset="0.5" stop-color="#FFB01F" />
+      <stop offset="1" stop-color="#F08200" />
+    </linearGradient>
+    <radialGradient id="sheen" cx="0.5" cy="0.02" r="0.9">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55" />
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.1" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="glyph" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="1" stop-color="#F1F1F6" />
+    </linearGradient>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF9E1B" />
+      <stop offset="1" stop-color="#D96A00" />
+    </linearGradient>
+    <filter id="ds" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.32" />
+    </filter>
+  </defs>
+  <rect x="14" y="14" width="484" height="484" rx="114" fill="url(#bg)" />
+  <rect x="14" y="14" width="484" height="484" rx="114" fill="url(#sheen)" />
+
+  <!-- ribbons -->
+  <g filter="url(#ds)" transform="translate(256 256) scale(0.9) translate(-256 -256)">
+    <path d="M206 288l-30 140 60-34 22 40-18-146z" fill="url(#ribbon)" />
+    <path d="M306 288l30 140-60-34-22 40 18-146z" fill="url(#ribbon)" opacity="0.82" />
+  </g>
+
+  <!-- seal -->
+  <g filter="url(#ds)" transform="translate(256 256) scale(0.9) translate(-256 -256)">
+    <circle cx="256" cy="212" r="102" fill="url(#glyph)" />
+    <circle cx="256" cy="212" r="78" fill="none" stroke="#FFA51F" stroke-width="7" stroke-opacity="0.85" />
+  </g>
+  <path
+    d="M256 164l16.5 34.2 37.5 5.4-27.2 26.5 6.5 37.4L256 250.9l-33.3 17.1 6.5-37.4-27.2-26.5 37.5-5.4z"
+    fill="#FF9F0A"
+  />
+  <rect x="15.5" y="15.5" width="481" height="481" rx="112.5" fill="none" stroke="#ffffff" stroke-opacity="0.38" stroke-width="1.5" />
+  <rect x="14" y="14" width="484" height="484" rx="114" fill="none" stroke="#000000" stroke-opacity="0.14" />
+</svg>

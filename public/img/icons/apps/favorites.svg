@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#FFB4D8" />
+      <stop offset="0.5" stop-color="#F7559B" />
+      <stop offset="1" stop-color="#B0125B" />
+    </linearGradient>
+    <radialGradient id="sheen" cx="0.5" cy="0.02" r="0.9">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55" />
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.1" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="glyph" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="1" stop-color="#FFE6F1" />
+    </linearGradient>
+    <filter id="ds" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.34" />
+    </filter>
+  </defs>
+  <rect x="14" y="14" width="484" height="484" rx="114" fill="url(#bg)" />
+  <rect x="14" y="14" width="484" height="484" rx="114" fill="url(#sheen)" />
+  <g filter="url(#ds)" transform="translate(256 256) scale(0.9) translate(-256 -256)">
+    <path
+      d="M256 96l48.5 98.3 108.5 15.8-78.5 76.5 18.5 108-97-51-97 51 18.5-108L99 210.1l108.5-15.8z"
+      fill="url(#glyph)"
+    />
+    <path
+      d="M256 158l31 63 69.5 10-50 48.7 11.8 69L256 316l-62.3 32.7L205.5 280l-50-48.7 69.5-10z"
+      fill="#F7559B"
+      opacity="0.22"
+    />
+  </g>
+  <rect x="15.5" y="15.5" width="481" height="481" rx="112.5" fill="none" stroke="#ffffff" stroke-opacity="0.38" stroke-width="1.5" />
+  <rect x="14" y="14" width="484" height="484" rx="114" fill="none" stroke="#000000" stroke-opacity="0.16" />
+</svg>

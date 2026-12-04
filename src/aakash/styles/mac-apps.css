@@ -1,0 +1,147 @@
+/* ========================================
+   macOS app surfaces for the portfolio apps
+   ========================================
+   The portfolio content came from a mobile-first design: 24px radii, drop
+   shadows and a transparent body, which reads as an app floating over the
+   wallpaper rather than a real Mac window.
+
+   These apps are authored as a dark UI (their light branch has white text on
+   white cards), so the surface keeps its own dark appearance in both desktop
+   appearances — like a dark-themed Mac app — while the window chrome around it
+   still follows System Settings > Appearance.
+
+   Everything here is scoped to `.mac-app` (the root of each ported app) so the
+   Liquid Glass chrome and the system apps are untouched. */
+
+.mac-app {
+  --mac-text-primary: rgba(255, 255, 255, 0.92);
+  --mac-text-secondary: rgba(235, 235, 245, 0.6);
+  --mac-hairline: rgba(255, 255, 255, 0.09);
+  --mac-content-bg: rgba(30, 30, 32, 0.88);
+  --mac-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --mac-control-hover: rgba(255, 255, 255, 0.08);
+
+  position: relative;
+  /* The window body is `overflow-y-hidden` with a fixed height; without an
+     explicit height the app root grows past it, so its own `overflow-y-auto`
+     never engages and everything below the fold becomes unreachable. */
+  height: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--mac-content-bg);
+  color: var(--mac-text-primary);
+  font-size: 13px;
+  letter-spacing: -0.005em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  /* The app surface is opaque enough that it does not need to sit in the
+     window's backdrop-blur layer, so it gets its own paint layer instead of
+     repainting the blurred shell on every scroll frame. */
+  transform: translateZ(0);
+}
+
+/* Notes / Photos / Videos were laid out for a fixed phone screen. */
+.mac-app.overflow-hidden {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* The mobile layout reserved 4rem at the bottom for a phone dock. */
+.mac-app.pb-16 {
+  padding-bottom: 14px;
+}
+
+/* Cards: macOS uses 10–12px corners and a hairline, never a 24px radius plus a
+   coloured drop shadow. `.border` is required so profile monograms (which use
+   border-2) keep their own squircle radius. */
+.mac-app .rounded-3xl.border {
+  border-radius: 12px;
+}
+
+.mac-app .rounded-2xl {
+  border-radius: 9px;
+}
+
+.mac-app .rounded-3xl.shadow-xl {
+  border-radius: 18px;
+}
+
+.mac-app .shadow-md,
+.mac-app .shadow-lg,
+.mac-app .shadow-xl {
+  box-shadow: var(--mac-card-shadow);
+}
+
+/* Uppercase micro-labels were tuned for a phone; tighten them for 13px UI. */
+.mac-app .tracking-wider {
+  letter-spacing: 0.06em;
+}
+
+/* Light appearance: the app stays dark, but its scrollbar should too. */
+:root:not(.dark) .mac-app ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  background-clip: content-box;
+}
+
+/* --------- Unified toolbar (replaces the mobile nav bar) --------- */
+
+.mac-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 13px;
+  background: transparent;
+  border-bottom: 0.5px solid var(--mac-hairline);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.mac-toolbar--transparent {
+  border-bottom: 0;
+}
+
+.mac-toolbar-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--mac-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mac-toolbar-subtitle {
+  margin-left: 7px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--mac-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mac-toolbar-back {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-left: -4px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--mac-text-secondary);
+  cursor: default;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.mac-toolbar-back:hover {
+  background: var(--mac-control-hover);
+  color: var(--mac-text-primary);
+}

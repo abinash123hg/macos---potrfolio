@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#C9C9D1" />
+      <stop offset="0.5" stop-color="#9A9AA3" />
+      <stop offset="1" stop-color="#5F5F68" />
+    </linearGradient>
+    <radialGradient id="sheen" cx="0.5" cy="0.02" r="0.9">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55" />
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.1" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="glyph" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="1" stop-color="#EDEDF2" />
+    </linearGradient>
+    <filter id="ds" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.32" />
+    </filter>
+  </defs>
+  <rect x="14" y="14" width="484" height="484" rx="114" fill="url(#bg)" />
+  <rect x="14" y="14" width="484" height="484" rx="114" fill="url(#sheen)" />
+  <g filter="url(#ds)" transform="translate(256 256) scale(0.9) translate(-256 -256)">
+    <path d="M148 92h150l66 66v262a30 30 0 0 1-30 30H148a30 30 0 0 1-30-30V122a30 30 0 0 1 30-30z" fill="url(#glyph)" />
+    <path d="M298 92l66 66h-66z" fill="#C7C7D0" />
+    <rect x="178" y="164" width="152" height="18" rx="9" fill="#5F5F68" />
+    <rect x="178" y="206" width="112" height="12" rx="6" fill="#8E8E99" />
+    <rect x="178" y="238" width="152" height="12" rx="6" fill="#8E8E99" opacity="0.8" />
+    <rect x="178" y="270" width="128" height="12" rx="6" fill="#8E8E99" opacity="0.8" />
+    <rect x="178" y="302" width="152" height="12" rx="6" fill="#8E8E99" opacity="0.6" />
+    <path d="M178 358c18-16 30 12 48-2s26 10 44 0" fill="none" stroke="#FF9F0A" stroke-width="9" stroke-linecap="round" />
+  </g>
+  <rect x="15.5" y="15.5" width="481" height="481" rx="112.5" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="1.5" />
+  <rect x="14" y="14" width="484" height="484" rx="114" fill="none" stroke="#000000" stroke-opacity="0.16" />
+</svg>
