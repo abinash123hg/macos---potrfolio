@@ -189,14 +189,6 @@
   letter-spacing: -.03em;
 }
 .pd-mark b { font-weight: 500; opacity: .8; }
-.pd-mark-dot {
-  width: 16px;
-  height: 16px;
-  flex: none;
-  border-radius: 5px;
-  background: var(--pd-page-tile);
-  box-shadow: inset 0 0 0 3px var(--pd-page-paper);
-}
 .pd-enter {
   display: inline-flex;
   align-items: center;

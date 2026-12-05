@@ -254,7 +254,6 @@ export default function Landing({ children, onEnterPortfolio }: Props) {
     <div className="pendulum-page portfolio-landing-page" style={headerVars}>
       <header className="pd-top">
         <a className="pd-mark" href="#" aria-label={site.brand + " " + site.brandSub}>
-          <span className="pd-mark-dot" aria-hidden="true" />
           <span>{site.brand}</span>
           {site.brandSub ? <b>{site.brandSub}</b> : null}
         </a>
