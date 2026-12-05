@@ -54,7 +54,7 @@ export default function Mobile(props: MacActions) {
     backgroundImage: `url(${dark ? activeWallpaper.night : activeWallpaper.day})`,
     backgroundSize: "cover",
     backgroundPosition: "center",
-    filter: `brightness(${(brightness as number) * 0.7 + 50}%)`,
+    filter: `brightness(${Math.min(100, (brightness as number) * 0.7 + 50)}%)`,
     transition: "filter 0.3s ease",
   };
 

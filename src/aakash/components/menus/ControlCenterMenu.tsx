@@ -78,16 +78,16 @@ interface SliderCardProps {
 
 /** macOS slider card: filled track, leading glyph, live percentage. */
 const SliderCard = ({ label, value, onChange, icon }: SliderCardProps) => (
-  <div className="rounded-[14px] bg-white/70 dark:bg-white/[0.07] mac-glass border border-white/80 dark:border-white/10 p-3 shadow-xs">
+  <div className="rounded-[14px] bg-white/95 dark:bg-white/[0.07] mac-glass border border-black/10 dark:border-white/10 p-3 shadow-xs">
     <div className="flex items-center justify-between text-[11.5px] font-semibold text-neutral-900 dark:text-white mb-1.5">
       <span>{label}</span>
       <span className="text-[10px] font-normal text-neutral-500 dark:text-white/55">
         {Math.round(value)}%
       </span>
     </div>
-    <div className="relative h-7 bg-black/10 dark:bg-black/35 rounded-full flex items-center px-2 overflow-hidden shadow-inner">
+    <div className="relative h-7 bg-black/15 dark:bg-black/35 rounded-full flex items-center px-2 overflow-hidden shadow-inner">
       <div
-        className="absolute top-0 bottom-0 left-0 bg-white dark:bg-white/85 shadow-xs rounded-full transition-[width] duration-75"
+        className="absolute top-0 bottom-0 left-0 bg-white dark:bg-white/85 border border-black/10 dark:border-transparent shadow-xs rounded-full transition-[width] duration-75"
         style={{ width: `${value}%` }}
       />
       <span
@@ -182,12 +182,12 @@ export default function ControlCenterMenu({
       onClick={(event) => event.stopPropagation()}
       className={
         isMobile
-          ? "fixed inset-x-0 top-0 z-[9990] rounded-b-[28px] px-3.5 pb-5 pt-14 text-neutral-800 dark:text-white bg-[#eef2f8]/90 dark:bg-[#1c1c1e]/90 mac-glass border-b border-white/80 dark:border-white/10 shadow-[0_24px_50px_rgba(0,0,0,0.28)] max-h-screen overflow-y-auto no-scrollbar select-none"
-          : "fixed top-[32px] right-3 z-[9999] w-[325px] rounded-[18px] p-3 text-neutral-800 dark:text-white bg-[#eef2f8]/80 dark:bg-[#1f1f22]/85 mac-glass border border-white/80 dark:border-white/10 shadow-[0_24px_50px_rgba(0,0,0,0.22),0_4px_12px_rgba(0,0,0,0.08),inset_0_1px_1px_rgba(255,255,255,0.9)] dark:shadow-[0_24px_50px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.12)] select-none"
+          ? "fixed inset-x-0 top-0 z-[9990] rounded-b-[28px] px-3.5 pb-5 pt-14 text-neutral-800 dark:text-white bg-[#eef2f8]/90 dark:bg-[#1c1c1e]/90 mac-glass border-b border-black/10 dark:border-white/10 shadow-[0_24px_50px_rgba(0,0,0,0.28)] max-h-screen overflow-y-auto no-scrollbar select-none"
+          : "fixed top-[32px] right-3 z-[9999] w-[325px] rounded-[18px] p-3 text-neutral-800 dark:text-white bg-[#eef2f8]/80 dark:bg-[#1f1f22]/85 mac-glass border border-black/10 dark:border-white/10 shadow-[0_24px_50px_rgba(0,0,0,0.22),0_4px_12px_rgba(0,0,0,0.08),inset_0_1px_1px_rgba(255,255,255,0.9)] dark:shadow-[0_24px_50px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.12)] select-none"
       }
     >
       {/* System indicator pill */}
-      <div className="mb-2.5 px-3 py-2 rounded-[13px] bg-white/70 dark:bg-white/[0.07] mac-glass border border-white/80 dark:border-white/10 shadow-xs flex items-center justify-between">
+      <div className="mb-2.5 px-3 py-2 rounded-[13px] bg-white/95 dark:bg-white/[0.07] mac-glass border border-black/10 dark:border-white/10 shadow-xs flex items-center justify-between">
         <div className="flex items-center gap-2.5">
           <div className="w-6 h-6 rounded-full bg-orange-500 flex items-center justify-center text-white shadow-xs">
             <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -206,7 +206,7 @@ export default function ControlCenterMenu({
 
       {/* Connectivity + Focus / theme / recruiter view */}
       <div className={`grid gap-2.5 mb-2.5 ${isMobile ? "grid-cols-1" : "grid-cols-2"}`}>
-        <div className="rounded-[14px] bg-white/70 dark:bg-white/[0.07] mac-glass border border-white/80 dark:border-white/10 p-2 shadow-xs space-y-1.5">
+        <div className="rounded-[14px] bg-white/95 dark:bg-white/[0.07] mac-glass border border-black/10 dark:border-white/10 p-2 shadow-xs space-y-1.5">
           <ToggleRow
             icon={<Wifi className="w-3.5 h-3.5 stroke-[2.2]" />}
             title="Wi-Fi"
@@ -234,7 +234,7 @@ export default function ControlCenterMenu({
           <div
             data-haptic="toggle"
             onClick={toggleFocus}
-            className="rounded-[14px] bg-white/70 dark:bg-white/[0.07] mac-glass border border-white/80 dark:border-white/10 p-2.5 shadow-xs flex items-center justify-between hover:bg-white/85 dark:hover:bg-white/[0.1] transition-all cursor-pointer flex-1"
+            className="rounded-[14px] bg-white/95 dark:bg-white/[0.07] mac-glass border border-black/10 dark:border-white/10 p-2.5 shadow-xs flex items-center justify-between hover:bg-neutral-100 dark:hover:bg-white/[0.1] transition-all cursor-pointer flex-1"
           >
             <div className="flex items-center gap-2 min-w-0">
               <div
@@ -262,7 +262,7 @@ export default function ControlCenterMenu({
             <div
               data-haptic="toggle"
               onClick={toggleDark}
-              className="rounded-[14px] p-2.5 flex flex-col items-center justify-center gap-1 transition-all cursor-pointer border bg-white/70 dark:bg-white/[0.07] border-white/80 dark:border-white/10 hover:bg-white/90 dark:hover:bg-white/[0.1] shadow-xs"
+              className="rounded-[14px] p-2.5 flex flex-col items-center justify-center gap-1 transition-all cursor-pointer border bg-white/95 dark:bg-white/[0.07] border-black/10 dark:border-white/10 hover:bg-neutral-100 dark:hover:bg-white/[0.1] shadow-xs"
             >
               {dark ? (
                 <Moon className="w-4 h-4 text-[#8b8bff]" />
@@ -277,7 +277,7 @@ export default function ControlCenterMenu({
             <div
               data-haptic="open"
               onClick={openRecruiterView}
-              className="rounded-[14px] p-2.5 flex flex-col items-center justify-center gap-1 transition-all cursor-pointer border bg-white/70 dark:bg-white/[0.07] border-white/80 dark:border-white/10 hover:bg-white/90 dark:hover:bg-white/[0.1] shadow-xs"
+              className="rounded-[14px] p-2.5 flex flex-col items-center justify-center gap-1 transition-all cursor-pointer border bg-white/95 dark:bg-white/[0.07] border-black/10 dark:border-white/10 hover:bg-neutral-100 dark:hover:bg-white/[0.1] shadow-xs"
             >
               <BriefcaseBusiness className="w-4 h-4 text-[#007aff]" />
               <span className="text-[9.5px] font-medium text-neutral-700 dark:text-white/80 text-center leading-tight">
@@ -304,7 +304,7 @@ export default function ControlCenterMenu({
         />
 
         {/* Now playing */}
-        <div className="rounded-[14px] bg-white/70 dark:bg-white/[0.07] mac-glass border border-white/80 dark:border-white/10 p-3 shadow-xs flex items-center justify-between gap-2">
+        <div className="rounded-[14px] bg-white/95 dark:bg-white/[0.07] mac-glass border border-black/10 dark:border-white/10 p-3 shadow-xs flex items-center justify-between gap-2">
           <div className="flex items-center gap-3 min-w-0">
             {music.cover ? (
               <img

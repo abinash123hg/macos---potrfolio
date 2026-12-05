@@ -281,7 +281,9 @@ export default function Desktop(props: MacActions) {
     backgroundImage: `url(${dark ? activeWallpaper.night : activeWallpaper.day})`,
     backgroundSize: "cover",
     backgroundPosition: "center",
-    filter: `brightness(${(brightness as number) * 0.7 + 50}%)`
+    // Cap at 100%: above it the filter washes the whole desktop (and Control
+    // Center) out to white in day mode instead of brightening anything.
+    filter: `brightness(${Math.min(100, (brightness as number) * 0.7 + 50)}%)`
   };
   bgStyle["trans" + "ition"] = "filter 0.3s ea" + "se";
 
