@@ -46,6 +46,12 @@ html:has(.portfolio-landing--day) {
   color-scheme: light;
 }
 
+/* Day mode on the macOS desktop: native scrollbars and form controls follow the
+   light appearance too. Scoped to the macOS shell so the iOS view is untouched. */
+html:not(.dark):has(.dock-tooltip) {
+  color-scheme: light;
+}
+
 /* Skip-to-content link: visually hidden until keyboard focus. */
 .skip-link {
   position: absolute;

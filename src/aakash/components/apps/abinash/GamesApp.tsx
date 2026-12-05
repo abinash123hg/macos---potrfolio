@@ -116,7 +116,7 @@ export const GamesApp: React.FC = () => {
   };
 
   return (
-    <div className="h-full w-full flex flex-col bg-neutral-950/90 text-neutral-100 overflow-hidden select-text">
+    <div className="games-surface h-full w-full flex flex-col bg-neutral-950/90 text-neutral-100 overflow-hidden select-text">
       {/* Top Bar */}
       <div className="p-3 border-b border-neutral-800 bg-neutral-900/40 flex flex-wrap items-center justify-between gap-2 shrink-0">
         <div className="flex items-center gap-2">

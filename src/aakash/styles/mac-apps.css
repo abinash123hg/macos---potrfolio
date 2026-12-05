@@ -5,10 +5,10 @@
    shadows and a transparent body, which reads as an app floating over the
    wallpaper rather than a real Mac window.
 
-   These apps are authored as a dark UI (their light branch has white text on
-   white cards), so the surface keeps its own dark appearance in both desktop
-   appearances — like a dark-themed Mac app — while the window chrome around it
-   still follows System Settings > Appearance.
+   These apps follow System Settings > Appearance: in day mode the surface is
+   white with dark text (matching Finder and Mail), in night mode the surface
+   keeps its dark appearance. The window chrome around it follows the same
+   appearance.
 
    Everything here is scoped to `.mac-app` (the root of each ported app) so the
    Liquid Glass chrome and the system apps are untouched. */
@@ -20,6 +20,8 @@
   --mac-content-bg: rgba(30, 30, 32, 0.88);
   --mac-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
   --mac-control-hover: rgba(255, 255, 255, 0.08);
+  --mac-panel-bg: rgba(255, 255, 255, 0.72);
+  --mac-panel-border: rgba(0, 0, 0, 0.1);
 
   position: relative;
   /* The window body is `overflow-y-hidden` with a fixed height; without an
@@ -41,6 +43,100 @@
      window's backdrop-blur layer, so it gets its own paint layer instead of
      repainting the blurred shell on every scroll frame. */
   transform: translateZ(0);
+}
+
+/* Light appearance: the app surface follows System Settings > Appearance and
+   renders a white background with dark text, matching Finder and Mail. */
+:root:not(.dark) :is(.mac-app, .games-surface) {
+  --mac-text-primary: rgba(0, 0, 0, 0.87);
+  --mac-text-secondary: rgba(60, 60, 67, 0.6);
+  --mac-hairline: rgba(0, 0, 0, 0.12);
+  --mac-content-bg: #ffffff;
+  --mac-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  --mac-control-hover: rgba(0, 0, 0, 0.06);
+  --mac-panel-bg: rgba(245, 245, 247, 0.9);
+  --mac-panel-border: rgba(0, 0, 0, 0.1);
+  color: rgba(0, 0, 0, 0.87);
+}
+
+/* Dark panels authored without an isDark branch stay dark in dark mode but
+   flip to a light panel in light mode (scoped so iOS styling is untouched). */
+:root:not(.dark) .mac-app .bg-zinc-950\/80,
+:root:not(.dark) .mac-app .bg-zinc-950\/90,
+:root:not(.dark) .mac-app .bg-zinc-950,
+:root:not(.dark) .mac-app .bg-zinc-900\/90,
+:root:not(.dark) .mac-app .bg-zinc-900\/85,
+:root:not(.dark) .mac-app .bg-zinc-900\/80,
+:root:not(.dark) .mac-app .bg-zinc-900\/75,
+:root:not(.dark) .mac-app .bg-zinc-900\/70,
+:root:not(.dark) .mac-app .bg-zinc-900,
+:root:not(.dark) .mac-app .bg-zinc-800,
+:root:not(.dark) .mac-app .bg-zinc-700,
+:root:not(.dark) .mac-app .bg-neutral-950\/90,
+:root:not(.dark) .mac-app .bg-neutral-900\/90,
+:root:not(.dark) .mac-app .bg-neutral-900\/60,
+:root:not(.dark) .mac-app .bg-neutral-900\/40 {
+  background-color: var(--mac-panel-bg);
+}
+:root:not(.dark) .mac-app .border-white\/10,
+:root:not(.dark) .mac-app .border-neutral-800 {
+  border-color: var(--mac-panel-border);
+}
+:root:not(.dark) .mac-app .text-white,
+:root:not(.dark) .mac-app .text-zinc-300,
+:root:not(.dark) .mac-app .text-zinc-200,
+:root:not(.dark) .mac-app .text-zinc-100,
+:root:not(.dark) .mac-app .text-neutral-100 {
+  color: rgba(0, 0, 0, 0.87);
+}
+
+/* Amber accents are tuned for dark cards; darken them for white surfaces so
+   section headings and tinted chips keep their contrast. */
+:root:not(.dark) :is(.mac-app, .games-surface) :is(.text-amber-400, .text-amber-300) {
+  color: #b45309;
+}
+
+:root:not(.dark) .mac-app :is(.hover\:bg-zinc-700, .hover\:bg-zinc-800):hover {
+  background-color: #e4e4e7;
+}
+
+/* --------- Games: same light treatment, scoped to its own root --------- */
+
+:root:not(.dark) .games-surface {
+  background: #ffffff;
+  color: rgba(0, 0, 0, 0.87);
+}
+
+:root:not(.dark) .games-surface :is(
+  .bg-neutral-950, .bg-neutral-950\/90, .bg-neutral-900, .bg-neutral-900\/90,
+  .bg-neutral-900\/70, .bg-neutral-900\/60, .bg-neutral-900\/50, .bg-neutral-900\/40,
+  .bg-neutral-800, .bg-neutral-700, .hover\:bg-neutral-700, .hover\:bg-neutral-800
+) {
+  background-color: #f4f4f5;
+}
+
+:root:not(.dark) .games-surface :is(.hover\:bg-neutral-700, .hover\:bg-neutral-800):hover {
+  background-color: #e4e4e7;
+}
+
+:root:not(.dark) .games-surface :is(.border-neutral-800, .border-neutral-700) {
+  border-color: var(--mac-panel-border);
+}
+
+:root:not(.dark) .games-surface :is(.text-white, .text-neutral-100, .text-neutral-200, .text-neutral-950) {
+  color: rgba(0, 0, 0, 0.87);
+}
+
+:root:not(.dark) .games-surface :is(.text-neutral-300, .text-neutral-400, .text-neutral-500, .text-neutral-600) {
+  color: rgba(60, 60, 67, 0.65);
+}
+
+:root:not(.dark) .games-surface :is(.text-cyan-400, .text-cyan-300, .text-cyan-500) {
+  color: #0e7490;
+}
+
+:root:not(.dark) .games-surface .text-amber-400 {
+  color: #b45309;
 }
 
 /* Notes / Photos / Videos were laid out for a fixed phone screen. */
@@ -80,10 +176,13 @@
   letter-spacing: 0.06em;
 }
 
-/* Light appearance: the app stays dark, but its scrollbar should too. */
+/* Light appearance: the app surface is white, so its scrollbar should be dark. */
 :root:not(.dark) .mac-app ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(0, 0, 0, 0.28);
   background-clip: content-box;
+}
+:root:not(.dark) .mac-app ::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 /* --------- Unified toolbar (replaces the mobile nav bar) --------- */

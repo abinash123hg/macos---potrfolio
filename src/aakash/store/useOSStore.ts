@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { useStore } from '../stores';
 
 type Handlers = {
   openApp: (id: string) => void;
@@ -68,10 +69,11 @@ let toastTimer: ReturnType<typeof setTimeout> | undefined;
 export const useOSStore = () => {
   const state = useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
 
-  // The portfolio apps are authored as a dark UI (their light branch has white
-  // text on white cards), so they keep that appearance in both desktop
-  // appearances. The window chrome around them follows System Settings.
-  const theme: 'light' | 'dark' = 'dark';
+  // Follow System Settings > Appearance: the apps render their light branch
+  // (white cards, dark text) when the desktop is in day mode, and their dark
+  // branch in night mode.
+  const dark = useStore((s) => s.dark);
+  const theme: 'light' | 'dark' = dark ? 'dark' : 'light';
 
   return {
     theme,
