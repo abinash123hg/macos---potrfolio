@@ -96,46 +96,19 @@ const FILESYSTEM: Record<string, FileItem[]> = {
   ],
 };
 
+// Sidebar: only entries that actually lead somewhere. Every folder in the
+// file system is listed, so the whole sidebar is visible without scrolling.
 const SIDEBAR_SECTIONS = [
-  {
-    title: "",
-    items: [
-      { id: "recents", label: "Recents", icon: "/img/icons/sf-icons/clock.svg" },
-      { id: "shared", label: "Shared", icon: "/img/icons/sf-icons/shared.svg" },
-    ],
-  },
   {
     title: "Favorites",
     items: [
-      { id: "home", label: "Applications", icon: "/img/icons/sf-icons/applications.svg" },
+      { id: "home", label: "Abinash", icon: "/img/icons/sf-icons/folder-home.svg", parent: "home" },
       { id: "desktop", label: "Desktop", icon: "/img/icons/sf-icons/desktop.svg", parent: "home" },
       { id: "documents", label: "Documents", icon: "/img/icons/sf-icons/doc.svg", parent: "home" },
       { id: "downloads", label: "Downloads", icon: "/img/icons/sf-icons/download.svg", parent: "home" },
-      { id: "pictures", label: "Screenshots", icon: "/img/icons/sf-icons/image.svg", parent: "home" },
-    ],
-  },
-  {
-    title: "iCloud",
-    items: [
-      { id: "icloud-drive", label: "iCloud Drive", icon: "/img/icons/sf-icons/cloud.svg" },
-    ],
-  },
-  {
-    title: "Locations",
-    items: [
-      { id: "macintosh-hd", label: "Macintosh HD", icon: "/img/icons/sf-icons/hard-drive.svg" },
-      { id: "airdrop", label: "AirDrop", icon: "/img/icons/sf-icons/airdrop.svg" },
-      { id: "network", label: "Network", icon: "/img/icons/sf-icons/network.svg" },
-      { id: "trash", label: "Trash", icon: "/img/icons/sf-icons/trash.svg" },
-    ],
-  },
-  {
-    title: "Tags",
-    items: [
-      { id: "tag-red", label: "Red", tagColor: "#FF3B30" },
-      { id: "tag-orange", label: "Orange", tagColor: "#FF9500" },
-      { id: "tag-blue", label: "Blue", tagColor: "#007AFF" },
-      { id: "tag-green", label: "Green", tagColor: "#34C759" },
+      { id: "music", label: "Music", icon: "/img/icons/sf-icons/music.svg", parent: "home" },
+      { id: "pictures", label: "Pictures", icon: "/img/icons/sf-icons/image.svg", parent: "home" },
+      { id: "repos", label: "Repositories", icon: "/img/icons/sf-icons/folder.svg", parent: "home" },
     ],
   },
 ];
@@ -247,14 +220,13 @@ export default function Finder() {
   };
 
   // ── Sidebar click handler ─────────────────────────────────────────────────
-  const sidebarClick = (id: string, parent?: string) => {
-    if (id === "google-drive" || id === "icloud-drive" || id === "macintosh-hd") {
-      setLocation("home");
+  // Every sidebar entry is a real folder in FILESYSTEM.home (or home itself),
+  // so the navigation always lands on an actual location.
+  const sidebarClick = (id: string, _parent?: string) => {
+    if (id === "home") {
       setPathStack(["home"]);
-      setMobileView("content");
-      return;
-    }
-    if (parent === "home") {
+      setLocation("home");
+    } else if (FILESYSTEM.home.some((f) => f.id === id)) {
       setPathStack(["home", id]);
       setLocation(id);
     } else {
