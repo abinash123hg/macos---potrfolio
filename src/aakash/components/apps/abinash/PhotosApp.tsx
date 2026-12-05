@@ -107,7 +107,7 @@ export const PhotosApp: React.FC = () => {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className="absolute inset-0 z-50 bg-black/90 backdrop-blur-2xl flex flex-col justify-between p-4"
+            className="absolute inset-0 z-50 bg-black/90 backdrop-blur-2xl flex flex-col justify-between p-4 dark-surface"
             onClick={() => setSelectedPhoto(null)}
           >
             {/* Modal Header */}

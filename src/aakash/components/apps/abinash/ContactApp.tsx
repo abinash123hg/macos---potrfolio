@@ -214,7 +214,6 @@ export const ContactApp: React.FC = () => {
                 />
               </div>
               <button
-                type="submit"
                 className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 font-bold text-white shadow-md flex items-center justify-center gap-1.5 transition-all active:scale-98"
               >
                 <Send className="w-3.5 h-3.5" />

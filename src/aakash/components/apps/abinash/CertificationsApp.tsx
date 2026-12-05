@@ -80,7 +80,7 @@ export const CertificationsApp: React.FC = () => {
 
             {/* Real Certificate Image Scan Preview */}
             {cert.imageSrc && (
-              <div className="w-full h-36 rounded-2xl bg-zinc-950/80 border border-white/10 overflow-hidden relative group">
+              <div className="w-full h-36 rounded-2xl bg-zinc-950/80 border border-white/10 overflow-hidden relative group dark-surface">
                 <img
                   src={resolveMediaUrl(cert.imageSrc, 'certifications')}
                   alt={cert.title}

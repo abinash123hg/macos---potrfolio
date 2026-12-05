@@ -314,7 +314,7 @@ export const Terminal: React.FC = () => {
     <div
       ref={scrollRef}
       onClick={() => inputRef.current?.focus()}
-      className="h-full w-full min-h-0 bg-black/95 text-emerald-400 font-mono p-4 overflow-y-auto overscroll-contain select-text cursor-text"
+      className="h-full w-full min-h-0 bg-black/95 text-emerald-400 font-mono p-4 overflow-y-auto overscroll-contain select-text cursor-text dark-surface"
     >
       <div className="space-y-3">
         {history.map((item) => (

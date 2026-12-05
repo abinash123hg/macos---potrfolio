@@ -33,7 +33,7 @@ export const FavoritesApp: React.FC = () => {
             >
               {/* Poster Header */}
               {show.posterSrc && (
-                <div className="w-full h-36 bg-zinc-950 relative overflow-hidden">
+                <div className="w-full h-36 bg-zinc-950 relative overflow-hidden dark-surface">
                   <img
                     src={resolveMediaUrl(show.posterSrc, 'favorites')}
                     alt={show.title}

@@ -36,7 +36,7 @@ export const VideosApp: React.FC = () => {
               type="button"
               aria-label="Play video"
               onClick={() => setActiveVideo(video)}
-              className="group relative aspect-video rounded-xl overflow-hidden border border-white/10 bg-zinc-900 cursor-pointer"
+              className="group relative aspect-video rounded-xl overflow-hidden border border-white/10 bg-zinc-900 cursor-pointer dark-surface"
             >
               {/* #t=0.1 makes the browser paint a frame instead of a blank box */}
               <video
