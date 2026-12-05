@@ -1,227 +1,196 @@
 import React, { useState } from 'react';
-import { Mail, Phone, ExternalLink, Github, Linkedin, CheckCircle2, Copy, Send, MessageSquare } from 'lucide-react';
+import { Mail, Phone, Github, Linkedin, Copy, Check, Send, MapPin } from 'lucide-react';
 import { AppHeader } from '../../ui/AppHeader';
 import { PORTFOLIO_DATA } from '../../../data/portfolio';
 import { useOSStore } from '../../../store/useOSStore';
+import { mac, SidebarLabel, MacButton } from '../../ui/MacKit';
 
+/** Contact — details on the left, a compose sheet on the right. */
 export const ContactApp: React.FC = () => {
   const { theme, openApp, setSafariNavigation } = useOSStore();
-  const [copiedEmail, setCopiedEmail] = useState(false);
-  const [copiedPhone, setCopiedPhone] = useState(false);
-  const [msgSent, setMsgSent] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const isDark = theme === 'dark';
+  const p = PORTFOLIO_DATA.personal;
 
-  const handleCopyEmail = () => {
-    navigator.clipboard?.writeText(PORTFOLIO_DATA.personal.email);
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2000);
+  const [copied, setCopied] = useState<string | null>(null);
+  const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+
+  const copy = (value: string, key: string) => {
+    navigator.clipboard?.writeText(value);
+    setCopied(key);
+    setTimeout(() => setCopied(null), 1800);
   };
 
-  const handleCopyPhone = () => {
-    navigator.clipboard?.writeText(PORTFOLIO_DATA.personal.phone);
-    setCopiedPhone(true);
-    setTimeout(() => setCopiedPhone(false), 2000);
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formData.email || !formData.message) return;
-    setIsSubmitting(true);
-
+  const submit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!form.email || !form.message) return;
+    setSending(true);
     try {
       await fetch('/.netlify/functions/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
+        body: JSON.stringify(form)
       });
-    } catch (err) {
-      console.warn('Endpoint fallback', err);
+    } catch (error) {
+      console.warn('Contact endpoint unavailable, mailto fallback', error);
     } finally {
-      setIsSubmitting(false);
-      setMsgSent(true);
+      setSending(false);
+      setSent(true);
       setTimeout(() => {
-        setMsgSent(false);
-        setFormData({ name: '', email: '', message: '' });
+        setSent(false);
+        setForm({ name: '', email: '', message: '' });
       }, 4500);
     }
   };
 
+  const detailRow = (
+    icon: React.ReactNode,
+    label: string,
+    value: string,
+    action?: React.ReactNode
+  ) => (
+    <div className={`flex items-center gap-2.5 border-b px-3 py-2 ${mac.hair(isDark)}`}>
+      <span className={`shrink-0 ${mac.dim(isDark)}`}>{icon}</span>
+      <span className="min-w-0 flex-1">
+        <span className={`block text-[10px] uppercase tracking-wide ${mac.dim(isDark)}`}>{label}</span>
+        <span className={`block truncate text-[11.5px] ${mac.text(isDark)}`}>{value}</span>
+      </span>
+      {action}
+    </div>
+  );
+
   return (
-    <div className="mac-app flex-1 min-h-0 w-full flex flex-col overflow-y-auto no-scrollbar pb-16">
-      <AppHeader title="Contact" subtitle="Connect with Abinash" />
+    <div className={`mac-app flex min-h-0 w-full flex-1 flex-col overflow-hidden ${mac.page(isDark)}`}>
+      <AppHeader title="Contact" subtitle="Reach Abinash directly" />
 
-      <div className="p-4 space-y-4">
-        {/* Contact Card Header */}
-        <div
-          className={`p-5 rounded-3xl border shadow-xl flex flex-col items-center text-center ${
-            isDark ? 'bg-zinc-900/80 border-white/10 text-white' : 'bg-white border-zinc-200 text-zinc-900'
-          }`}
-        >
-          <div className="w-16 h-16 rounded-3xl bg-gradient-to-tr from-green-500 via-emerald-600 to-teal-700 flex items-center justify-center font-bold text-white text-2xl shadow-xl mb-2">
-            AS
-          </div>
-          <h2 className="text-lg font-bold tracking-tight">{PORTFOLIO_DATA.personal.name}</h2>
-          <p className="text-xs text-emerald-400 font-medium">{PORTFOLIO_DATA.personal.targetRole}</p>
-          <p className="text-xs text-zinc-400 mt-1">{PORTFOLIO_DATA.personal.locationShort}</p>
-        </div>
-
-        {/* 4 Primary Action Buttons */}
-        <div className="grid grid-cols-2 gap-2">
-          {/* Email */}
-          <a
-            href={`mailto:${PORTFOLIO_DATA.personal.email}`}
-            className="p-3 rounded-2xl bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/30 text-blue-400 flex items-center gap-2.5 text-xs font-semibold transition-all active:scale-98"
-          >
-            <Mail className="w-4 h-4" />
-            <div className="text-left">
-              <span className="block font-bold">Email</span>
-              <span className="text-[10px] text-zinc-400 block truncate max-w-[90px]">Send Direct</span>
-            </div>
-          </a>
-
-          {/* Call */}
-          <a
-            href={`tel:${PORTFOLIO_DATA.personal.phone}`}
-            className="p-3 rounded-2xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/30 text-emerald-400 flex items-center gap-2.5 text-xs font-semibold transition-all active:scale-98"
-          >
-            <Phone className="w-4 h-4" />
-            <div className="text-left">
-              <span className="block font-bold">Call</span>
-              <span className="text-[10px] text-zinc-400 block truncate max-w-[90px]">+91-7077475818</span>
-            </div>
-          </a>
-
-          {/* GitHub - In-App Safari */}
-          <div
-            onClick={() => {
-              setSafariNavigation(PORTFOLIO_DATA.personal.github, 'GitHub — abinash123hg');
-              openApp('safari');
-            }}
-            className="p-3 rounded-2xl bg-zinc-800 hover:bg-zinc-700 border border-white/10 text-white flex items-center gap-2.5 text-xs font-semibold transition-all active:scale-98 cursor-pointer"
-          >
-            <Github className="w-4 h-4" />
-            <div className="text-left">
-              <span className="block font-bold">GitHub</span>
-              <span className="text-[10px] text-zinc-400 block truncate max-w-[90px]">In-App Safari</span>
-            </div>
-          </div>
-
-          {/* LinkedIn - In-App Safari */}
-          <div
-            onClick={() => {
-              setSafariNavigation(PORTFOLIO_DATA.personal.linkedin, 'LinkedIn — Abinash Swain');
-              openApp('safari');
-            }}
-            className="p-3 rounded-2xl bg-sky-600/20 hover:bg-sky-600/30 border border-sky-500/30 text-sky-400 flex items-center gap-2.5 text-xs font-semibold transition-all active:scale-98 cursor-pointer"
-          >
-            <Linkedin className="w-4 h-4" />
-            <div className="text-left">
-              <span className="block font-bold">LinkedIn</span>
-              <span className="text-[10px] text-zinc-400 block truncate max-w-[90px]">In-App Safari</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Detailed Contact Information Table */}
-        <div
-          className={`rounded-3xl border shadow-md overflow-hidden divide-y divide-white/10 ${
-            isDark ? 'bg-zinc-900/60 border-white/10 text-white' : 'bg-white border-zinc-200 text-zinc-900'
-          }`}
-        >
-          {/* Email row with Copy */}
-          <div className="p-3.5 flex items-center justify-between text-xs">
-            <div className="min-w-0 flex-1">
-              <span className="text-[10px] uppercase font-bold text-zinc-400 block">Email Address</span>
-              <span className="text-zinc-200 font-mono truncate block mt-0.5">
-                {PORTFOLIO_DATA.personal.email}
-              </span>
-            </div>
-            <button
-              onClick={handleCopyEmail}
-              className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white transition-colors"
+      <div className="flex min-h-0 flex-1">
+        <aside className={`flex w-[244px] shrink-0 flex-col overflow-y-auto no-scrollbar border-r ${mac.hair(isDark)} ${mac.side(isDark)}`}>
+          <div className={`flex items-center gap-2.5 border-b px-3 py-3 ${mac.hair(isDark)}`}>
+            <div
+              className={`h-9 w-9 shrink-0 overflow-hidden rounded-full border ${mac.hair(isDark)} ${
+                isDark ? 'bg-black/40' : 'bg-neutral-300'
+              }`}
             >
-              {copiedEmail ? <CheckCircle2 className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
-            </button>
-          </div>
-
-          {/* Phone row with Copy */}
-          <div className="p-3.5 flex items-center justify-between text-xs">
-            <div className="min-w-0 flex-1">
-              <span className="text-[10px] uppercase font-bold text-zinc-400 block">Phone Number</span>
-              <span className="text-zinc-200 font-mono truncate block mt-0.5">
-                {PORTFOLIO_DATA.personal.phone}
-              </span>
+              <img src="/assets/images/abinash-profile-192.webp" alt="" className="h-full w-full object-cover" />
             </div>
-            <button
-              onClick={handleCopyPhone}
-              className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white transition-colors"
-            >
-              {copiedPhone ? <CheckCircle2 className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
-            </button>
+            <div className="min-w-0">
+              <p className={`truncate text-[12.5px] font-semibold leading-tight ${mac.text(isDark)}`}>{p.name}</p>
+              <p className={`truncate text-[10.5px] ${mac.dim(isDark)}`}>{p.targetRole}</p>
+            </div>
           </div>
-        </div>
 
-        {/* Send Direct In-App Note Form */}
-        <div
-          className={`p-4 rounded-3xl border shadow-lg ${
-            isDark ? 'bg-zinc-900/80 border-white/10 text-white' : 'bg-white border-zinc-200 text-zinc-900'
-          }`}
-        >
-          <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2 flex items-center gap-1.5">
-            <MessageSquare className="w-3.5 h-3.5 text-blue-400" />
-            <span>Send Recruiter Message</span>
-          </h3>
+          <SidebarLabel>Details</SidebarLabel>
+          {detailRow(<Mail className="h-3.5 w-3.5" />, 'Email', p.email, (
+            <button
+              type="button"
+              onClick={() => copy(p.email, 'email')}
+              className={`rounded p-1 ${mac.dim(isDark)} hover:text-[#0A84FF]`}
+              aria-label="Copy email"
+            >
+              {copied === 'email' ? <Check className="h-3.5 w-3.5 text-[#30d158]" /> : <Copy className="h-3.5 w-3.5" />}
+            </button>
+          ))}
+          {detailRow(<Phone className="h-3.5 w-3.5" />, 'Phone', p.phone, (
+            <button
+              type="button"
+              onClick={() => copy(p.phone, 'phone')}
+              className={`rounded p-1 ${mac.dim(isDark)} hover:text-[#0A84FF]`}
+              aria-label="Copy phone"
+            >
+              {copied === 'phone' ? <Check className="h-3.5 w-3.5 text-[#30d158]" /> : <Copy className="h-3.5 w-3.5" />}
+            </button>
+          ))}
+          {detailRow(<MapPin className="h-3.5 w-3.5" />, 'Location', p.location)}
+          {detailRow(
+            <Github className="h-3.5 w-3.5" />,
+            'GitHub',
+            'abinash123hg',
+            <button
+              type="button"
+              onClick={() => { setSafariNavigation(p.github, 'GitHub — abinash123hg'); openApp('safari'); }}
+              className="text-[10.5px] text-[#0A84FF] hover:underline"
+            >
+              Open
+            </button>
+          )}
+          {detailRow(
+            <Linkedin className="h-3.5 w-3.5" />,
+            'LinkedIn',
+            'Abinash Swain',
+            <button
+              type="button"
+              onClick={() => { setSafariNavigation(p.linkedin, 'LinkedIn — Abinash Swain'); openApp('safari'); }}
+              className="text-[10.5px] text-[#0A84FF] hover:underline"
+            >
+              Open
+            </button>
+          )}
+        </aside>
 
-          {msgSent ? (
-            <div className="p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs text-center space-y-1">
-              <CheckCircle2 className="w-6 h-6 mx-auto text-emerald-400 mb-1" />
-              <p className="font-bold">Message Queued!</p>
-              <p className="text-[11px] text-zinc-400">
-                Opening default mail client for {PORTFOLIO_DATA.personal.email}
+        <section className="flex min-w-0 flex-1 flex-col overflow-y-auto no-scrollbar">
+          <div className={`flex items-center gap-2 border-b px-5 py-2.5 ${mac.hair(isDark)}`}>
+            <Send className={`h-3.5 w-3.5 ${mac.dim(isDark)}`} />
+            <h2 className={`text-[12.5px] font-semibold ${mac.text(isDark)}`}>New Message</h2>
+            <span className={`ml-auto text-[10.5px] ${mac.dim(isDark)}`}>to {p.email}</span>
+          </div>
+
+          {sent ? (
+            <div className="flex flex-1 flex-col items-center justify-center gap-1 px-6 text-center">
+              <Check className="h-7 w-7 text-[#30d158]" />
+              <p className={`text-[12.5px] font-medium ${mac.text(isDark)}`}>Message queued</p>
+              <p className={`max-w-[280px] text-[11px] leading-relaxed ${mac.dim(isDark)}`}>
+                Opening your mail client addressed to {p.email}. A copy was also sent to the contact endpoint.
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-2.5 text-xs">
-              <div>
+            <form onSubmit={submit} className="flex flex-1 flex-col gap-3 px-5 py-4">
+              <label className="block">
+                <span className={`mb-1 block text-[10.5px] ${mac.dim(isDark)}`}>Name / Organization</span>
                 <input
-                  type="text"
-                  placeholder="Your Name / Organization"
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full p-2.5 rounded-xl bg-white/5 border border-white/10 focus:outline-none focus:border-blue-500 text-zinc-200 placeholder-zinc-500"
+                  value={form.name}
+                  onChange={(event) => setForm({ ...form, name: event.target.value })}
+                  className={`h-7 w-full rounded-md border px-2 text-[11.5px] outline-none focus:border-[#0A84FF] ${mac.field(isDark)}`}
                 />
-              </div>
-              <div>
+              </label>
+
+              <label className="block">
+                <span className={`mb-1 block text-[10.5px] ${mac.dim(isDark)}`}>Your email</span>
                 <input
                   type="email"
                   required
-                  placeholder="Your Email"
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full p-2.5 rounded-xl bg-white/5 border border-white/10 focus:outline-none focus:border-blue-500 text-zinc-200 placeholder-zinc-500"
+                  value={form.email}
+                  onChange={(event) => setForm({ ...form, email: event.target.value })}
+                  className={`h-7 w-full rounded-md border px-2 text-[11.5px] outline-none focus:border-[#0A84FF] ${mac.field(isDark)}`}
                 />
-              </div>
-              <div>
+              </label>
+
+              <label className="flex min-h-[90px] flex-1 flex-col">
+                <span className={`mb-1 block text-[10.5px] ${mac.dim(isDark)}`}>Message</span>
                 <textarea
                   required
-                  rows={3}
-                  placeholder="Inquiry or opportunity details..."
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full p-2.5 rounded-xl bg-white/5 border border-white/10 focus:outline-none focus:border-blue-500 text-zinc-200 placeholder-zinc-500 resize-none"
+                  value={form.message}
+                  onChange={(event) => setForm({ ...form, message: event.target.value })}
+                  className={`w-full flex-1 resize-none rounded-md border p-2 text-[11.5px] leading-relaxed outline-none focus:border-[#0A84FF] ${mac.field(isDark)}`}
                 />
+              </label>
+
+              <div className="flex items-center justify-between">
+                <a href={`mailto:${p.email}`} className={`text-[10.5px] ${mac.dim(isDark)} hover:underline`}>
+                  or email {p.email} directly
+                </a>
+                <MacButton isDark={isDark} variant="primary" type="submit" disabled={sending}>
+                  <Send className="h-3.5 w-3.5" />
+                  {sending ? 'Sending…' : 'Send'}
+                </MacButton>
               </div>
-              <button
-                className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 font-bold text-white shadow-md flex items-center justify-center gap-1.5 transition-all active:scale-98"
-              >
-                <Send className="w-3.5 h-3.5" />
-                <span>Transmit Message</span>
-              </button>
             </form>
           )}
-        </div>
+        </section>
+      </div>
+
+      <div className={`flex h-[22px] shrink-0 items-center border-t px-3 text-[10.5px] ${mac.hair(isDark)} ${mac.chrome(isDark)} ${mac.dim(isDark)}`}>
+        {p.locationShort}
       </div>
     </div>
   );

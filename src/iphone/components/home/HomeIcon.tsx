@@ -4,7 +4,6 @@ import { AppDefinition } from '../../types';
 import { FolderDefinition } from '../../data/foldersRegistry';
 import { HomeIconAppearance } from '../../store/useOSStore';
 import { IconSurface, SQUIRCLE_MASK_STYLE } from './IconSurface';
-import { sound } from '../../utils/audioHaptics';
 import { APPS_REGISTRY } from '../../data/appsRegistry';
 
 const APP_GRADIENTS: Record<string, string> = Object.fromEntries(
@@ -22,7 +21,6 @@ interface HomeIconProps {
   isDark: boolean;
   onOpenApp: (id: AppDefinition['id']) => void;
   onOpenFolder: (id: string) => void;
-  onLongPress: (app: AppDefinition) => void;
   onDragState: (dragging: boolean) => void;
   onDrop: (dx: number, dy: number, el: HTMLElement) => void;
 }
@@ -32,8 +30,6 @@ const NAME_STYLE: React.CSSProperties = {
   color: '#ffffff',
   textShadow: '0 1px 2px rgba(0,0,0,0.85), 0 2px 6px rgba(0,0,0,0.55)'
 };
-
-const LONG_PRESS_MS = 460;
 
 export const HomeIcon: React.FC<HomeIconProps> = ({
   slotId,
@@ -46,54 +42,36 @@ export const HomeIcon: React.FC<HomeIconProps> = ({
   isDark,
   onOpenApp,
   onOpenFolder,
-  onLongPress,
   onDragState,
   onDrop
 }) => {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const timer = useRef<number | null>(null);
   const start = useRef({ x: 0, y: 0 });
   const moved = useRef(false);
-  const longFired = useRef(false);
   const suppressClick = useRef(false);
 
-  const clearTimer = () => {
-    if (timer.current !== null) {
-      window.clearTimeout(timer.current);
-      timer.current = null;
-    }
-  };
-
+  // Home-screen icons open on tap. iOS keeps its long-press menu on the real
+  // phone; this portfolio does not imitate it, so a hold does nothing.
   const handlePointerDown = (e: React.PointerEvent) => {
     moved.current = false;
-    longFired.current = false;
     if (editing) return;
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     start.current = { x: e.clientX, y: e.clientY };
     try {
       (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
     } catch {}
-    clearTimer();
-    timer.current = window.setTimeout(() => {
-      if (moved.current || !app) return;
-      longFired.current = true;
-      sound.tap();
-      onLongPress(app);
-    }, LONG_PRESS_MS);
   };
 
   const handlePointerMove = (e: React.PointerEvent) => {
-    if (!timer.current) return;
+    if (moved.current) return;
     if (Math.hypot(e.clientX - start.current.x, e.clientY - start.current.y) > 8) {
       moved.current = true;
-      clearTimer();
     }
   };
 
   const handlePointerUp = () => {
-    clearTimer();
     // A swipe that started on an icon must not also open it.
     if (moved.current) suppressClick.current = true;
   };
@@ -102,10 +80,6 @@ export const HomeIcon: React.FC<HomeIconProps> = ({
     if (editing) return;
     if (suppressClick.current) {
       suppressClick.current = false;
-      return;
-    }
-    if (longFired.current) {
-      longFired.current = false;
       return;
     }
     if (app) onOpenApp(app.id);

@@ -1,12 +1,12 @@
 import { motion, AnimatePresence } from "framer-motion";
 
 const WORLD_CLOCKS = [
-  { city: "Bhubaneswar", timezone: "Asia/Kolkata", flag: "🇮🇳", offset: "+5:30" },
-  { city: "San Francisco", timezone: "America/Los_Angeles", flag: "🇺🇸", offset: "-7:00" },
-  { city: "New York", timezone: "America/New_York", flag: "🇺🇸", offset: "-4:00" },
-  { city: "London", timezone: "Europe/London", flag: "🇬🇧", offset: "+1:00" },
-  { city: "Tokyo", timezone: "Asia/Tokyo", flag: "🇯🇵", offset: "+9:00" },
-  { city: "Berlin", timezone: "Europe/Berlin", flag: "🇩🇪", offset: "+2:00" },
+  { city: "Bhubaneswar", timezone: "Asia/Kolkata", offset: "+5:30" },
+  { city: "San Francisco", timezone: "America/Los_Angeles", offset: "-7:00" },
+  { city: "New York", timezone: "America/New_York", offset: "-4:00" },
+  { city: "London", timezone: "Europe/London", offset: "+1:00" },
+  { city: "Tokyo", timezone: "Asia/Tokyo", offset: "+9:00" },
+  { city: "Berlin", timezone: "Europe/Berlin", offset: "+2:00" },
 ];
 
 interface AlarmItem {
@@ -251,7 +251,7 @@ export default function Clock() {
                     >
                       <div style={{ flex: 1 }}>
                         <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                          <span style={{ fontSize: "16px" }}>{clock.flag}</span>
+                          
                           <span style={{ fontSize: "14px", fontWeight: 500 }}>{clock.city}</span>
                         </div>
                         <div style={{ fontSize: "11px", color: "var(--c-text-secondary)", marginTop: "2px" }}>

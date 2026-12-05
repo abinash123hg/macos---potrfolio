@@ -307,7 +307,7 @@ const BASE_STATE: OSState = {
   placedWidgets: (() => {
     if (typeof window !== 'undefined') {
       try {
-        const saved = localStorage.getItem('ios_placed_widgets_v4');
+        const saved = localStorage.getItem('ios_placed_widgets_v5');
         if (saved) {
           const parsed = JSON.parse(saved);
           if (Array.isArray(parsed) && parsed.length > 0) {
@@ -1203,7 +1203,7 @@ export const useOSStore = () => {
         };
         const updated = [...prev.placedWidgets, newWidget];
         try {
-          localStorage.setItem('ios_placed_widgets_v4', JSON.stringify(updated));
+          localStorage.setItem('ios_placed_widgets_v5', JSON.stringify(updated));
         } catch {}
         return {
           ...prev,
@@ -1217,7 +1217,7 @@ export const useOSStore = () => {
       setOSState((prev) => {
         const updated = prev.placedWidgets.filter((w) => w.instanceId !== instanceId);
         try {
-          localStorage.setItem('ios_placed_widgets_v4', JSON.stringify(updated));
+          localStorage.setItem('ios_placed_widgets_v5', JSON.stringify(updated));
         } catch {}
         return { ...prev, placedWidgets: updated };
       });

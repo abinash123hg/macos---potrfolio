@@ -125,13 +125,13 @@ export const PhotosApp: React.FC = () => {
 
             {/* High-res Image Preview */}
             <div
-              className="flex-1 flex items-center justify-center my-auto overflow-hidden rounded-2xl"
+              className="flex-1 flex items-center justify-center my-auto overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
               <img
                 src={resolveMediaUrl(selectedPhoto.url)}
                 alt={selectedPhoto.title}
-                className="max-w-full max-h-[55vh] object-contain rounded-2xl shadow-2xl"
+                className="max-w-full max-h-[60vh] object-contain"
                 onError={(e) => {
                   (e.target as HTMLImageElement).src = '/assets/images/cute_white_cat.jpg';
                 }}
@@ -140,7 +140,7 @@ export const PhotosApp: React.FC = () => {
 
             {/* Photo Metadata Footer */}
             <div
-              className="p-4 rounded-3xl bg-zinc-900/90 border border-white/10 text-white space-y-2 mb-4"
+              className="p-3 bg-black/50 border-t border-white/10 text-white space-y-2 mb-4"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between">

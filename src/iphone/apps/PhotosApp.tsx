@@ -119,13 +119,19 @@ export const PhotosApp: React.FC = () => {
 
   React.useEffect(() => {
     const onEdgeBack = (event: Event) => {
-      if (!viewer) return;
-      event.preventDefault();
-      setViewer(null);
+      if (viewer) {
+        event.preventDefault();
+        setViewer(null);
+        return;
+      }
+      if (albumFilter) {
+        event.preventDefault();
+        setAlbumFilter(null);
+      }
     };
     window.addEventListener('ios:edge-back', onEdgeBack);
     return () => window.removeEventListener('ios:edge-back', onEdgeBack);
-  }, [viewer]);
+  }, [viewer, albumFilter]);
 
   const step = (delta: number) => {
     setViewer((current) => {

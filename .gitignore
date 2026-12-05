@@ -5,3 +5,6 @@ node_modules/
 dist/
 .env
 public/wallpapers/Tahoe Day.mov
+
+# Chat-uploaded reference files (not part of the site)
+files/

@@ -23,7 +23,7 @@ const MESSAGES: MailMessage[] = [
     body: "Congratulations! Your PR #42 'feat: macOS 26 Tahoe UI' has been merged into main.\n\nChanges included:\n• Liquid Glass design system\n• Dynamic Island component\n• New app icons\n• Redesigned dock\n\nView the merged PR on GitHub.",
     time: "10:42 AM",
     unread: true,
-    avatar: "🐙",
+    avatar: "NP",
   },
   {
     id: "2",
@@ -64,7 +64,7 @@ const MESSAGES: MailMessage[] = [
     fromEmail: "npm@npmjs.com",
     subject: "Security alert: 0 vulnerabilities found",
     preview: "Your project audit found no issues. Everything looks good.",
-    body: "Your weekly npm audit found:\n\n✓ 0 vulnerabilities\n✓ All packages up to date\n✓ No deprecated packages\n\nKeep up the great work!",
+    body: "Your weekly npm audit found:\n\n0 vulnerabilities\nAll packages up to date\nNo deprecated packages\n\nKeep up the great work!",
     time: "Jun 4",
     avatar: "i-ph:envelope-simple",
   },

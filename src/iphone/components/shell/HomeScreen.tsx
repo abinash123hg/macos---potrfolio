@@ -4,12 +4,10 @@ import { Plus, Search, SlidersHorizontal } from 'lucide-react';
 import { APPS_REGISTRY } from '../../data/appsRegistry';
 import { HOME_PAGES } from '../../data/homeLayout';
 import { setOSState, useOSStore } from '../../store/useOSStore';
-import { AppDefinition } from '../../types';
 import { IOS_SPRING_FAST, IOS_SPRING_SNAP, clamp, rubberband } from '../../utils/motion';
 import { sound } from '../../utils/audioHaptics';
 import { HomePage } from '../home/HomePage';
 import { AppLibrary } from '../home/AppLibrary';
-import { IconContextMenu } from '../home/IconContextMenu';
 import { CustomizeHomeSheet } from '../home/CustomizeHomeSheet';
 import { IconSurface } from '../home/IconSurface';
 
@@ -41,7 +39,6 @@ export const HomeScreen: React.FC = () => {
     iconAppearance,
     setIconAppearance,
     moveHomeSlot,
-    setHomeLayout,
     toggleSpotlight
   } = useOSStore();
 
@@ -54,10 +51,41 @@ export const HomeScreen: React.FC = () => {
   const activePageRef = useRef(activePage);
   const dragRef = useRef<PagerDrag | null>(null);
   const iconDragging = useRef(false);
-  const [contextApp, setContextApp] = useState<AppDefinition | null>(null);
   const [customizeOpen, setCustomizeOpen] = useState(false);
   const touchStart = useRef<{ x: number; y: number; at: number } | null>(null);
   const lastPullToggle = useRef(0);
+
+  /**
+   * True only while a horizontal page swipe is in flight. Blurred materials on
+   * the dock and the App Library are swapped for flat translucency for its
+   * duration: a live backdrop blur re-samples on every frame of the slide and
+   * that, not the transform, is what made paging feel heavy on a phone.
+   */
+  const [paging, setPaging] = useState(false);
+  const pagingRef = useRef(false);
+  const pagingTimer = useRef<number | null>(null);
+
+  const beginPaging = () => {
+    if (pagingTimer.current) {
+      window.clearTimeout(pagingTimer.current);
+      pagingTimer.current = null;
+    }
+    if (pagingRef.current) return;
+    pagingRef.current = true;
+    setPaging(true);
+  };
+
+  const endPaging = () => {
+    if (pagingTimer.current) window.clearTimeout(pagingTimer.current);
+    pagingTimer.current = window.setTimeout(() => {
+      pagingRef.current = false;
+      setPaging(false);
+    }, 220);
+  };
+
+  useEffect(() => () => {
+    if (pagingTimer.current) window.clearTimeout(pagingTimer.current);
+  }, []);
 
   const dockApps = APPS_REGISTRY.filter((app) => app.dock);
 
@@ -88,16 +116,21 @@ export const HomeScreen: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Wallpaper parallax: the icon track drives a CSS variable the wallpaper reads.
+  // Wallpaper parallax: one composited transform on the wallpaper layer.
+  // Writing a CSS variable on `.ios-device-viewport` (the previous approach)
+  // invalidated style for the entire device subtree on every pointermove, which
+  // is what made the home swipe stutter.
   useEffect(() => {
     const viewport = pagerRef.current?.closest('.ios-device-viewport') as HTMLElement | null;
+    const layer = viewport?.querySelector('.ios-home-parallax-layer') as HTMLElement | null;
+    if (!layer) return;
     const unsubscribe = trackX.on('change', (value) => {
       const width = pagerRef.current?.clientWidth || 1;
-      viewport?.style.setProperty('--ios-home-parallax', `${(value / width) * 8}px`);
+      layer.style.transform = `translate3d(${((value / width) * 8).toFixed(2)}px, 0px, 0px)`;
     });
     return () => {
       unsubscribe();
-      viewport?.style.setProperty('--ios-home-parallax', '0px');
+      layer.style.transform = 'translate3d(0px, 0px, 0px)';
     };
   }, [trackX]);
 
@@ -184,6 +217,14 @@ export const HomeScreen: React.FC = () => {
       }, 540);
     }
     dragRef.current = drag;
+
+    // Without capture, lifting a finger outside the pager never delivers
+    // pointerup and the page never settles — the swipe just freezes mid-slide.
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      /* Older Safari: capture is best-effort. */
+    }
   };
 
   const moveDrag = (e: React.PointerEvent) => {
@@ -196,6 +237,7 @@ export const HomeScreen: React.FC = () => {
       if (Math.abs(dx) > 8 && Math.abs(dx) >= Math.abs(dy)) {
         drag.axis = 'x';
         clearEmptyPress(drag);
+        beginPaging();
       } else if (dy > 10 && Math.abs(dy) > Math.abs(dx)) {
         drag.axis = 'y';
         clearEmptyPress(drag);
@@ -231,6 +273,13 @@ export const HomeScreen: React.FC = () => {
     if (!drag || drag.id !== e.pointerId) return;
     dragRef.current = null;
     clearEmptyPress(drag);
+    try {
+      if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      }
+    } catch {
+      /* ignore */
+    }
     const width = pagerRef.current?.clientWidth || 1;
 
     if (drag.axis === 'x') {
@@ -242,11 +291,13 @@ export const HomeScreen: React.FC = () => {
       else if (moved < -width * 0.3) next += 1;
       else if (moved > width * 0.3) next -= 1;
       commitPage(next);
+      endPaging();
     } else if (drag.axis === 'y') {
       const pulled = e.clientY - drag.startY;
       animate(pullY, 0, IOS_SPRING_FAST);
       if (pulled > 64) openSpotlightFromPull();
     }
+    endPaging();
   };
 
   const openFolderById = (id: string) => setActiveFolderId(id);
@@ -254,7 +305,6 @@ export const HomeScreen: React.FC = () => {
   const slotsFor = (page: number) => homeLayout.filter((slot) => slot.page === page);
   const widgetsFor = (page: number) => placedWidgets.filter((widget) => widget.page === page);
 
-  const currentContextApp = contextApp;
 
   return (
     <div
@@ -262,6 +312,7 @@ export const HomeScreen: React.FC = () => {
         e.preventDefault();
         toggleHomeEditing(!isHomeEditing);
       }}
+      data-paging={paging ? 'true' : undefined}
       className="ios-wallpaper-text iphone-home-screen relative flex-1 min-h-0 w-full flex flex-col select-none overflow-hidden"
     >
       <h1 className="sr-only">Abinash Swain — AI/ML Portfolio</h1>
@@ -335,6 +386,7 @@ export const HomeScreen: React.FC = () => {
           style={{
             x: trackX,
             y: pullY,
+            willChange: 'transform',
             width: pageWidth ? pageWidth * (HOME_PAGES + 1) : `${(HOME_PAGES + 1) * 100}%`
           }}
         >
@@ -349,7 +401,6 @@ export const HomeScreen: React.FC = () => {
               isDark={isDark}
               onOpenApp={openApp}
               onOpenFolder={openFolderById}
-              onLongPress={setContextApp}
               onIconDragState={(dragging) => {
                 iconDragging.current = dragging;
               }}
@@ -374,7 +425,9 @@ export const HomeScreen: React.FC = () => {
               // The pager already ends above the dots and dock, so the pill
               // hugs the pager's own bottom edge like iOS 18.
               bottom: '2px',
-              boxShadow: '0 2px 8px rgba(0,0,0,0.18)'
+              boxShadow: '0 2px 8px rgba(0,0,0,0.18)',
+              backdropFilter: paging ? 'none' : undefined,
+              WebkitBackdropFilter: paging ? 'none' : undefined
             }}
             aria-label="Search portfolio"
           >
@@ -417,7 +470,10 @@ export const HomeScreen: React.FC = () => {
         style={{
           bottom: 'var(--ios-dock-bottom)',
           height: 'var(--ios-dock-height)',
-          borderRadius: 'var(--ios-dock-radius)'
+          borderRadius: 'var(--ios-dock-radius)',
+          backdropFilter: paging ? 'none' : undefined,
+          WebkitBackdropFilter: paging ? 'none' : undefined,
+          backgroundColor: paging ? 'rgba(255,255,255,0.28)' : undefined
         }}
       >
         {dockApps.map((app) => (
@@ -440,33 +496,6 @@ export const HomeScreen: React.FC = () => {
           </motion.div>
         ))}
       </div>
-
-      <AnimatePresence>
-        {currentContextApp && (
-          <IconContextMenu
-            key="context-menu"
-            app={currentContextApp}
-            appearance={iconAppearance}
-            onClose={() => setContextApp(null)}
-            onOpen={() => {
-              setContextApp(null);
-              openApp(currentContextApp.id);
-            }}
-            onEditHomeScreen={() => {
-              setContextApp(null);
-              toggleHomeEditing(true);
-            }}
-            onRemove={() => {
-              setHomeLayout(
-                homeLayout.filter(
-                  (slot) => !(slot.kind === 'app' && slot.target === currentContextApp.id)
-                )
-              );
-              setContextApp(null);
-            }}
-          />
-        )}
-      </AnimatePresence>
 
       <CustomizeHomeSheet
         open={customizeOpen}

@@ -3,18 +3,17 @@ import {
   MapPin,
   Mail,
   Phone,
-  GraduationCap,
   ExternalLink,
-  Briefcase,
+  FileText,
+  FolderOpen,
+  GraduationCap,
   ShieldCheck,
-  Sparkles,
-  Target,
-  Rocket,
-  FileText
+  Award
 } from 'lucide-react';
 import { AppHeader } from '../../ui/AppHeader';
 import { PORTFOLIO_DATA } from '../../../data/portfolio';
 import { useOSStore } from '../../../store/useOSStore';
+import { mac, MetaRow, DocSection, MacButton } from '../../ui/MacKit';
 
 const POSITIONING_ITEMS = [
   {
@@ -34,217 +33,202 @@ const POSITIONING_ITEMS = [
   }
 ];
 
+/**
+ * About — a wide macOS window: identity strip across the top, then a real
+ * two-column body (system table + credentials on the left, focus and disclosure
+ * on the right). Deliberately not a narrow centred column.
+ */
 export const AboutApp: React.FC = () => {
   const { openApp, openSafari, theme } = useOSStore();
   const isDark = theme === 'dark';
+  const p = PORTFOLIO_DATA.personal;
 
-  const cardShell = isDark
-    ? 'bg-zinc-900/70 border-white/10 text-white'
-    : 'bg-white border-zinc-200 text-zinc-900';
-
-  const sectionHeading = (
-    icon: React.ReactNode,
-    label: string
-  ) => (
-    <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2 flex items-center gap-1.5">
-      {icon}
-      <span>{label}</span>
-    </h3>
-  );
+  const stats = [
+    { value: `${PORTFOLIO_DATA.certifications.length}`, label: 'Certifications' },
+    { value: `${PORTFOLIO_DATA.projects.length}`, label: 'Projects' },
+    { value: '9.01', label: 'CGPA / 10' }
+  ];
 
   return (
-    <div className="mac-app flex-1 min-h-0 w-full flex flex-col overflow-y-auto no-scrollbar pb-16">
-      <AppHeader title="About Abinash" subtitle="Profile Overview" />
+    <div className={`mac-app flex min-h-0 w-full flex-1 flex-col overflow-hidden ${mac.page(isDark)}`}>
+      <AppHeader title="About" subtitle={`${p.name} · AI/ML Developer`} />
 
-      <div className="p-4 space-y-4">
-        {/* Profile Card */}
-        <div
-          className={`p-5 rounded-3xl border shadow-xl flex flex-col items-center text-center ${
-            isDark ? 'bg-zinc-900/80 border-white/10 text-white' : 'bg-white border-zinc-200 text-zinc-900'
-          }`}
-        >
-          {/* Profile photo */}
-          <div className="w-20 h-20 rounded-3xl overflow-hidden bg-zinc-800 shadow-xl border-2 border-white/20 mb-3">
-            <img
-              src="/assets/images/abinash-profile-384.webp"
-              srcSet="/assets/images/abinash-profile-192.webp 192w, /assets/images/abinash-profile-384.webp 384w"
-              sizes="80px"
-              alt={PORTFOLIO_DATA.personal.name}
-              className="w-full h-full object-cover"
-              decoding="async"
-            />
-          </div>
-
-          <h2 className="text-xl font-bold tracking-tight">{PORTFOLIO_DATA.personal.name}</h2>
-          <p className="text-xs font-semibold text-zinc-400 mt-0.5">B.Tech AI/ML</p>
-          <p className="text-sm font-bold text-blue-400 mt-1.5 leading-snug">
-            AI/ML Developer — RAG, Document AI & Predictive Systems
-          </p>
-          <p className="text-[11px] text-zinc-400 mt-2 max-w-[300px] leading-relaxed">
-            Centurion University of Technology and Management (CUTM) • CGPA 9.01 / 10.0
-          </p>
-
-          {/* Contact rows */}
-          <div className="w-full mt-4 pt-3 border-t border-white/10 space-y-2 text-xs text-left">
-            <div className="flex items-center gap-2">
-              <MapPin className="w-3.5 h-3.5 text-rose-400 shrink-0" />
-              <span>{PORTFOLIO_DATA.personal.location}</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Mail className="w-3.5 h-3.5 text-blue-400 shrink-0" />
-              <span className="truncate">{PORTFOLIO_DATA.personal.email}</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Phone className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-              <span>{PORTFOLIO_DATA.personal.phone}</span>
-            </div>
-          </div>
-
-          {/* Social + case studies */}
-          <div className="w-full grid grid-cols-2 gap-2 mt-3">
-            <button
-              onClick={() => openSafari(PORTFOLIO_DATA.personal.github, 'GitHub — abinash123hg')}
-              className="p-2.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 flex items-center justify-center gap-1.5 text-xs font-medium transition-colors cursor-pointer"
+      <div className="flex-1 overflow-y-auto no-scrollbar">
+        <div className="w-full px-6 py-5">
+          {/* Identity strip */}
+          <div className="flex flex-wrap items-center gap-5">
+            <div
+              className={`h-[72px] w-[72px] shrink-0 overflow-hidden rounded-[10px] border ${mac.hair(isDark)} ${
+                isDark ? 'bg-black/40' : 'bg-neutral-200'
+              }`}
             >
-              <span>GitHub</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </button>
-            <button
-              onClick={() => openSafari(PORTFOLIO_DATA.personal.linkedin, 'LinkedIn — Abinash Swain')}
-              className="p-2.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-blue-400 flex items-center justify-center gap-1.5 text-xs font-medium transition-colors cursor-pointer"
-            >
-              <span>LinkedIn</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </button>
-          </div>
-          <button
-            onClick={() => openApp('projects')}
-            className="w-full p-2.5 rounded-2xl bg-blue-500/15 border border-blue-500/30 text-blue-400 hover:bg-blue-500/25 flex items-center justify-center gap-2 text-xs font-semibold transition-all mt-2 cursor-pointer"
-          >
-            <Rocket className="w-4 h-4" />
-            <span>Explore Case Studies</span>
-          </button>
-        </div>
+              <img
+                src="/assets/images/abinash-profile-384.webp"
+                srcSet="/assets/images/abinash-profile-192.webp 192w, /assets/images/abinash-profile-384.webp 384w"
+                sizes="72px"
+                alt={p.name}
+                className="h-full w-full object-cover"
+                decoding="async"
+              />
+            </div>
 
-        {/* Quick Stats */}
-        <div className="grid grid-cols-2 gap-2">
-          <div className={`p-3 rounded-2xl border shadow-sm text-left ${cardShell}`}>
-            <span className="text-sm font-bold block leading-tight">AI/ML Developer</span>
-            <span className="text-[10px] uppercase tracking-wider text-zinc-400 block mt-1">Current Role</span>
-            <span className="text-[10px] text-zinc-400 block mt-1 leading-snug">RAG, OCR & Machine Learning</span>
-          </div>
-
-          <div className={`p-3 rounded-2xl border shadow-sm text-left ${cardShell}`}>
-            <span className="text-sm font-bold block leading-tight">Document AI</span>
-            <span className="text-[10px] uppercase tracking-wider text-zinc-400 block mt-1">Primary Focus</span>
-            <span className="text-[10px] text-zinc-400 block mt-1 leading-snug">Local RAG & Handwriting OCR</span>
-            <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-400 mt-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block" />
-              Active
-            </span>
-          </div>
-
-          <div className={`p-3 rounded-2xl border shadow-sm text-left ${cardShell}`}>
-            <span className="text-sm font-bold block leading-tight">Predictive ML</span>
-            <span className="text-[10px] uppercase tracking-wider text-zinc-400 block mt-1">Classification & Regression</span>
-          </div>
-
-          <div className={`p-3 rounded-2xl border shadow-sm text-left ${cardShell}`}>
-            <span className="text-lg font-bold block leading-tight text-amber-400">
-              {PORTFOLIO_DATA.certifications.length}
-            </span>
-            <span className="text-[10px] uppercase tracking-wider text-zinc-400 block mt-1">Certifications</span>
-          </div>
-        </div>
-
-        {/* Positioning & Technical Focus */}
-        <div className={`p-4 rounded-3xl border shadow-md ${cardShell}`}>
-          {sectionHeading(<Target className="w-3.5 h-3.5 text-blue-400" />, 'Positioning & Technical Focus')}
-          <p className="text-xs leading-relaxed text-zinc-400 mb-3">
-            AI/ML Developer building local RAG systems, OCR and document-AI pipelines, and practical predictive models
-          </p>
-          <div className="space-y-3">
-            {POSITIONING_ITEMS.map((item, index) => (
-              <div key={item.title} className="flex gap-2.5">
-                <span className="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/30 text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
-                  {index + 1}
+            <div className="min-w-[220px] flex-1">
+              <h2 className={`text-[20px] font-semibold leading-tight tracking-[-0.01em] ${mac.text(isDark)}`}>
+                {p.name}
+              </h2>
+              <p className={`mt-0.5 text-[12.5px] ${mac.text(isDark)}`}>
+                AI/ML Developer — RAG, Document AI & Predictive Systems
+              </p>
+              <div className={`mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] ${mac.dim(isDark)}`}>
+                <span className="flex items-center gap-1">
+                  <MapPin className="h-3 w-3" />
+                  {p.location}
                 </span>
-                <div>
-                  <p className="text-xs font-bold leading-tight">{item.title}</p>
-                  <p className="text-[11px] text-zinc-400 leading-relaxed mt-1">{item.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* AI Tooling & Authenticity Disclosure */}
-        <div className={`p-4 rounded-3xl border shadow-md ${cardShell}`}>
-          {sectionHeading(<Sparkles className="w-3.5 h-3.5 text-amber-400" />, 'AI Tooling & Authenticity Disclosure')}
-          <p className="text-xs leading-relaxed text-zinc-400">
-            I use AI tools to assist with ideation, drafting, and code scaffolding. All architectural decisions,
-            end-to-end implementations, and evaluation benchmarks are 100% my own.
-          </p>
-        </div>
-
-        {/* Academic Degree */}
-        <div className={`p-4 rounded-3xl border shadow-md ${cardShell}`}>
-          {sectionHeading(<GraduationCap className="w-3.5 h-3.5 text-indigo-400" />, 'Academic Degree')}
-          <p className="text-xs font-bold leading-snug">
-            B.Tech in Computer Science & Engineering (AI & ML Specialization)
-          </p>
-          <p className="text-[11px] text-zinc-400 mt-1">
-            Centurion University of Technology and Management (CUTM)
-          </p>
-          <p className="text-[11px] font-semibold text-emerald-400 mt-1">CGPA: 9.01 / 10.0</p>
-        </div>
-
-        {/* Industry Experience */}
-        <div className={`p-4 rounded-3xl border shadow-md ${cardShell}`}>
-          {sectionHeading(<Briefcase className="w-3.5 h-3.5 text-emerald-400" />, 'Industry Experience')}
-          <p className="text-xs font-bold">AI/ML Intern</p>
-          <p className="text-[11px] text-zinc-400 mt-1">InternPe (August - September 2026 (4-Week Program))</p>
-          <p className="text-[10px] font-mono text-amber-400 mt-1.5">Offer ID: IPI#87258</p>
-        </div>
-
-        {/* Certifications — full names from the CV */}
-        <div className={`p-4 rounded-3xl border shadow-md ${cardShell}`}>
-          {sectionHeading(<ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />, 'Certifications')}
-          <div className="space-y-2.5">
-            {PORTFOLIO_DATA.certifications.map((cert, index) => (
-              <div key={cert.id} className="flex gap-2.5">
-                <span className="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/30 text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
-                  {index + 1}
+                <span>·</span>
+                <span className="flex items-center gap-1">
+                  <Mail className="h-3 w-3" />
+                  {p.email}
                 </span>
-                <div>
-                  <p className="text-xs font-semibold leading-snug">{cert.title}</p>
-                  <p className="text-[10px] text-zinc-400 mt-0.5">
-                    {cert.issuer} • {cert.date}
-                  </p>
-                </div>
+                <span>·</span>
+                <span className="flex items-center gap-1">
+                  <Phone className="h-3 w-3" />
+                  {p.phone}
+                </span>
               </div>
-            ))}
+            </div>
+
+            <div className={`flex shrink-0 items-stretch gap-0 border-l pl-5 ${mac.hair(isDark)}`}>
+              {stats.map((stat, index) => (
+                <div
+                  key={stat.label}
+                  className={`px-4 ${index > 0 ? `border-l ${mac.hair(isDark)}` : ''}`}
+                >
+                  <div className={`text-[17px] font-semibold leading-tight tabular-nums ${mac.text(isDark)}`}>
+                    {stat.value}
+                  </div>
+                  <div className={`mt-0.5 text-[10px] uppercase tracking-[0.06em] ${mac.dim(isDark)}`}>
+                    {stat.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Two-column body */}
+          <div className="mt-5 grid gap-x-7 gap-y-5 md:grid-cols-2">
+            <div className="min-w-0 space-y-5">
+              <div className={`overflow-hidden rounded-lg border ${mac.hair(isDark)} ${mac.panel(isDark)}`}>
+                <MetaRow isDark={isDark} label="Role">
+                  AI/ML Developer
+                </MetaRow>
+                <MetaRow isDark={isDark} label="Focus">
+                  Local RAG, handwriting OCR, predictive ML
+                </MetaRow>
+                <MetaRow isDark={isDark} label="Degree">
+                  B.Tech CSE (AI &amp; ML) · CUTM
+                </MetaRow>
+                <MetaRow isDark={isDark} label="Location">
+                  {p.locationShort}
+                </MetaRow>
+                <MetaRow isDark={isDark} label="Credentials">
+                  <span className="flex items-center gap-1.5">
+                    <Award className="h-3.5 w-3.5 opacity-60" />
+                    {PORTFOLIO_DATA.certifications.length} certificates · {PORTFOLIO_DATA.projects.length} projects
+                  </span>
+                </MetaRow>
+              </div>
+
+              <DocSection isDark={isDark} label="Academic degree">
+                <div className="flex items-start gap-2">
+                  <GraduationCap className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${mac.dim(isDark)}`} />
+                  <div>
+                    <p className={`text-[12px] font-medium ${mac.text(isDark)}`}>
+                      B.Tech in Computer Science &amp; Engineering (AI &amp; ML Specialization)
+                    </p>
+                    <p className={`text-[11.5px] ${mac.dim(isDark)}`}>
+                      Centurion University of Technology and Management (CUTM) · CGPA 9.01 / 10.0
+                    </p>
+                  </div>
+                </div>
+              </DocSection>
+
+              <DocSection isDark={isDark} label="Industry experience">
+                <div className="flex items-start gap-2">
+                  <ShieldCheck className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${mac.dim(isDark)}`} />
+                  <div>
+                    <p className={`text-[12px] font-medium ${mac.text(isDark)}`}>AI/ML Intern — InternPe</p>
+                    <p className={`text-[11.5px] ${mac.dim(isDark)}`}>
+                      August – September 2026 (4-week program) · Offer ID IPI#87258
+                    </p>
+                  </div>
+                </div>
+              </DocSection>
+            </div>
+
+            <div className="min-w-0 space-y-5">
+              <DocSection isDark={isDark} label="Technical focus">
+                <div className="space-y-2.5">
+                  {POSITIONING_ITEMS.map((item, index) => (
+                    <div key={item.title} className="flex gap-2.5">
+                      <span className={`w-4 shrink-0 text-[11px] tabular-nums ${mac.dim(isDark)}`}>{index + 1}.</span>
+                      <div>
+                        <p className={`text-[12px] font-medium leading-tight ${mac.text(isDark)}`}>{item.title}</p>
+                        <p className={`mt-0.5 text-[11.5px] leading-relaxed ${mac.dim(isDark)}`}>{item.description}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </DocSection>
+
+              <DocSection isDark={isDark} label="AI tooling & authenticity">
+                <p className={`text-[11.5px] leading-relaxed ${mac.dim(isDark)}`}>
+                  I use AI tools to assist with ideation, drafting, and code scaffolding. All architectural decisions,
+                  end-to-end implementations, and evaluation benchmarks are 100% my own.
+                </p>
+              </DocSection>
+
+              <DocSection isDark={isDark} label="Elsewhere">
+                <div className="flex flex-wrap items-center gap-2">
+                  <MacButton isDark={isDark} onClick={() => openSafari(p.github, 'GitHub — abinash123hg')}>
+                    GitHub
+                    <ExternalLink className="h-3 w-3 opacity-60" />
+                  </MacButton>
+                  <MacButton isDark={isDark} onClick={() => openSafari(p.linkedin, 'LinkedIn — Abinash Swain')}>
+                    LinkedIn
+                    <ExternalLink className="h-3 w-3 opacity-60" />
+                  </MacButton>
+                </div>
+              </DocSection>
+            </div>
+          </div>
+
+          <div className={`mt-5 flex flex-wrap items-center gap-2 border-t pt-4 pb-1 ${mac.hair(isDark)}`}>
+            <MacButton isDark={isDark} variant="primary" onClick={() => openApp('resume')}>
+              <FileText className="h-3.5 w-3.5" />
+              Open Resume
+            </MacButton>
+            <MacButton isDark={isDark} onClick={() => openApp('projects')}>
+              <FolderOpen className="h-3.5 w-3.5" />
+              Projects
+            </MacButton>
+            <MacButton isDark={isDark} onClick={() => openApp('certificates')}>
+              <Award className="h-3.5 w-3.5" />
+              Certificates
+            </MacButton>
+            <MacButton isDark={isDark} onClick={() => openApp('contact')}>
+              <Mail className="h-3.5 w-3.5" />
+              Contact
+            </MacButton>
           </div>
         </div>
+      </div>
 
-        {/* Action Buttons */}
-        <div className="grid grid-cols-2 gap-2">
-          <button
-            onClick={() => openApp('resume')}
-            className="p-3 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 hover:bg-amber-500/25 flex items-center justify-center gap-2 text-xs font-semibold transition-all"
-          >
-            <FileText className="w-4 h-4" />
-            <span>Open Resume</span>
-          </button>
-
-          <button
-            onClick={() => openApp('contact')}
-            className="p-3 rounded-2xl bg-blue-500/15 border border-blue-500/30 text-blue-400 hover:bg-blue-500/25 flex items-center justify-center gap-2 text-xs font-semibold transition-all"
-          >
-            <Mail className="w-4 h-4" />
-            <span>Contact Abinash</span>
-          </button>
-        </div>
+      <div className={`flex h-[22px] shrink-0 items-center border-t px-3 text-[10.5px] ${mac.hair(isDark)} ${mac.chrome(isDark)} ${mac.dim(isDark)}`}>
+        <span>{p.targetRole}</span>
+        <span className="ml-auto flex items-center gap-1">
+          <Phone className="h-2.5 w-2.5" />
+          {p.phone}
+        </span>
       </div>
     </div>
   );

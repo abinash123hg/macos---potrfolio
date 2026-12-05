@@ -1,158 +1,109 @@
 import React, { useState } from 'react';
-import { Cpu, Sparkles, Layers, Terminal, CheckCircle2, Search, X } from 'lucide-react';
+import { Cpu } from 'lucide-react';
 import { AppHeader } from '../../ui/AppHeader';
 import { PORTFOLIO_DATA } from '../../../data/portfolio';
 import { useOSStore } from '../../../store/useOSStore';
+import { mac, SidebarLabel, SidebarRow, SearchField } from '../../ui/MacKit';
 
+const LEVEL_WORDS = ['', 'Familiar', 'Working', 'Proficient', 'Strong', 'Expert'];
+
+/** Skills — a source list of domains on the left, a proficiency table on the right. */
 export const SkillsApp: React.FC = () => {
   const { theme } = useOSStore();
-  const [activeCategory, setActiveCategory] = useState<string>('all');
-  const [searchQuery, setSearchQuery] = useState<string>('');
   const isDark = theme === 'dark';
-
   const categories = PORTFOLIO_DATA.skillsCategorized;
 
-  const filteredCategories = categories
-    .filter((c) => activeCategory === 'all' || c.category.toLowerCase().includes(activeCategory.toLowerCase()))
+  const [activeCategory, setActiveCategory] = useState<string>('all');
+  const [query, setQuery] = useState('');
+
+  const q = query.trim().toLowerCase();
+
+  const groups = categories
+    .filter((group) => activeCategory === 'all' || group.category === activeCategory)
     .map((group) => {
-      if (!searchQuery.trim()) return group;
-      const q = searchQuery.toLowerCase().trim();
-      const catMatches = group.category.toLowerCase().includes(q);
-      if (catMatches) return group;
-      const matchingSkills = group.skills.filter((s) => s.name.toLowerCase().includes(q));
-      return {
-        ...group,
-        skills: matchingSkills
-      };
+      if (!q) return group;
+      if (group.category.toLowerCase().includes(q)) return group;
+      return { ...group, skills: group.skills.filter((skill) => skill.name.toLowerCase().includes(q)) };
     })
     .filter((group) => group.skills.length > 0);
 
-  const totalSkillsCount = filteredCategories.reduce((acc, g) => acc + g.skills.length, 0);
+  const total = categories.reduce((sum, group) => sum + group.skills.length, 0);
+  const shown = groups.reduce((sum, group) => sum + group.skills.length, 0);
 
   return (
-    <div className="mac-app flex-1 min-h-0 w-full flex flex-col overflow-y-auto no-scrollbar pb-16">
+    <div className={`mac-app flex min-h-0 w-full flex-1 flex-col overflow-hidden ${mac.page(isDark)}`}>
       <AppHeader
-        title="Skills & Stack"
-        subtitle="AI/ML Core Capabilities"
-        rightAction={
-          <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-400">
-            {totalSkillsCount}
-          </span>
-        }
+        title="Skills"
+        subtitle={`${shown} of ${total} competencies`}
+        rightAction={<SearchField isDark={isDark} value={query} onChange={setQuery} placeholder="Search" width="w-36" />}
       />
 
-      {/* Recruiter & Engineering Global Search */}
-      <div className="px-3 pt-2">
-        <div
-          className={`relative flex items-center rounded-2xl border px-3 py-2 transition-all ${
-            isDark ? 'bg-zinc-900/90 border-white/10 text-white' : 'bg-zinc-100 border-zinc-200 text-zinc-900'
-          }`}
-        >
-          <Search className="w-3.5 h-3.5 text-zinc-400 mr-2 shrink-0" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search AI/ML competencies, PyTorch, RAG, MCP..."
-            className="w-full bg-transparent text-xs placeholder:text-zinc-500 focus:outline-none"
-          />
-          {searchQuery && (
-            <button
-              onClick={() => setSearchQuery('')}
-              className="p-0.5 text-zinc-400 hover:text-zinc-200 transition-colors cursor-pointer"
+      <div className="flex min-h-0 flex-1">
+        <aside className={`flex w-[196px] shrink-0 flex-col overflow-y-auto no-scrollbar border-r pb-2 ${mac.hair(isDark)} ${mac.side(isDark)}`}>
+          <SidebarLabel>Domains</SidebarLabel>
+          <SidebarRow
+            isDark={isDark}
+            active={activeCategory === 'all'}
+            onClick={() => setActiveCategory('all')}
+            icon={<Cpu className="h-3.5 w-3.5" />}
+            count={total}
+          >
+            All Domains
+          </SidebarRow>
+          {categories.map((group) => (
+            <SidebarRow
+              key={group.category}
+              isDark={isDark}
+              active={activeCategory === group.category}
+              onClick={() => setActiveCategory(group.category)}
+              count={group.skills.length}
             >
-              <X className="w-3.5 h-3.5" />
-            </button>
+              {group.category}
+            </SidebarRow>
+          ))}
+        </aside>
+
+        <section className="flex min-w-0 flex-1 flex-col overflow-y-auto no-scrollbar">
+          {groups.length === 0 && (
+            <p className={`px-4 py-6 text-[11.5px] ${mac.dim(isDark)}`}>No skills match “{query}”.</p>
           )}
-        </div>
-      </div>
 
-      {/* Category Filter Chips */}
-      <div className="p-3 pt-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-        <button
-          onClick={() => setActiveCategory('all')}
-          className={`px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 transition-all ${
-            activeCategory === 'all'
-              ? 'bg-purple-600 text-white shadow-md'
-              : isDark ? 'bg-zinc-800 text-zinc-400 hover:text-white' : 'bg-zinc-200 text-zinc-700'
-          }`}
-        >
-          All Domains
-        </button>
-        {categories.map((cat) => (
-          <button
-            key={cat.category}
-            onClick={() => setActiveCategory(cat.category)}
-            className={`px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 transition-all ${
-              activeCategory === cat.category
-                ? 'bg-purple-600 text-white shadow-md'
-                : isDark ? 'bg-zinc-800 text-zinc-400 hover:text-white' : 'bg-zinc-200 text-zinc-700'
-            }`}
-          >
-            {cat.category}
-          </button>
-        ))}
-      </div>
-
-      {/* Categorized Skills Section */}
-      <div className="p-4 space-y-4">
-        {filteredCategories.map((group) => (
-          <div
-            key={group.category}
-            className={`p-4 rounded-3xl border shadow-xl ${
-              isDark ? 'bg-zinc-900/80 border-white/10 text-white' : 'bg-white border-zinc-200 text-zinc-900'
-            }`}
-          >
-            {/* Category Header */}
-            <div className="flex items-center justify-between pb-3 border-b border-white/10">
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-400">
-                  <Cpu className="w-4 h-4" />
-                </div>
-                <h3 className="text-sm font-bold tracking-tight text-white">{group.category}</h3>
+          {groups.map((group) => (
+            <div key={group.category}>
+              <div className={`sticky top-0 z-10 flex h-7 items-center border-b px-4 text-[10.5px] font-medium backdrop-blur-xl ${mac.hair(isDark)} ${isDark ? 'bg-[#1e1e20]/85 text-neutral-400' : 'bg-[#f4f4f6]/85 text-neutral-500'}`}>
+                {group.category}
+                <span className="ml-auto tabular-nums">{group.skills.length}</span>
               </div>
-              <span className="text-[10px] text-zinc-400 font-mono">
-                {group.skills.length} competencies
-              </span>
-            </div>
 
-            {/* Skills Grid */}
-            <div className="mt-3 grid grid-cols-1 gap-2">
               {group.skills.map((skill) => (
                 <div
                   key={skill.name}
-                  className="p-2.5 rounded-2xl bg-white/5 border border-white/5 flex items-center justify-between hover:bg-white/10 transition-colors"
+                  className={`grid grid-cols-[1fr_96px_56px] items-center gap-3 border-b px-4 py-[7px] text-[12px] ${mac.hair(isDark)}`}
                 >
-                  <div className="flex items-center gap-2 min-w-0">
-                    {skill.highlight ? (
-                      <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                    ) : (
-                      <div className="w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0" />
-                    )}
-                    <span className="text-xs font-medium text-zinc-200 truncate">
-                      {skill.name}
-                    </span>
-                  </div>
+                  <span className={`flex items-center gap-1.5 truncate ${mac.text(isDark)}`}>
+                    {skill.highlight && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#0A84FF]" />}
+                    {skill.name}
+                  </span>
 
-                  {/* iOS Style Signal Strength Bars */}
-                  <div className="flex items-end gap-1 shrink-0 ml-2" title={`Proficiency ${skill.level}/5`}>
-                    {[1, 2, 3, 4, 5].map((bar) => (
-                      <div
-                        key={bar}
-                        className={`w-1 rounded-xs transition-all ${
-                          bar <= skill.level
-                            ? skill.highlight ? 'bg-amber-400' : 'bg-blue-400'
-                            : 'bg-zinc-700'
-                        }`}
-                        style={{ height: `${bar * 3.2}px` }}
-                      />
-                    ))}
-                  </div>
+                  <span className={`h-[5px] w-full overflow-hidden rounded-full ${isDark ? 'bg-white/[0.10]' : 'bg-black/[0.08]'}`}>
+                    <span
+                      className="block h-full rounded-full bg-[#0A84FF]"
+                      style={{ width: `${(skill.level / 5) * 100}%` }}
+                    />
+                  </span>
+
+                  <span className={`text-right text-[10.5px] tabular-nums ${mac.dim(isDark)}`}>
+                    {LEVEL_WORDS[skill.level] ?? `${skill.level}/5`}
+                  </span>
                 </div>
               ))}
             </div>
-          </div>
-        ))}
+          ))}
+        </section>
+      </div>
+
+      <div className={`flex h-[22px] shrink-0 items-center border-t px-3 text-[10.5px] ${mac.hair(isDark)} ${mac.chrome(isDark)} ${mac.dim(isDark)}`}>
+        {shown} skills · {groups.length} domains
       </div>
     </div>
   );

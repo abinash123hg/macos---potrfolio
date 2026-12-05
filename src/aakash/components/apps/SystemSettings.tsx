@@ -517,7 +517,6 @@ const WallpaperPanel = () => {
                     color: "#fff",
                   }}
                 >
-                  ✓
                 </div>
               )}
               <div
@@ -1090,7 +1089,7 @@ const CloudPanel = () => {
             </button>
           </div>
           <div style={{ background: dark ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.04)", borderRadius: "8px", padding: "10px", fontSize: "11px", color: dark ? "rgba(255,255,255,0.4)" : "rgba(0,0,0,0.5)", textAlign: "center" }}>
-            ⚡ Will be fully integrated in a future update
+            Will be fully integrated in a future update
           </div>
         </div>
       </Card>
@@ -1221,7 +1220,7 @@ const AboutPanel = () => {
           ["Storage", "Powered by Cloud"],
           ["macOS", "Tahoe 26.0"],
           ["Developer", "Abinash Swain"],
-          ["GitHub", "@aakashsharma003"],
+          ["GitHub", "@abinash123hg"],
         ].map(([key, val]) => (
           <Row key={key} label={key}>
             <span style={{ fontSize: "12px", color: dark ? "rgba(255,255,255,0.5)" : "rgba(0,0,0,0.5)" }}>{val}</span>

@@ -37,6 +37,18 @@ export const GamesApp: React.FC = () => {
     setPlayerY(0);
   };
 
+  // Back leaves a running game for the start screen before it leaves the app.
+  useEffect(() => {
+    const onEdgeBack = (event: Event) => {
+      if (!isPlaying && !gameOver) return;
+      event.preventDefault();
+      setIsPlaying(false);
+      setGameOver(false);
+    };
+    window.addEventListener('ios:edge-back', onEdgeBack);
+    return () => window.removeEventListener('ios:edge-back', onEdgeBack);
+  }, [isPlaying, gameOver]);
+
   useEffect(() => {
     if (!isPlaying || gameOver) return;
 

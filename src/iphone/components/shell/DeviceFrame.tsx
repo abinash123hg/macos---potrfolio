@@ -17,6 +17,7 @@ import { ToastBanner } from './ToastBanner';
 import { FolderModal } from './FolderModal';
 import { WidgetGallery } from '../widgets/WidgetGallery';
 import { getWallpaperById } from '../../data/wallpapers';
+import { IOS_SPRING_FAST } from '../../utils/motion';
 
 interface DeviceFrameProps {
   children: React.ReactNode;
@@ -111,6 +112,41 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = ({ children }) => {
     };
   }, [activeApp, isLocked]);
 
+  // On a real phone the system keyboard shrinks the visual viewport instead of
+  // the page. Mirroring that height into the shell lets an app reserve room for
+  // its input bar, and pinning the scroll keeps iOS from panning the whole
+  // fixed shell upward when the field is focused.
+  React.useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const coarse = window.matchMedia('(pointer: coarse)');
+    const sync = () => {
+      if (!coarse.matches) return;
+      const covered = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+      const open = covered > 120;
+      document.documentElement.style.setProperty(
+        '--ios-keyboard-height',
+        `${open ? Math.round(covered) : 272}px`
+      );
+      setOSState({ keyboardVisible: open });
+      if (open) {
+        const el = viewportRef.current;
+        if (el) {
+          if (el.scrollTop !== 0) el.scrollTop = 0;
+          if (el.scrollLeft !== 0) el.scrollLeft = 0;
+        }
+        if (window.scrollY !== 0 || window.scrollX !== 0) window.scrollTo(0, 0);
+      }
+    };
+    sync();
+    vv.addEventListener('resize', sync);
+    vv.addEventListener('scroll', sync);
+    return () => {
+      vv.removeEventListener('resize', sync);
+      vv.removeEventListener('scroll', sync);
+    };
+  }, []);
+
   const wallpaper = getWallpaperById(wallpaperId);
 
   return (
@@ -128,7 +164,7 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = ({ children }) => {
           className="absolute inset-0 pointer-events-none"
           style={{
             background: `radial-gradient(48% 38% at 50% 14%, rgba(255,240,190,${(0.08 + flashlightLevel * 0.07).toFixed(3)}) 0%, rgba(255,240,190,0.03) 45%, rgba(255,240,190,0) 72%)`,
-            transition: 'background 180ms ease-out'
+            transition: 'opacity 180ms cubic-bezier(0.32, 0.72, 0, 1)'
           }}
         />
       )}
@@ -156,8 +192,8 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = ({ children }) => {
                   wallpaper cross-fade on the inner element. */}
               <div
                 aria-hidden="true"
-                className="absolute inset-0 pointer-events-none"
-                style={{ transform: 'translate3d(var(--ios-home-parallax, 0px), 0, 0)' }}
+                className="ios-home-parallax-layer absolute inset-0 pointer-events-none"
+                style={{ transform: 'translate3d(0px, 0px, 0px)', willChange: 'transform' }}
               >
                 <div
                   className={`absolute inset-0 transition-all duration-700 ${wallpaper.className} ${
@@ -181,8 +217,10 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = ({ children }) => {
               {/* The island lives outside the status bar's stacking context: the
                   Notification/Control Center drag hotspots (z 124/125) sit over the
                   entire top strip, so a nested island would never receive taps. */}
-              <div className="absolute left-1/2 -translate-x-1/2 top-[5px] z-[126] pointer-events-auto">
-                <DynamicIsland />
+              <div className="absolute inset-x-0 top-[5px] z-[126] flex justify-center pointer-events-none">
+                <div className="pointer-events-auto">
+                  <DynamicIsland />
+                </div>
               </div>
 
               {isLocked && <LockScreen />}
@@ -208,7 +246,7 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = ({ children }) => {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.16 }}
+                    transition={IOS_SPRING_FAST}
                     className="absolute left-[9px] top-[26%] z-[190] w-[7px] h-[128px] rounded-full overflow-hidden pointer-events-none"
                     style={{
                       background: 'rgba(255,255,255,0.22)',
@@ -216,9 +254,13 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = ({ children }) => {
                       WebkitBackdropFilter: 'blur(14px) saturate(160%)'
                     }}
                   >
+                    {/* ScaleY on a composited layer — never animate height. */}
                     <div
-                      className="absolute bottom-0 left-0 w-full rounded-full bg-white"
-                      style={{ height: `${volume}%`, transition: 'height 120ms linear' }}
+                      className="absolute inset-0 origin-bottom rounded-full bg-white"
+                      style={{
+                        transform: `scaleY(${Math.max(0, Math.min(1, volume / 100))})`,
+                        transition: 'transform 160ms cubic-bezier(0.32, 0.72, 0, 1)'
+                      }}
                     />
                   </motion.div>
                 )}
@@ -234,7 +276,7 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = ({ children }) => {
                       initial={{ opacity: 0, y: -8, scale: 0.96 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.98 }}
-                      transition={{ duration: 0.2 }}
+                      transition={IOS_SPRING_FAST}
                       className="flex items-center gap-2 rounded-full px-3.5 py-2 whitespace-nowrap"
                       style={{
                         background: 'rgba(20,20,22,0.82)',
@@ -262,7 +304,10 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = ({ children }) => {
               <div
                 aria-hidden="true"
                 className="absolute inset-0 z-[200] pointer-events-none bg-black"
-                style={{ opacity: Math.min(0.92, Math.max(0, 1 - brightness / 100)), transition: 'opacity 120ms linear' }}
+                style={{
+                  opacity: Math.min(0.92, Math.max(0, 1 - brightness / 100)),
+                  transition: 'opacity 140ms cubic-bezier(0.32, 0.72, 0, 1)'
+                }}
               />
             </div>
           </div>

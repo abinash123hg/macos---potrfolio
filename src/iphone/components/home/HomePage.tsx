@@ -18,7 +18,6 @@ interface HomePageProps {
   isDark: boolean;
   onOpenApp: (id: AppDefinition['id']) => void;
   onOpenFolder: (id: string) => void;
-  onLongPress: (app: AppDefinition) => void;
   onIconDragState: (dragging: boolean) => void;
   onDropSlot: (slotId: string, page: number, col: number, row: number) => void;
 }
@@ -34,7 +33,6 @@ export const HomePage: React.FC<HomePageProps> = ({
   isDark,
   onOpenApp,
   onOpenFolder,
-  onLongPress,
   onIconDragState,
   onDropSlot
 }) => {
@@ -94,7 +92,6 @@ export const HomePage: React.FC<HomePageProps> = ({
                   isDark={isDark}
                   onOpenApp={onOpenApp}
                   onOpenFolder={onOpenFolder}
-                  onLongPress={onLongPress}
                   onDragState={onIconDragState}
                   onDrop={(_dx, _dy, el) => handleDrop(slot, el)}
                 />
@@ -114,7 +111,6 @@ export const HomePage: React.FC<HomePageProps> = ({
                 isDark={isDark}
                 onOpenApp={onOpenApp}
                 onOpenFolder={onOpenFolder}
-                onLongPress={onLongPress}
                 onDragState={onIconDragState}
                 onDrop={(_dx, _dy, el) => handleDrop(slot, el)}
               />

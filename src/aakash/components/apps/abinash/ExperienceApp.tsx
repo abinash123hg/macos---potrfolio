@@ -1,79 +1,91 @@
-import React from 'react';
-import { Building2, MapPin, Calendar, CheckCircle2, Briefcase } from 'lucide-react';
+import React, { useState } from 'react';
+import { Building2, MapPin, Calendar } from 'lucide-react';
 import { AppHeader } from '../../ui/AppHeader';
 import { PORTFOLIO_DATA } from '../../../data/portfolio';
 import { useOSStore } from '../../../store/useOSStore';
+import { mac, ListRow, DocSection } from '../../ui/MacKit';
 
+/** Experience — source list of roles on the left, the posting on the right. */
 export const ExperienceApp: React.FC = () => {
   const { theme } = useOSStore();
   const isDark = theme === 'dark';
+  const items = PORTFOLIO_DATA.experience;
+  const [selectedId, setSelectedId] = useState<string | null>(items[0]?.id ?? null);
+  const active = items.find((item) => item.id === selectedId) ?? items[0] ?? null;
 
   return (
-    <div className="mac-app flex-1 min-h-0 w-full flex flex-col overflow-y-auto no-scrollbar pb-16">
-      <AppHeader title="Experience" subtitle="Career & Internships" />
+    <div className={`mac-app flex min-h-0 w-full flex-1 flex-col overflow-hidden ${mac.page(isDark)}`}>
+      <AppHeader title="Experience" subtitle={`${items.length} roles`} />
 
-      <div className="p-4 space-y-4">
-        {PORTFOLIO_DATA.experience.map((item, idx) => (
-          <div
-            key={item.id}
-            className={`p-4 rounded-3xl border shadow-xl relative ${
-              isDark ? 'bg-zinc-900/80 border-white/10 text-white' : 'bg-white border-zinc-200 text-zinc-900'
-            }`}
-          >
-            {/* Header */}
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-teal-500 via-emerald-600 to-green-700 flex items-center justify-center text-white shadow-md">
-                  <Building2 className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-sm font-bold tracking-tight text-white">{item.company}</h3>
-                  <p className="text-xs font-semibold text-emerald-400 mt-0.5">{item.role}</p>
-                </div>
-              </div>
-              <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-white/10 text-zinc-300">
-                {idx === 0 ? 'Present' : 'Completed'}
-              </span>
-            </div>
-
-            {/* Metadata tags */}
-            <div className="mt-3 flex items-center gap-3 text-xs text-zinc-400">
-              <div className="flex items-center gap-1">
-                <Calendar className="w-3.5 h-3.5 text-zinc-500" />
-                <span>{item.period}</span>
-              </div>
-              <div className="flex items-center gap-1">
-                <MapPin className="w-3.5 h-3.5 text-zinc-500" />
-                <span>{item.location}</span>
-              </div>
-            </div>
-
-            {/* Responsibilities list */}
-            <div className="mt-3.5 pt-3 border-t border-white/10 space-y-2 text-xs text-zinc-300">
-              <h4 className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-                Key Contributions & Responsibilities
-              </h4>
-              {item.responsibilities.map((resp, i) => (
-                <div key={i} className="flex items-start gap-2 leading-relaxed">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
-                  <span>{resp}</span>
-                </div>
-              ))}
-            </div>
-
-            {/* Skills chips */}
-            <div className="mt-3.5 pt-3 border-t border-white/10 flex flex-wrap gap-1">
-              {item.skills.map((skill) => (
-                <span
-                  key={skill}
-                  className="px-2 py-0.5 rounded-lg bg-white/5 border border-white/10 text-[10px] font-medium text-zinc-300"
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
+      <div className="flex min-h-0 flex-1">
+        <aside className={`flex w-[224px] shrink-0 flex-col overflow-y-auto no-scrollbar border-r ${mac.hair(isDark)} ${mac.side(isDark)}`}>
+          <div className={`flex h-7 shrink-0 items-center border-b px-3 text-[10.5px] font-medium ${mac.hair(isDark)} ${mac.dim(isDark)}`}>
+            Positions
+            <span className="ml-auto tabular-nums">{items.length}</span>
           </div>
-        ))}
+          {items.map((item, index) => (
+            <ListRow
+              key={item.id}
+              isDark={isDark}
+              active={active?.id === item.id}
+              onClick={() => setSelectedId(item.id)}
+              thumbClass="h-7 w-7"
+              thumb={undefined}
+              title={item.company}
+              subtitle={item.role}
+              trailing={index === 0 ? <span className="text-[10px] text-[#30d158]">●</span> : undefined}
+            />
+          ))}
+        </aside>
+
+        {active ? (
+          <section className="flex min-w-0 flex-1 flex-col overflow-y-auto no-scrollbar">
+            <div className={`border-b px-5 pb-3 pt-4 ${mac.hair(isDark)}`}>
+              <div className="flex items-center gap-2">
+                <Building2 className={`h-4 w-4 ${mac.dim(isDark)}`} />
+                <h2 className={`text-[15px] font-semibold leading-tight ${mac.text(isDark)}`}>{active.company}</h2>
+              </div>
+              <p className={`mt-0.5 text-[12px] ${mac.text(isDark)}`}>{active.role}</p>
+              <div className={`mt-1 flex flex-wrap items-center gap-x-3 text-[11px] ${mac.dim(isDark)}`}>
+                <span className="flex items-center gap-1">
+                  <Calendar className="h-3 w-3" />
+                  {active.period}
+                </span>
+                <span className="flex items-center gap-1">
+                  <MapPin className="h-3 w-3" />
+                  {active.location}
+                </span>
+              </div>
+            </div>
+
+            <div className="space-y-5 px-5 py-4">
+              <DocSection isDark={isDark} label="Key contributions">
+                <ul className="space-y-1.5">
+                  {active.responsibilities.map((item, index) => (
+                    <li key={index} className={`flex gap-2 text-[11.5px] leading-relaxed ${mac.text(isDark)}`}>
+                      <span className={`mt-[6px] h-1 w-1 shrink-0 rounded-full ${isDark ? 'bg-neutral-500' : 'bg-neutral-400'}`} />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </DocSection>
+
+              {active.skills.length > 0 && (
+                <DocSection isDark={isDark} label="Stack">
+                  <p className={`text-[11.5px] leading-relaxed ${mac.dim(isDark)}`}>{active.skills.join(' · ')}</p>
+                </DocSection>
+              )}
+            </div>
+          </section>
+        ) : (
+          <div className={`flex flex-1 items-center justify-center text-[11.5px] ${mac.dim(isDark)}`}>
+            Select a position
+          </div>
+        )}
+      </div>
+
+      <div className={`flex h-[22px] shrink-0 items-center border-t px-3 text-[10.5px] ${mac.hair(isDark)} ${mac.chrome(isDark)} ${mac.dim(isDark)}`}>
+        {items.length} positions
       </div>
     </div>
   );

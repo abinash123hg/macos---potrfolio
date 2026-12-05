@@ -332,9 +332,10 @@ export const ControlCenter: React.FC = () => {
               // vertical drag as a scroll and cancels the gesture (pointercancel)
               // before it can dismiss.
               touchAction: 'none',
+              willChange: 'transform',
               background: 'rgba(12,14,20,0.62)',
-              backdropFilter: 'blur(42px) saturate(180%)',
-              WebkitBackdropFilter: 'blur(42px) saturate(180%)',
+              backdropFilter: 'blur(24px) saturate(170%)',
+              WebkitBackdropFilter: 'blur(24px) saturate(170%)',
               boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.10), 0 24px 60px rgba(0,0,0,0.45)'
             }}
             onPointerDown={handlePanelPointerDown}

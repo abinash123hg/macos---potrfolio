@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Video as VideoIcon,
@@ -53,6 +53,23 @@ export const VideosApp: React.FC = () => {
     setIsPlaying(false);
     setIsFullscreen(false);
   };
+
+  // Back from the player returns to the video list, not to Home.
+  useEffect(() => {
+    const onEdgeBack = (event: Event) => {
+      if (isFullscreen) {
+        event.preventDefault();
+        setIsFullscreen(false);
+        return;
+      }
+      if (activeVideoIndex === null) return;
+      event.preventDefault();
+      setActiveVideoIndex(null);
+      setIsPlaying(false);
+    };
+    window.addEventListener('ios:edge-back', onEdgeBack);
+    return () => window.removeEventListener('ios:edge-back', onEdgeBack);
+  }, [activeVideoIndex, isFullscreen]);
 
   const handleNext = (e?: React.MouseEvent) => {
     e?.stopPropagation();

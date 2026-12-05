@@ -4,7 +4,7 @@ import PortfolioLanding from "./pages/PortfolioLanding";
 import { AudioProvider } from "@aakash/context/AudioContext";
 import { useGlobalHaptics } from "@aakash/hooks/useHaptics";
 
-const AakashApp = lazy(() => import("@aakash/index").then(m => ({ default: m.default })));
+const AbinashApp = lazy(() => import("@aakash/index").then(m => ({ default: m.default })));
 
 // The OS shells are the biggest chunks in the app. While the landing page is
 // on screen we download them in the background, so clicking "Enter Portfolio"
@@ -39,7 +39,7 @@ export default function App() {
     return (
       <Suspense fallback={<div className="fixed inset-0 grid place-items-center bg-neutral-950 text-white">Starting portfolio…</div>}>
         <AudioProvider>
-          <AakashApp />
+          <AbinashApp />
         </AudioProvider>
       </Suspense>
     );

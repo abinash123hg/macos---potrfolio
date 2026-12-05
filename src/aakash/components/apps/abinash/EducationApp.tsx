@@ -1,71 +1,71 @@
 import React from 'react';
-import { GraduationCap, MapPin, Calendar, Award, BookOpen } from 'lucide-react';
+import { GraduationCap, MapPin, Calendar } from 'lucide-react';
 import { AppHeader } from '../../ui/AppHeader';
 import { PORTFOLIO_DATA } from '../../../data/portfolio';
 import { useOSStore } from '../../../store/useOSStore';
+import { mac } from '../../ui/MacKit';
 
+/** Education reads like a document section rather than a stack of cards. */
 export const EducationApp: React.FC = () => {
   const { theme } = useOSStore();
   const isDark = theme === 'dark';
 
   return (
-    <div className="mac-app flex-1 min-h-0 w-full flex flex-col overflow-y-auto no-scrollbar pb-16">
-      <AppHeader title="Education" subtitle="Academic Background" />
+    <div className={`mac-app flex min-h-0 w-full flex-1 flex-col overflow-hidden ${mac.page(isDark)}`}>
+      <AppHeader title="Education" subtitle={`${PORTFOLIO_DATA.education.length} institutions`} />
 
-      <div className="p-4 space-y-4">
-        {PORTFOLIO_DATA.education.map((edu, idx) => (
-          <div
-            key={edu.id}
-            className={`p-4 rounded-3xl border shadow-xl ${
-              isDark ? 'bg-zinc-900/80 border-white/10 text-white' : 'bg-white border-zinc-200 text-zinc-900'
-            }`}
-          >
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-cyan-500 via-sky-600 to-blue-700 flex items-center justify-center text-white shadow-md">
-                  <GraduationCap className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-sm font-bold tracking-tight text-white">{edu.degree}</h3>
+      <div className="flex-1 overflow-y-auto no-scrollbar">
+        <div className="mx-auto w-full max-w-[640px] px-6 py-5">
+          <h2 className={`text-[15px] font-semibold ${mac.text(isDark)}`}>Academic Background</h2>
+          <p className={`mt-0.5 text-[11.5px] ${mac.dim(isDark)}`}>
+            Degrees, institutions and coursework, newest first.
+          </p>
+
+          <div className="mt-4">
+            {PORTFOLIO_DATA.education.map((edu, index) => (
+              <div key={edu.id} className={`flex items-start gap-3 border-t py-3.5 ${mac.hair(isDark)}`}>
+                <GraduationCap className={`mt-0.5 h-4 w-4 shrink-0 ${index === 0 ? 'text-[#0A84FF]' : mac.dim(isDark)}`} />
+
+                <div className="min-w-0 flex-1">
+                  <h3 className={`text-[13px] font-semibold leading-snug ${mac.text(isDark)}`}>{edu.degree}</h3>
+                  <p className={`text-[12px] ${mac.text(isDark)}`}>{edu.institution}</p>
                   {edu.specialization && (
-                    <p className="text-xs font-semibold text-blue-400 mt-0.5">
-                      Spec: {edu.specialization}
+                    <p className={`mt-0.5 text-[11.5px] ${mac.dim(isDark)}`}>Specialization · {edu.specialization}</p>
+                  )}
+                  <div className={`mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] ${mac.dim(isDark)}`}>
+                    <span className="flex items-center gap-1">
+                      <Calendar className="h-3 w-3" />
+                      {edu.period}
+                    </span>
+                    {edu.location && (
+                      <span className="flex items-center gap-1">
+                        <MapPin className="h-3 w-3" />
+                        {edu.location}
+                      </span>
+                    )}
+                  </div>
+                  {edu.focus && (
+                    <p className={`mt-1.5 text-[11.5px] leading-relaxed ${mac.dim(isDark)}`}>
+                      <span className={mac.text(isDark)}>Focus: </span>
+                      {edu.focus}
                     </p>
                   )}
                 </div>
-              </div>
 
-              {edu.cgpa && (
-                <div className="text-right">
-                  <span className="text-[10px] text-zinc-400 block uppercase">CGPA</span>
-                  <span className="text-xs font-bold text-emerald-400">{edu.cgpa}</span>
-                </div>
-              )}
-            </div>
-
-            <div className="mt-3 pt-2.5 border-t border-white/10 space-y-1.5 text-xs text-zinc-300">
-              <div className="font-medium text-white">{edu.institution}</div>
-              <div className="flex items-center gap-3 text-zinc-400">
-                <div className="flex items-center gap-1">
-                  <Calendar className="w-3.5 h-3.5 text-zinc-500" />
-                  <span>{edu.period}</span>
-                </div>
-                {edu.location && (
-                  <div className="flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5 text-zinc-500" />
-                    <span>{edu.location}</span>
+                {edu.cgpa && (
+                  <div className="shrink-0 text-right">
+                    <span className={`block text-[10px] uppercase tracking-wide ${mac.dim(isDark)}`}>CGPA</span>
+                    <span className={`block text-[12px] font-medium tabular-nums ${mac.text(isDark)}`}>{edu.cgpa}</span>
                   </div>
                 )}
               </div>
-              {edu.focus && (
-                <div className="mt-2 text-xs text-zinc-400 leading-relaxed">
-                  <span className="font-semibold text-zinc-300">Focus: </span>
-                  {edu.focus}
-                </div>
-              )}
-            </div>
+            ))}
           </div>
-        ))}
+        </div>
+      </div>
+
+      <div className={`flex h-[22px] shrink-0 items-center border-t px-3 text-[10.5px] ${mac.hair(isDark)} ${mac.chrome(isDark)} ${mac.dim(isDark)}`}>
+        {PORTFOLIO_DATA.education.length} items
       </div>
     </div>
   );

@@ -164,23 +164,23 @@ export const GamesApp: React.FC = () => {
                 <span>Moves: <strong className="text-white font-mono">{moves}</strong></span>
                 <button
                   onClick={initMemoryGame}
-                  className="px-2.5 py-1 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-cyan-400 flex items-center gap-1 text-xs cursor-pointer"
+                  className="px-2 h-6 rounded bg-neutral-800 hover:bg-neutral-700 text-cyan-400 flex items-center gap-1 text-[11px] cursor-pointer"
                 >
                   <RotateCw className="w-3 h-3" />
                   Restart
                 </button>
               </div>
 
-              <div className="grid grid-cols-4 gap-2.5">
+              <div className="grid grid-cols-4 gap-2">
                 {cards.map((card, idx) => {
                   const isRevealed = card.flipped || card.matched;
                   return (
                     <button
                       key={card.id}
                       onClick={() => handleCardClick(idx)}
-                      className={`aspect-square rounded-xl text-xs font-bold border transition-all flex items-center justify-center p-1 cursor-pointer ${
+                      className={`aspect-square rounded-md text-[11px] font-medium border transition-colors flex items-center justify-center p-1 cursor-pointer ${
                         card.matched
-                          ? 'bg-emerald-950/40 border-emerald-500/50 text-emerald-400 scale-95'
+                          ? 'bg-emerald-950/30 border-emerald-500/40 text-emerald-400'
                           : isRevealed
                           ? 'bg-neutral-800 border-cyan-500 text-cyan-300'
                           : 'bg-neutral-900 border-neutral-800 hover:border-neutral-700 text-neutral-600'
@@ -201,19 +201,19 @@ export const GamesApp: React.FC = () => {
                 <span>Playing vs: <strong className="text-cyan-400">Abinash AI</strong></span>
                 <button
                   onClick={resetTtt}
-                  className="px-2.5 py-1 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-cyan-400 flex items-center gap-1 text-xs cursor-pointer"
+                  className="px-2 h-6 rounded bg-neutral-800 hover:bg-neutral-700 text-cyan-400 flex items-center gap-1 text-[11px] cursor-pointer"
                 >
                   <RotateCw className="w-3 h-3" />
                   Reset
                 </button>
               </div>
 
-              <div className="grid grid-cols-3 gap-2 bg-neutral-900 p-3 rounded-2xl border border-neutral-800">
+              <div className="grid grid-cols-3 gap-1.5 bg-neutral-950 p-1.5 rounded-md border border-neutral-800">
                 {board.map((cell, idx) => (
                   <button
                     key={idx}
                     onClick={() => handleTttClick(idx)}
-                    className="aspect-square rounded-xl bg-neutral-950 border border-neutral-800 hover:border-cyan-500/50 text-2xl font-black transition-all flex items-center justify-center cursor-pointer text-white"
+                    className="aspect-square rounded bg-neutral-900 border border-neutral-800 hover:border-cyan-500/50 text-2xl font-medium transition-colors flex items-center justify-center cursor-pointer text-white"
                   >
                     <span className={cell === 'X' ? 'text-cyan-400' : 'text-amber-400'}>{cell}</span>
                   </button>
@@ -221,12 +221,12 @@ export const GamesApp: React.FC = () => {
               </div>
 
               {winner && (
-                <div className="p-3 rounded-xl bg-neutral-900 border border-cyan-500/40 text-xs font-bold text-cyan-300">
+                <div className="p-2.5 rounded-md bg-neutral-900 border border-neutral-800 text-[11.5px] font-medium text-cyan-300">
                   {winner === 'Draw'
                     ? 'Game ended in a Draw!'
                     : winner === 'X'
-                    ? '🎉 You defeated Abinash AI!'
-                    : '🤖 Abinash AI wins this round!'}
+                    ? 'You defeated Abinash AI'
+                    : 'Abinash AI wins this round'}
                 </div>
               )}
             </div>

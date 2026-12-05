@@ -9,7 +9,9 @@ import {
   ShieldCheck,
   ZoomIn,
   Copy,
-  FileCheck
+  FileCheck,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
 import { AppHeader } from '../components/ui/AppHeader';
 import { PORTFOLIO_DATA } from '../data/portfolio';
@@ -24,6 +26,30 @@ export const CertificationsApp: React.FC = () => {
 
   const certs = PORTFOLIO_DATA.certifications;
   const activeCert = certs.find((c) => c.id === selectedCertId) || null;
+
+  // Every Anthropic course sits behind one collection card, so the list stays
+  // readable: the programme is a single entry that opens into all of its scans.
+  const [groupOpen, setGroupOpen] = React.useState(false);
+  const anthropicCerts = certs.filter((cert) => cert.issuer === 'Anthropic');
+  const collectionThumb = anthropicCerts.find((cert) => cert.imageSrc)?.imageSrc;
+  const visibleCerts = groupOpen ? anthropicCerts : certs.filter((cert) => cert.issuer !== 'Anthropic');
+
+  // Back steps out one level at a time: scan → Anthropic set → full list → Home.
+  React.useEffect(() => {
+    const onEdgeBack = (event: Event) => {
+      if (selectedCertId) {
+        event.preventDefault();
+        selectCert(null);
+        return;
+      }
+      if (groupOpen) {
+        event.preventDefault();
+        setGroupOpen(false);
+      }
+    };
+    window.addEventListener('ios:edge-back', onEdgeBack);
+    return () => window.removeEventListener('ios:edge-back', onEdgeBack);
+  }, [selectedCertId, selectCert, groupOpen]);
 
   const handleCopy = (id: string, e?: React.MouseEvent) => {
     e?.stopPropagation();
@@ -55,11 +81,15 @@ export const CertificationsApp: React.FC = () => {
       isDark ? 'bg-zinc-950 text-white' : 'bg-zinc-50 text-zinc-900'
     }`}>
       <AppHeader
-        title="Certifications"
-        subtitle={`${certs.length} Verified AI/ML Credentials`}
+        title={groupOpen ? 'Anthropic Certifications' : 'Certifications'}
+        subtitle={
+          groupOpen
+            ? `${anthropicCerts.length} Anthropic Claude course certificates`
+            : `${certs.length} Verified AI/ML Credentials`
+        }
         rightAction={
           <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-            {certs.length} Verified
+            {groupOpen ? anthropicCerts.length : certs.length} Verified
           </span>
         }
       />
@@ -69,7 +99,66 @@ export const CertificationsApp: React.FC = () => {
           Official credentials verified via LinkedIn and issuing bodies, covering Autonomous Agentic AI, GenAI Analytics, and Deep Learning.
         </p>
 
-        {certs.map((cert, index) => (
+        {groupOpen ? (
+          <button
+            type="button"
+            onClick={() => setGroupOpen(false)}
+            className="flex items-center gap-1 text-xs font-semibold text-amber-400 px-1 py-0.5 active:opacity-60"
+          >
+            <ChevronLeft className="w-4 h-4" />
+            All Certifications
+          </button>
+        ) : (
+          <div
+            onClick={() => setGroupOpen(true)}
+            className={`p-3.5 rounded-3xl border shadow-lg cursor-pointer transition-all flex flex-col gap-3 ${
+              isDark
+                ? 'bg-zinc-900/90 border-white/10 hover:border-amber-500/40 text-white'
+                : 'bg-white border-zinc-200 hover:border-amber-500/40 text-zinc-900'
+            }`}
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span className="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 text-xs font-bold flex items-center justify-center border border-amber-500/30">
+                  1
+                </span>
+                <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-white/10 text-zinc-300">
+                  Collection
+                </span>
+              </div>
+              <span className="flex items-center gap-0.5 text-[11px] font-semibold text-amber-400">
+                {anthropicCerts.length} certificates
+                <ChevronRight className="w-3.5 h-3.5" />
+              </span>
+            </div>
+
+            {collectionThumb && (
+              <div className="w-full h-40 rounded-2xl bg-zinc-950 border border-white/10 overflow-hidden relative">
+                <picture className="contents">
+                  <source srcSet={resolveMediaAvif(collectionThumb, 'certifications')} type="image/avif" />
+                  <img
+                    src={resolveMediaUrl(collectionThumb, 'certifications')}
+                    alt="Anthropic Claude Certification Program"
+                    className="w-full h-full object-cover object-top"
+                    loading="lazy"
+                  />
+                </picture>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent flex items-end p-2.5">
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-amber-400">Anthropic</p>
+                    <h3 className="text-sm font-bold text-white leading-tight">Claude Certification Program</h3>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            <p className="text-xs text-zinc-400 leading-relaxed">
+              All {anthropicCerts.length} Anthropic Claude course certificates in one place. Tap to open the full set.
+            </p>
+          </div>
+        )}
+
+        {visibleCerts.map((cert, index) => (
           <div
             key={cert.id}
             onClick={() => selectCert(cert.id)}

@@ -268,7 +268,7 @@ export const ChatbotApp: React.FC = () => {
   };
 
   return (
-    <div className="flex-1 min-h-0 w-full flex flex-col justify-between overflow-hidden">
+    <div className="flex-1 min-h-0 w-full flex flex-col overflow-hidden">
       <AppHeader
         title="AI Twin Assistant"
         subtitle="Grounded in Verified Portfolio Data"
@@ -283,8 +283,9 @@ export const ChatbotApp: React.FC = () => {
         }
       />
 
-      {/* Messages List */}
-      <div ref={messagesListRef} className="flex-1 p-3 overflow-y-auto no-scrollbar space-y-3">
+      {/* Messages List. min-h-0 lets the transcript shrink when the keyboard is
+          up instead of forcing the whole app taller than the screen. */}
+      <div ref={messagesListRef} className="flex-1 min-h-0 p-3 overflow-y-auto no-scrollbar space-y-3">
         {messages.map((msg) => {
           const isUser = msg.sender === 'user';
           return (
@@ -353,7 +354,7 @@ export const ChatbotApp: React.FC = () => {
       </div>
 
       {/* Suggested Quick Prompts */}
-      <div className={`px-3 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar border-t ${
+      <div className={`px-3 py-1.5 shrink-0 flex items-center gap-1.5 overflow-x-auto no-scrollbar border-t ${
         isDark ? 'border-white/5 bg-zinc-950/40' : 'border-zinc-200 bg-zinc-50'
       }`}>
         {[
@@ -378,7 +379,7 @@ export const ChatbotApp: React.FC = () => {
       </div>
 
       {/* Message Input Bar (iMessage Style) */}
-      <div className={`p-3 pb-6 border-t flex items-center gap-2 ${
+      <div className={`p-3 pb-6 shrink-0 border-t flex items-center gap-2 ${
         isDark ? 'bg-zinc-950/90 border-white/10' : 'bg-white/95 border-zinc-200'
       }`}>
         <input

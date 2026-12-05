@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { StickyNote, ChevronRight, Search, Copy, CheckCircle2, X } from 'lucide-react';
+import { StickyNote, Copy, Check } from 'lucide-react';
 import { AppHeader } from '../../ui/AppHeader';
 import { useOSStore } from '../../../store/useOSStore';
+import { mac, ListRow, SearchField } from '../../ui/MacKit';
 
 interface NoteItem {
   id: string;
@@ -86,98 +87,97 @@ Stage 2: Re-ranking
 
 export const NotesApp: React.FC = () => {
   const { theme } = useOSStore();
-  const [selectedNote, setSelectedNote] = useState<NoteItem | null>(null);
+  const isDark = theme === 'dark';
+  const [selected, setSelected] = useState<NoteItem | null>(null);
   const [copied, setCopied] = useState(false);
   const [query, setQuery] = useState('');
-  const isDark = theme === 'dark';
 
-  const filteredNotes = NOTES.filter(
-    (n) =>
-      n.title.toLowerCase().includes(query.toLowerCase()) ||
-      n.snippet.toLowerCase().includes(query.toLowerCase()) ||
-      n.content.toLowerCase().includes(query.toLowerCase())
-  );
+  const q = query.trim().toLowerCase();
+  const notes = q
+    ? NOTES.filter(
+        (note) =>
+          note.title.toLowerCase().includes(q) ||
+          note.category.toLowerCase().includes(q) ||
+          note.snippet.toLowerCase().includes(q) ||
+          note.content.toLowerCase().includes(q)
+      )
+    : NOTES;
 
-  const handleCopy = (text: string) => {
+  const copy = (text: string) => {
     navigator.clipboard?.writeText(text);
     setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    setTimeout(() => setCopied(false), 1800);
   };
 
   return (
-    <div className="mac-app flex-1 min-h-0 w-full flex flex-col justify-between overflow-hidden pb-16">
+    <div className={`mac-app flex min-h-0 w-full flex-1 flex-col overflow-hidden ${mac.page(isDark)}`}>
       <AppHeader
-        title={selectedNote ? 'Note' : 'Notes'}
-        subtitle={selectedNote ? selectedNote.category : `${NOTES.length} Technical Notes`}
-        onBack={selectedNote ? () => setSelectedNote(null) : undefined}
-        backLabel={selectedNote ? 'Notes' : 'Home'}
+        title="Notes"
+        subtitle={selected ? selected.category : `${NOTES.length} technical notes`}
+        onBack={selected ? () => setSelected(null) : undefined}
+        backLabel="Notes"
         rightAction={
-          selectedNote && (
+          selected ? (
             <button
-              onClick={() => handleCopy(selectedNote.content)}
-              className="p-1.5 rounded-full hover:bg-white/10 text-amber-400"
-              title="Copy Note"
+              type="button"
+              onClick={() => copy(selected.content)}
+              className={`flex h-6 items-center gap-1.5 rounded-md border px-2 text-[11px] ${mac.hair(isDark)} ${mac.dim(isDark)}`}
             >
-              {copied ? <CheckCircle2 className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+              {copied ? <Check className="h-3 w-3 text-[#30d158]" /> : <Copy className="h-3 w-3" />}
+              {copied ? 'Copied' : 'Copy'}
             </button>
+          ) : (
+            <SearchField isDark={isDark} value={query} onChange={setQuery} placeholder="Search" width="w-40" />
           )
         }
       />
 
-      {selectedNote ? (
-        /* Note Detail Screen */
-        <div className="flex-1 p-4 overflow-y-auto no-scrollbar space-y-3">
-          <div className="text-[11px] text-zinc-400 font-mono">{selectedNote.date}</div>
-          <h2 className="text-base font-bold text-amber-400">{selectedNote.title}</h2>
-          <div
-            className={`p-4 rounded-3xl border whitespace-pre-wrap font-sans text-xs leading-relaxed ${
-              isDark ? 'bg-zinc-900/80 border-white/10 text-zinc-200' : 'bg-white border-zinc-200 text-zinc-800'
-            }`}
-          >
-            {selectedNote.content}
+      <div className="flex min-h-0 flex-1">
+        <div className={`flex w-[252px] shrink-0 flex-col border-r ${mac.hair(isDark)} ${mac.panel(isDark)}`}>
+          <div className={`flex h-7 shrink-0 items-center border-b px-3 text-[10.5px] font-medium ${mac.hair(isDark)} ${mac.dim(isDark)}`}>
+            All Notes
+            <span className="ml-auto tabular-nums">{notes.length}</span>
           </div>
-        </div>
-      ) : (
-        /* Notes List Screen */
-        <div className="flex-1 flex flex-col overflow-hidden">
-          {/* Search bar */}
-          <div className="p-3 pb-2">
-            <div className="relative">
-              <Search className="w-3.5 h-3.5 absolute left-3 top-3 text-zinc-400" />
-              <input
-                type="text"
-                placeholder="Search notes..."
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 rounded-2xl bg-zinc-800/80 border border-white/10 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500"
-              />
-            </div>
-          </div>
-
-          <div className="flex-1 p-3 overflow-y-auto no-scrollbar space-y-2.5">
-            {filteredNotes.map((note) => (
-              <div
+          <div className="flex-1 overflow-y-auto no-scrollbar">
+            {notes.map((note) => (
+              <ListRow
                 key={note.id}
-                onClick={() => setSelectedNote(note)}
-                className={`p-3.5 rounded-2xl border shadow-sm cursor-pointer transition-all hover:border-amber-500/40 ${
-                  isDark ? 'bg-zinc-900/70 border-white/10 text-white' : 'bg-white border-zinc-200 text-zinc-900'
-                }`}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] text-amber-400 font-semibold uppercase tracking-wider">
-                    {note.category}
-                  </span>
-                  <span className="text-[10px] text-zinc-500">{note.date}</span>
-                </div>
-                <h3 className="text-xs font-bold mt-1 tracking-tight truncate">{note.title}</h3>
-                <p className="text-[11px] text-zinc-400 mt-0.5 line-clamp-2 leading-relaxed">
-                  {note.snippet}
-                </p>
-              </div>
+                isDark={isDark}
+                active={selected?.id === note.id}
+                onClick={() => setSelected(note)}
+                title={note.title}
+                subtitle={`${note.date} · ${note.category}`}
+              />
             ))}
+            {notes.length === 0 && (
+              <p className={`px-3 py-5 text-[11.5px] ${mac.dim(isDark)}`}>No notes match “{query}”.</p>
+            )}
           </div>
         </div>
-      )}
+
+        {selected ? (
+          <section className="flex min-w-0 flex-1 flex-col overflow-y-auto no-scrollbar">
+            <div className="mx-auto w-full max-w-[600px] px-6 py-5">
+              <p className={`text-[10px] uppercase tracking-[0.07em] ${mac.dim(isDark)}`}>
+                {selected.date} · {selected.category}
+              </p>
+              <h2 className={`mt-0.5 text-[15px] font-semibold leading-tight ${mac.text(isDark)}`}>{selected.title}</h2>
+              <pre className={`mt-3 whitespace-pre-wrap font-sans text-[11.5px] leading-relaxed ${mac.text(isDark)}`}>
+                {selected.content}
+              </pre>
+            </div>
+          </section>
+        ) : (
+          <div className={`flex flex-1 flex-col items-center justify-center gap-2 ${mac.dim(isDark)}`}>
+            <StickyNote className="h-6 w-6 opacity-50" />
+            <p className="text-[11.5px]">Select a note</p>
+          </div>
+        )}
+      </div>
+
+      <div className={`flex h-[22px] shrink-0 items-center border-t px-3 text-[10.5px] ${mac.hair(isDark)} ${mac.chrome(isDark)} ${mac.dim(isDark)}`}>
+        {NOTES.length} notes
+      </div>
     </div>
   );
 };

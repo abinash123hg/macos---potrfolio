@@ -32,7 +32,7 @@ export const AppLibrary: React.FC<AppLibraryProps> = ({ appearance, onOpenApp })
 
   return (
     <div
-      className="relative h-full min-w-0 flex-1 flex flex-col"
+      className="ios-app-library relative h-full min-w-0 flex-1 flex flex-col"
       data-testid="app-library"
       style={{
         background: 'rgba(8,8,12,0.26)',

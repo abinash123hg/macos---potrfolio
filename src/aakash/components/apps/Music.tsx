@@ -9,46 +9,23 @@ interface Track {
   album: string;
   duration: string;
   cover: string;
+  audio: string;
 }
 
-const getTracks = (musicData: typeof music): Track[] => [
-  {
-    id: "1",
-    title: musicData.title,
-    artist: musicData.artist,
-    album: "Portfolio OST",
-    duration: "3:42",
-    cover: musicData.cover,
-  },
-  {
-    id: "2",
-    title: "Chill Lofi Beat",
-    artist: "Lofi Hip Hop",
-    album: "Study Session",
-    duration: "2:58",
-    cover: musicData.cover,
-  },
-  {
-    id: "3",
-    title: "Midnight Drive",
-    artist: "Synthwave Artist",
-    album: "Neon Nights",
-    duration: "4:15",
-    cover: musicData.cover,
-  },
-  {
-    id: "4",
-    title: "Morning Coffee",
-    artist: "Acoustic Vibes",
-    album: "Peaceful Days",
-    duration: "3:21",
-    cover: musicData.cover,
-  },
-];
+const getTracks = (musicData: typeof music): Track[] =>
+  musicData.tracks.map((track) => ({
+    id: track.id,
+    title: track.title,
+    artist: track.artist,
+    album: track.album,
+    duration: track.duration,
+    cover: track.cover,
+    audio: track.audio
+  }));
 
 export default function MusicApp() {
   const TRACKS = useMemo(() => getTracks(music), []);
-  const { audioState, controls } = useAudioContext();
+  const { audioState, controls, audioRef } = useAudioContext();
   const [activeTrack, setActiveTrack] = useState(() => TRACKS[0]);
   const [progress, setProgress] = useState(35);
   const [volume, setVolume] = useState(80);
@@ -63,9 +40,22 @@ export default function MusicApp() {
   }, [audioState.playing]);
 
   const playTrack = (track: Track) => {
+    const el = audioRef.current;
     setActiveTrack(track);
     setProgress(0);
+    // Point the shared audio element at this track before starting it.
+    if (el && el.getAttribute("src") !== track.audio) {
+      el.src = track.audio;
+      el.load();
+    }
     if (!audioState.playing) controls.toggle(true);
+    else el?.play().catch(() => undefined);
+  };
+
+  const step = (delta: number) => {
+    const index = TRACKS.findIndex((item) => item.id === activeTrack.id);
+    const next = TRACKS[(index + delta + TRACKS.length) % TRACKS.length];
+    if (next) playTrack(next);
   };
 
   const totalSeconds = (dur: string) => {
@@ -109,6 +99,8 @@ export default function MusicApp() {
         {/* Controls */}
         <div style={{ display: "flex", alignItems: "center", gap: "20px", width: "180px" }}>
           <button
+            onClick={() => step(-1)}
+            aria-label="Previous track"
             style={{ background: "none", border: "none", color: "var(--c-text-secondary)", cursor: "pointer", padding: 0, display: "flex", alignItems: "center" }}
           >
             <span className="i-ph:skip-back-fill" style={{ width: "24px", height: "24px" }} />
@@ -132,6 +124,8 @@ export default function MusicApp() {
             <span className={audioState.playing ? "i-ph:pause-fill" : "i-ph:play-fill"} style={{ width: "20px", height: "20px" }} />
           </button>
           <button
+            onClick={() => step(1)}
+            aria-label="Next track"
             style={{ background: "none", border: "none", color: "var(--c-text-secondary)", cursor: "pointer", padding: 0, display: "flex", alignItems: "center" }}
           >
             <span className="i-ph:skip-forward-fill" style={{ width: "24px", height: "24px" }} />

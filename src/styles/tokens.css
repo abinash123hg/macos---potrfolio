@@ -103,8 +103,8 @@
 /* Window frames animate geometry only for Zoom/restore, never during a pointer
    gesture: the gesture layer sets transition:none while it runs. */
 .window-geom {
-  transition: left .3s var(--mac-ease-system), top .3s var(--mac-ease-system),
-              width .3s var(--mac-ease-system), height .3s var(--mac-ease-system);
+  transition: left .3s var(--mac-cubic-bezier(0.32, 0.72, 0, 1)-system),  top .3s var(--mac-cubic-bezier(0.32, 0.72, 0, 1)-system), 
+              width .3s var(--mac-cubic-bezier(0.32, 0.72, 0, 1)-system),  height .3s var(--mac-cubic-bezier(0.32, 0.72, 0, 1)-system);
 }
 
 /* tailwindcss-animate is not a dependency here, so the animate-in family these

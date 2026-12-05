@@ -101,14 +101,15 @@ export const WIDGETS_REGISTRY: WidgetDefinition[] = [
   }
 ];
 
-// The first screen opens the way a real iPhone does: two square widgets side by
-// side, weather first. The portfolio widgets live on the following pages.
+// The first screen opens the way the reference iPhone does: one wide weather
+// widget across the top (place, big temperature, H/L and the next hours), then
+// the icon grid and the dock. The portfolio widgets live on later pages.
 export const DEFAULT_PLACED_WIDGETS: PlacedWidget[] = [
   {
     instanceId: 'widget-weather-1',
     widgetId: 'widget-weather',
     type: 'weather',
-    size: 'small',
+    size: 'medium',
     page: 0
   },
   {
@@ -116,7 +117,7 @@ export const DEFAULT_PLACED_WIDGETS: PlacedWidget[] = [
     widgetId: 'widget-calendar',
     type: 'calendar',
     size: 'small',
-    page: 0
+    page: 1
   },
   {
     instanceId: 'widget-recruiter-1',

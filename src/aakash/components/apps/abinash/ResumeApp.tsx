@@ -15,6 +15,7 @@ import {
 import { AppHeader } from '../../ui/AppHeader';
 import { PORTFOLIO_DATA } from '../../../data/portfolio';
 import { useOSStore } from '../../../store/useOSStore';
+import { mac } from '../../ui/MacKit';
 
 export const ResumeApp: React.FC = () => {
   const { setDynamicIslandMode, theme } = useOSStore();
@@ -111,7 +112,7 @@ ${certsText}
   };
 
   return (
-    <div className="mac-app flex-1 min-h-0 w-full flex flex-col overflow-y-auto no-scrollbar pb-16">
+    <div className={`mac-app flex-1 min-h-0 w-full flex flex-col overflow-y-auto no-scrollbar pb-16 ${mac.page(isDark)}`}>
       <AppHeader
         title="Resume"
         subtitle={PORTFOLIO_DATA.personal.resumeFileName}
@@ -119,14 +120,14 @@ ${certsText}
           <div className="flex items-center gap-2">
             <button
               onClick={handleShare}
-              className="p-1.5 rounded-full hover:bg-white/10 text-blue-400 active:scale-95 transition-all"
+              className={`p-1.5 rounded-full text-[#0A84FF] active:scale-95 transition-all ${mac.hover(isDark)}`}
               title="Share"
             >
               {shared ? <CheckCircle2 className="w-4 h-4 text-emerald-400" /> : <Share2 className="w-4 h-4" />}
             </button>
             <button
               onClick={handleDownload}
-              className="p-1.5 rounded-full hover:bg-white/10 text-amber-400 active:scale-95 transition-all"
+              className={`p-1.5 rounded-full text-amber-500 active:scale-95 transition-all ${mac.hover(isDark)}`}
               title="Download PDF"
             >
               <Download className="w-4 h-4" />
@@ -138,26 +139,24 @@ ${certsText}
       <div className="p-4 space-y-4">
         {/* Document Header & Quick Actions */}
         <div
-          className={`p-4 rounded-3xl border shadow-lg flex items-center justify-between ${
-            isDark ? 'bg-zinc-900/80 border-white/10 text-white' : 'bg-white border-zinc-200 text-zinc-900'
-          }`}
+          className={`flex items-center justify-between border-b px-4 py-2.5 ${mac.hair(isDark)}`}
         >
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-amber-500/20 text-amber-400 border border-amber-500/30 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-md bg-amber-500/15 text-amber-500 flex items-center justify-center">
               <FileText className="w-6 h-6" />
             </div>
             <div>
-              <h2 className="text-xs font-bold text-white tracking-tight">
+              <h2 className={`text-xs font-bold tracking-tight ${mac.text(isDark)}`}>
                 {PORTFOLIO_DATA.personal.resumeFileName}
               </h2>
-              <p className="text-[11px] text-zinc-400">Updated for 2027 Opportunities</p>
+              <p className={`text-[11px] ${mac.dim(isDark)}`}>Updated for 2027 Opportunities</p>
             </div>
           </div>
 
           <button
             onClick={handleDownload}
             disabled={downloading}
-            className="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs flex items-center gap-1.5 shadow-md active:scale-95 transition-all"
+            className="px-3 h-7 rounded-md bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-[11.5px] flex items-center gap-1.5"
           >
             {downloading ? (
               <span>Saving...</span>
@@ -171,12 +170,16 @@ ${certsText}
         </div>
 
         {/* Paper Document Preview Frame */}
-        <div className="p-5 rounded-3xl bg-zinc-900/90 border border-white/10 shadow-2xl text-left text-xs text-zinc-300 space-y-4 font-sans leading-relaxed">
+        <div
+          className={`p-5 border text-left text-xs space-y-4 font-sans leading-relaxed ${mac.panel(isDark)} ${mac.hair(isDark)} ${
+            isDark ? 'text-zinc-300' : 'text-neutral-700'
+          }`}
+        >
           {/* Header block */}
-          <div className="border-b border-white/10 pb-3">
-            <h1 className="text-lg font-bold text-white tracking-tight">{PORTFOLIO_DATA.personal.name}</h1>
-            <p className="text-xs font-semibold text-blue-400">{PORTFOLIO_DATA.personal.title}</p>
-            <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-zinc-400">
+          <div className={`border-b pb-3 ${mac.hair(isDark)}`}>
+            <h1 className={`text-lg font-bold tracking-tight ${mac.text(isDark)}`}>{PORTFOLIO_DATA.personal.name}</h1>
+            <p className="text-xs font-semibold text-[#0A84FF]">{PORTFOLIO_DATA.personal.title}</p>
+            <div className={`mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] ${mac.dim(isDark)}`}>
               <span>{PORTFOLIO_DATA.personal.location}</span>
               <span>•</span>
               <span>{PORTFOLIO_DATA.personal.email}</span>
@@ -187,32 +190,32 @@ ${certsText}
 
           {/* Professional Summary */}
           <div>
-            <h3 className="text-[11px] font-bold uppercase tracking-wider text-amber-400 mb-1 flex items-center gap-1">
+            <h3 className={`text-[11px] font-bold uppercase tracking-wider mb-1 flex items-center gap-1 ${isDark ? 'text-amber-400' : 'text-amber-700'}`}>
               <Sparkles className="w-3 h-3" />
               <span>Summary</span>
             </h3>
-            <p className="text-xs text-zinc-300">{PORTFOLIO_DATA.personal.bio}</p>
+            <p className={`text-xs ${isDark ? 'text-zinc-300' : 'text-neutral-700'}`}>{PORTFOLIO_DATA.personal.bio}</p>
           </div>
 
           {/* Education */}
           <div>
-            <h3 className="text-[11px] font-bold uppercase tracking-wider text-blue-400 mb-1.5 flex items-center gap-1">
+            <h3 className={`text-[11px] font-bold uppercase tracking-wider mb-1.5 flex items-center gap-1 ${isDark ? 'text-blue-400' : 'text-blue-700'}`}>
               <GraduationCap className="w-3.5 h-3.5" />
               <span>Education</span>
             </h3>
             <div className="space-y-1">
               {PORTFOLIO_DATA.education.slice(0, 2).map((edu) => (
                 <div key={edu.id} className="space-y-0.5">
-                  <div className="flex justify-between font-semibold text-white">
+                  <div className={`flex justify-between font-semibold ${mac.text(isDark)}`}>
                     <span>{edu.institution}</span>
                     {edu.cgpa && (
-                      <span className="text-emerald-400 font-mono">
+                      <span className={`font-mono ${isDark ? 'text-emerald-400' : 'text-emerald-700'}`}>
                         {edu.degree.toLowerCase().includes('b.tech') ? 'CGPA: ' : ''}
                         {edu.cgpa}
                       </span>
                     )}
                   </div>
-                  <p className="text-[11px] text-zinc-400">
+                  <p className={`text-[11px] ${mac.dim(isDark)}`}>
                     {edu.degree}
                     {edu.specialization ? ` (${edu.specialization})` : ''} • {edu.period}
                   </p>
@@ -223,18 +226,18 @@ ${certsText}
 
           {/* Experience */}
           <div>
-            <h3 className="text-[11px] font-bold uppercase tracking-wider text-emerald-400 mb-1.5 flex items-center gap-1">
+            <h3 className={`text-[11px] font-bold uppercase tracking-wider mb-1.5 flex items-center gap-1 ${isDark ? 'text-emerald-400' : 'text-emerald-700'}`}>
               <Briefcase className="w-3.5 h-3.5" />
               <span>Experience</span>
             </h3>
             <div className="space-y-2.5">
               {PORTFOLIO_DATA.experience.map((exp) => (
                 <div key={exp.id} className="space-y-0.5">
-                  <div className="flex justify-between font-semibold text-white">
+                  <div className={`flex justify-between font-semibold ${mac.text(isDark)}`}>
                     <span>{exp.company} — {exp.role}</span>
-                    <span className="text-[10px] text-zinc-400">{exp.period}</span>
+                    <span className={`text-[10px] ${mac.dim(isDark)}`}>{exp.period}</span>
                   </div>
-                  <p className="text-[11px] text-zinc-300 line-clamp-2">
+                  <p className={`text-[11px] line-clamp-2 ${isDark ? 'text-zinc-300' : 'text-neutral-700'}`}>
                     {exp.responsibilities[0]}
                   </p>
                 </div>
@@ -244,19 +247,19 @@ ${certsText}
 
           {/* Core Projects */}
           <div>
-            <h3 className="text-[11px] font-bold uppercase tracking-wider text-purple-400 mb-1.5 flex items-center gap-1">
+            <h3 className={`text-[11px] font-bold uppercase tracking-wider mb-1.5 flex items-center gap-1 ${isDark ? 'text-purple-400' : 'text-purple-700'}`}>
               <Boxes className="w-3.5 h-3.5" />
               <span>Featured Projects</span>
             </h3>
             <div className="space-y-2.5">
               {PORTFOLIO_DATA.projects.map((proj) => (
                 <div key={proj.id} className="space-y-0.5">
-                  <div className="flex justify-between font-semibold text-white">
+                  <div className={`flex justify-between font-semibold ${mac.text(isDark)}`}>
                     <span>{proj.title}</span>
-                    <span className="text-[10px] text-blue-400">{proj.category}</span>
+                    <span className="text-[10px] text-[#0A84FF]">{proj.category}</span>
                   </div>
-                  <p className="text-[11px] text-zinc-300">{proj.description}</p>
-                  <p className="text-[10px] text-zinc-400 font-mono">
+                  <p className={`text-[11px] ${isDark ? 'text-zinc-300' : 'text-neutral-700'}`}>{proj.description}</p>
+                  <p className={`text-[10px] font-mono ${mac.dim(isDark)}`}>
                     Tech: {proj.technologies.slice(0, 5).join(', ')}
                   </p>
                 </div>
@@ -266,11 +269,11 @@ ${certsText}
 
           {/* Certifications Snapshot */}
           <div>
-            <h3 className="text-[11px] font-bold uppercase tracking-wider text-amber-400 mb-1 flex items-center gap-1">
+            <h3 className={`text-[11px] font-bold uppercase tracking-wider mb-1 flex items-center gap-1 ${isDark ? 'text-amber-400' : 'text-amber-700'}`}>
               <Award className="w-3.5 h-3.5" />
               <span>Verified Certifications</span>
             </h3>
-            <p className="text-[11px] text-zinc-300">
+            <p className={`text-[11px] ${isDark ? 'text-zinc-300' : 'text-neutral-700'}`}>
               {PORTFOLIO_DATA.certifications.map((c) => `${c.title} (${c.issuer})`).join(', ')}.
             </p>
           </div>

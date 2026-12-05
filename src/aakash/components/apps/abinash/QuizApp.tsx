@@ -374,7 +374,7 @@ export const QuizApp: React.FC = () => {
   return (
     <div className="h-full w-full flex flex-col bg-neutral-950 text-neutral-100 select-text overflow-y-auto">
       {/* Header */}
-      <div className="p-3 sm:p-4 border-b border-neutral-800 bg-neutral-900/60 backdrop-blur-xl flex flex-wrap items-center justify-between gap-3 shrink-0">
+      <div className="px-3 py-2 border-b border-neutral-800 flex flex-wrap items-center justify-between gap-3 shrink-0">
         <div className="flex min-w-0 items-center gap-2.5">
           <button
             onClick={closeApp}
@@ -383,13 +383,13 @@ export const QuizApp: React.FC = () => {
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white shadow-md">
+          <div className="w-7 h-7 rounded-md bg-[#0A84FF] flex items-center justify-center text-white">
             <Brain className="w-4 h-4" />
           </div>
           <div>
             <div className="flex items-center gap-2">
               <h1 className="text-sm font-bold text-white tracking-tight">AI &amp; ML Knowledge Quiz</h1>
-              <span className="px-1.5 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-[10px] font-mono font-semibold">
+              <span className="px-1.5 py-0.5 rounded bg-white/[0.06] text-neutral-400 text-[10px] tabular-nums">
                 30 Questions
               </span>
             </div>
@@ -397,13 +397,13 @@ export const QuizApp: React.FC = () => {
           </div>
         </div>
 
-        <div className="flex w-full sm:w-auto items-center gap-1 bg-neutral-900/90 p-1 rounded-xl border border-neutral-800 text-xs overflow-x-auto">
+        <div className="flex w-full sm:w-auto items-center gap-0.5 bg-white/[0.05] p-0.5 rounded-md text-[11px] overflow-x-auto">
           {(['all', 'ml', 'gnn', 'rag'] as const).map((sec) => (
             <button
               key={sec}
               onClick={() => handleSectionSwitch(sec)}
-              className={`px-2.5 py-1 rounded-lg font-medium transition-all cursor-pointer ${
-                activeSection === sec ? 'bg-[#007AFF] text-white font-semibold' : 'text-neutral-400 hover:text-white'
+              className={`px-2 h-[22px] rounded-[5px] transition-colors cursor-pointer ${
+                activeSection === sec ? 'bg-white/[0.16] text-white font-medium' : 'text-neutral-400 hover:text-white'
               }`}
             >
               {sec === 'all' ? 'All (30)' : sec === 'ml' ? '1. ML (10)' : sec === 'gnn' ? '2. GNN (10)' : '3. RAG (10)'}
@@ -413,7 +413,7 @@ export const QuizApp: React.FC = () => {
       </div>
 
       {/* Progress */}
-      <div className="px-4 py-2.5 bg-neutral-900/40 border-b border-neutral-800/80 flex items-center justify-between text-xs text-neutral-400">
+      <div className="px-4 py-1.5 border-b border-neutral-800 flex items-center justify-between text-[11px] text-neutral-400">
         <div className="flex items-center gap-3">
           <span>
             Question <strong className="text-white font-mono">{currentIdx + 1}</strong> of{' '}
@@ -427,7 +427,7 @@ export const QuizApp: React.FC = () => {
         </div>
         <div className="flex items-center gap-1.5">
           {earnedMilestones > 0 && (
-            <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 font-semibold text-[11px]">
+            <div className="flex items-center gap-1 text-amber-300 font-medium text-[11px]">
               <Award className="w-3.5 h-3.5" />
               <span>{earnedMilestones * 5} Streak</span>
             </div>
@@ -438,17 +438,17 @@ export const QuizApp: React.FC = () => {
 
       <div className="w-full h-1 bg-neutral-900">
         <div
-          className="h-full bg-gradient-to-r from-cyan-500 to-[#007AFF] transition-all duration-300"
+          className="h-full bg-[#0A84FF] transition-[width] duration-300"
           style={{ width: `${progressPercent}%` }}
         />
       </div>
 
       {/* Main Content */}
-      <div className="flex-1 p-4 pb-10 sm:p-6 max-w-3xl mx-auto w-full flex flex-col justify-between">
+      <div className="flex-1 px-5 py-4 pb-8 max-w-3xl mx-auto w-full flex flex-col justify-between">
         {!isQuizCompleted ? (
-          <div className="space-y-5">
+          <div className="space-y-3.5">
             <div className="flex items-center justify-between">
-              <span className="px-2.5 py-1 rounded-lg text-[11px] font-semibold uppercase tracking-wider bg-neutral-900 border border-neutral-800 text-neutral-300 flex items-center gap-1.5">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.07em] text-neutral-500 flex items-center gap-1.5">
                 {currentQ.section === 'ml' && <Brain className="w-3 h-3 text-cyan-400" />}
                 {currentQ.section === 'gnn' && <Network className="w-3 h-3 text-purple-400" />}
                 {currentQ.section === 'rag' && <Database className="w-3 h-3 text-emerald-400" />}
@@ -457,13 +457,13 @@ export const QuizApp: React.FC = () => {
               <span className="text-xs font-mono text-neutral-500">Q#{currentQ.id}</span>
             </div>
 
-            <div className="p-4 sm:p-5 rounded-2xl bg-neutral-900/70 border border-neutral-800">
-              <h2 className="text-base sm:text-lg font-semibold text-white leading-snug">
+            <div className="border-l-2 border-neutral-700 pl-3 py-0.5">
+              <h2 className="text-[15px] font-semibold text-white leading-snug">
                 {currentQ.question}
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 gap-2.5">
+            <div className="grid grid-cols-1 gap-1.5">
               {currentQ.options.map((opt) => {
                 const isSelected = selectedOption === opt.text;
                 const showSuccess = isAnswered && opt.isCorrect;
@@ -474,23 +474,23 @@ export const QuizApp: React.FC = () => {
                     key={opt.label}
                     disabled={isAnswered}
                     onClick={() => handleSelectOption(opt.text, opt.isCorrect)}
-                    className={`p-3.5 rounded-xl border text-left flex items-center justify-between transition-all cursor-pointer ${
+                    className={`px-3 py-2 rounded-md border text-left flex items-center justify-between transition-colors cursor-pointer ${
                       showSuccess
-                        ? 'bg-emerald-950/50 border-emerald-500/80 text-emerald-100'
+                        ? 'bg-emerald-500/10 border-emerald-500/50 text-emerald-100'
                         : showError
-                        ? 'bg-red-950/50 border-red-500/80 text-red-100'
+                        ? 'bg-red-500/10 border-red-500/50 text-red-100'
                         : isSelected
                         ? 'bg-[#007AFF]/20 border-[#007AFF] text-white'
                         : 'bg-neutral-900/50 border-neutral-800 hover:border-neutral-700 text-neutral-200'
                     }`}
                   >
                     <div className="flex items-center gap-3">
-                      <span className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold font-mono shrink-0 ${
-                        showSuccess ? 'bg-emerald-500 text-white' : showError ? 'bg-red-500 text-white' : 'bg-neutral-800 text-neutral-400'
+                      <span className={`w-5 h-5 rounded flex items-center justify-center text-[10px] font-medium tabular-nums shrink-0 ${
+                        showSuccess ? 'bg-emerald-500 text-white' : showError ? 'bg-red-500 text-white' : 'bg-white/[0.08] text-neutral-400'
                       }`}>
                         {opt.label}
                       </span>
-                      <span className="text-sm font-medium">{opt.text}</span>
+                      <span className="text-[12px]">{opt.text}</span>
                     </div>
                     {showSuccess && <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />}
                     {showError && <XCircle className="w-5 h-5 text-red-400 shrink-0" />}
@@ -500,7 +500,7 @@ export const QuizApp: React.FC = () => {
             </div>
 
             {isAnswered && (
-              <div className="p-4 rounded-xl bg-neutral-900 border border-neutral-800 space-y-2">
+              <div className="px-3 py-2 rounded-md bg-white/[0.04] border border-neutral-800 space-y-1.5">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
                     {selectedOption === currentQ.correctAnswer ? (
@@ -523,8 +523,8 @@ export const QuizApp: React.FC = () => {
           </div>
         ) : (
           <div className="py-8 px-4 flex flex-col items-center justify-center text-center space-y-6">
-            <div className="w-20 h-20 rounded-3xl bg-gradient-to-tr from-amber-500 to-amber-300 flex items-center justify-center text-neutral-950 shadow-xl animate-bounce">
-              <Trophy className="w-10 h-10" />
+            <div className="w-14 h-14 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+              <Trophy className="w-6 h-6" />
             </div>
             <div className="space-y-2">
               <h2 className="text-2xl font-bold text-white">Quiz Completed!</h2>
@@ -532,23 +532,23 @@ export const QuizApp: React.FC = () => {
                 You've completed questions across Machine Learning, Graph Neural Networks, and RAG.
               </p>
             </div>
-            <div className="grid grid-cols-3 gap-3 w-full max-w-md">
-              <div className="p-3.5 rounded-2xl bg-neutral-900 border border-neutral-800 flex flex-col items-center">
+            <div className="grid grid-cols-3 gap-3 w-full max-w-md border border-neutral-800 rounded-lg divide-x divide-neutral-800">
+              <div className="p-3 flex flex-col items-center">
                 <span className="text-xs text-neutral-400">Score</span>
                 <span className="text-xl font-bold text-cyan-400 font-mono mt-1">{score} pts</span>
               </div>
-              <div className="p-3.5 rounded-2xl bg-neutral-900 border border-neutral-800 flex flex-col items-center">
+              <div className="p-3 flex flex-col items-center">
                 <span className="text-xs text-neutral-400">Accuracy</span>
                 <span className="text-xl font-bold text-emerald-400 font-mono mt-1">{correctPercent}%</span>
               </div>
-              <div className="p-3.5 rounded-2xl bg-neutral-900 border border-neutral-800 flex flex-col items-center">
+              <div className="p-3 flex flex-col items-center">
                 <span className="text-xs text-neutral-400">Badges</span>
-                <span className="text-xl font-bold text-amber-400 font-mono mt-1">{earnedMilestones} 🏅</span>
+                <span className="text-xl font-bold text-amber-400 font-mono mt-1">{earnedMilestones}</span>
               </div>
             </div>
             <button
               onClick={handleRestartQuiz}
-              className="px-6 py-2.5 rounded-xl bg-[#007AFF] hover:bg-[#0062cc] text-white text-sm font-semibold flex items-center gap-2 shadow-lg cursor-pointer"
+              className="px-4 h-7 rounded-md bg-[#007AFF] hover:bg-[#0062cc] text-white text-[11.5px] font-medium flex items-center gap-2 cursor-pointer"
             >
               <RotateCw className="w-4 h-4" />
               <span>Retake Quiz (Shuffled)</span>

@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
   Wifi,
@@ -13,6 +13,8 @@ import {
   ChevronRight,
   SlidersHorizontal,
   BriefcaseBusiness,
+  Maximize2,
+  Minimize2,
 } from "lucide-react";
 import music from "@aakash/configs/music";
 import { useWindowSize } from "@aakash/hooks/useWindowSize";
@@ -142,6 +144,26 @@ export default function ControlCenterMenu({
   const { openApp } = useOSStore();
   const { winWidth } = useWindowSize();
   const isMobile = winWidth < 768;
+
+  // Full Screen tile — drives the browser's own fullscreen, so it also hides
+  // the browser chrome and works regardless of which window is focused.
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  useEffect(() => {
+    const sync = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    sync();
+    document.addEventListener("fullscreenchange", sync);
+    return () => document.removeEventListener("fullscreenchange", sync);
+  }, []);
+
+  const toggleFullScreen = async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch {
+      // Browsers may refuse (e.g. sandboxed iframes); leave the state as it is.
+    }
+  };
 
   useClickOutside(controlCenterRef, toggleControlCenter, [btnRef]);
 
@@ -284,6 +306,31 @@ export default function ControlCenterMenu({
                 HR View
               </span>
             </div>
+
+            <div
+              data-haptic="toggle"
+              onClick={toggleFullScreen}
+              title={isFullscreen ? "Exit Full Screen" : "Enter Full Screen"}
+              className="col-span-2 rounded-[14px] p-2 flex items-center gap-2 transition-all cursor-pointer border bg-white/95 dark:bg-white/[0.07] border-black/10 dark:border-white/10 hover:bg-neutral-100 dark:hover:bg-white/[0.1] shadow-xs"
+            >
+              <div
+                className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-colors ${
+                  isFullscreen
+                    ? "bg-[#007aff] text-white shadow-[0_1px_3px_rgba(0,122,255,0.4)]"
+                    : "bg-black/10 dark:bg-white/15 text-neutral-600 dark:text-white/75"
+                }`}
+              >
+                {isFullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
+              </div>
+              <div className="text-left min-w-0">
+                <div className="text-[11px] font-semibold text-neutral-900 dark:text-white leading-tight whitespace-nowrap">
+                  {isFullscreen ? "Exit Full" : "Full Screen"}
+                </div>
+                <div className="text-[10px] text-neutral-500 dark:text-white/55 leading-tight">
+                  {isFullscreen ? "On" : "Off"}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -313,7 +360,7 @@ export default function ControlCenterMenu({
                 className="w-10 h-10 rounded-[8px] object-cover border border-black/5 dark:border-white/10 shrink-0"
               />
             ) : (
-              <div className="w-10 h-10 rounded-[8px] bg-gradient-to-br from-purple-500 to-indigo-600 border border-black/5 flex items-center justify-center text-white shadow-inner shrink-0">
+              <div className="w-10 h-10 rounded-[6px] bg-neutral-700 border border-black/5 flex items-center justify-center text-white shadow-inner shrink-0">
                 <Sparkles className="w-4 h-4" />
               </div>
             )}

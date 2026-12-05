@@ -212,8 +212,10 @@ export const AppContainer: React.FC = () => {
     if (commit) {
       // Apps that can pop a screen call preventDefault(); root screens let the
       // swipe rubber-band back like iOS does when there is nowhere to go.
-      const back = new CustomEvent('ios:edge-back', { cancelable: true });
-      window.dispatchEvent(back);
+      // Dispatching from the window element it happened in keeps the event on
+      // this app, so another app cached in the background cannot answer it.
+      const back = new CustomEvent('ios:edge-back', { bubbles: true, cancelable: true });
+      (event.currentTarget || window).dispatchEvent(back);
       if (back.defaultPrevented) {
         animate(edgeX, 0, IOS_SPRING_SNAP);
         return;

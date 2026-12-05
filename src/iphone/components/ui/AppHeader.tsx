@@ -22,8 +22,25 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
 }) => {
   const { closeApp, theme } = useOSStore();
   const isDark = theme === 'dark';
+  const rootRef = React.useRef<HTMLDivElement>(null);
 
-  const handleBack = onBack || closeApp;
+  /**
+   * iOS back goes to the previous screen, never straight past it. An app's inner
+   * screens announce themselves on `ios:edge-back` (the same event the left-edge
+   * swipe sends); if one of them claims the press, we stay inside the app, and
+   * only fall back to Home when there is nothing left to pop.
+   */
+  const handleBack = () => {
+    if (onBack) {
+      onBack();
+      return;
+    }
+    // Dispatch from this header, so the event only bubbles through the app that
+    // owns it — a hidden app kept in the background cannot swallow the press.
+    const back = new CustomEvent('ios:edge-back', { bubbles: true, cancelable: true });
+    (rootRef.current || window).dispatchEvent(back);
+    if (!back.defaultPrevented) closeApp();
+  };
 
   const handleManualRefresh = () => {
     sound.tap();
@@ -32,6 +49,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
 
   return (
     <div
+      ref={rootRef}
       className={`sticky top-0 z-30 w-full px-3 py-2 flex items-center justify-between border-b select-none transition-colors ${
         transparent
           ? 'bg-transparent border-transparent'
