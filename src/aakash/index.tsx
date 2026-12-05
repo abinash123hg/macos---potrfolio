@@ -67,7 +67,10 @@ export default function App() {
   // Interface sounds / haptics for every control in the OS and its apps.
   useGlobalHaptics();
 
-  const [login, setLogin] = useState<boolean>(false);
+  // Phones start inside the iOS shell — the macOS login screen is a desktop
+  // experience and renders nothing useful at phone widths (it looked like a
+  // blank page). Desktop keeps the original login flow untouched.
+  const [login, setLogin] = useState<boolean>(() => window.innerWidth < 768);
   const [booting, setBooting] = useState<boolean>(false);
   const [restart, setRestart] = useState<boolean>(false);
   const [sleep, setSleep] = useState<boolean>(false);
@@ -164,7 +167,7 @@ export default function App() {
           <motion.div
             key="desktop"
             className="size-full"
-            variants={desktopEnterVariants}
+            variants={isMobile ? { initial: { opacity: 1 }, animate: { opacity: 1 } } : desktopEnterVariants}
             initial="initial"
             animate="animate"
             style={{ position: "absolute", inset: 0, zIndex: 1 }}
@@ -209,9 +212,9 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* White bloom flash — gentler fade-out on login→desktop */}
+      {/* White bloom flash — gentler fade-out on login→desktop (desktop only) */}
       <AnimatePresence>
-        {login && (
+        {login && !isMobile && (
           <motion.div
             key="flash"
             style={{

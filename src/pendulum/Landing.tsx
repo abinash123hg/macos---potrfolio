@@ -2,8 +2,13 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Moon, Sun } from "lucide-react";
-import { createPendulum } from "./engine.js";
+import type { createPendulum } from "./engine.js";
 import "./pendulum.css";
+
+// The engine pulls in three.js (the single heaviest dependency). It is loaded
+// dynamically after first paint so the landing page renders instantly instead
+// of waiting for three.js to download and parse.
+const loadEngine = () => import("./engine.js").then((m) => m.createPendulum);
 import { PORTFOLIO_DATA } from "../data/portfolio";
 import { PendulumThemeContext } from "./PendulumThemeContext";
 
@@ -163,18 +168,31 @@ export default function Landing({ children, onEnterPortfolio }: Props) {
   };
 
   useEffect(() => {
-    if (!ref.current) return;
-    const hero = createPendulum(ref.current, heroOptions);
-    heroRef.current = hero;
-    const hit = ref.current.querySelector(".pd-hit") as HTMLElement | null;
-    if (hit) {
-      hit.removeAttribute("href");
-      hit.style.pointerEvents = "none";
-      hit.setAttribute("aria-hidden", "true");
-      hit.setAttribute("tabindex", "-1");
-    }
+    const el = ref.current;
+    if (!el) return;
+    let disposed = false;
+    let hero: ReturnType<typeof createPendulum> | null = null;
+
+    loadEngine()
+      .then((createPendulumFn) => {
+        if (disposed || !ref.current) return;
+        hero = createPendulumFn(ref.current, heroOptions);
+        heroRef.current = hero;
+        const hit = ref.current.querySelector(".pd-hit") as HTMLElement | null;
+        if (hit) {
+          hit.removeAttribute("href");
+          hit.style.pointerEvents = "none";
+          hit.setAttribute("aria-hidden", "true");
+          hit.setAttribute("tabindex", "-1");
+        }
+      })
+      .catch(() => {
+        /* engine is decorative — the page still works without it */
+      });
+
     return () => {
-      hero.destroy();
+      disposed = true;
+      hero?.destroy();
       heroRef.current = null;
     };
     // The engine is created once; the following effect streams edits into it.

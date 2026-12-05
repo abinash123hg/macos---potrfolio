@@ -6,12 +6,17 @@ import { ChatMessage, AppId } from '../types';
 import { useOSStore } from '../store/useOSStore';
 
 const P = PORTFOLIO_DATA.personal;
-const projectById = (id: string) => PORTFOLIO_DATA.projects.find((p) => p.id === id)!;
+// Resilient lookups. These are evaluated inside module-level template
+// literals, so a missing project or metric must degrade gracefully instead of
+// throwing — a throw here blanks the entire iOS shell.
+const projectById = (id: string) =>
+  PORTFOLIO_DATA.projects.find((p) => p && p.id === id);
 const metric = (id: string, label: string) =>
-  projectById(id).metrics.find((m) => m.label === label)?.value ?? '';
+  projectById(id)?.metrics?.find((m) => m.label === label)?.value ?? '';
+const title = (p?: { title?: string }) => p?.title ?? 'his ML project';
 
-const DOCU = projectById('doculens-vision-rag');
-const HAND = projectById('handwriting-document-agent');
+const DOCU = projectById('doculens');
+const HAND = projectById('handwriterag');
 const MCP = projectById('mlops-agent-mcp');
 
 const GREETINGS = [
@@ -63,11 +68,11 @@ const INTENTS: Intent[] = [
   {
     key: 'rag',
     matches: ['rag', 'retrieval', 'doculens', 'document qa', 'pdf'],
-    action: { label: 'Inspect DocuLens', appId: 'projects', projectId: 'doculens-vision-rag' },
+    action: { label: 'Inspect DocuLens', appId: 'projects', projectId: 'doculens' },
     variants: [
-      `For RAG, look at "${DOCU.title}". It runs ${metric('doculens-vision-rag', 'Runtime')} — PyMuPDF for native PDF text, Tesseract for scans, ${metric('doculens-vision-rag', 'Embedding model')} embeddings into ${metric('doculens-vision-rag', 'Vector index')}, and ${metric('doculens-vision-rag', 'Answer model')} answering only from the retrieved chunks.`,
-      `"${DOCU.title}" answers questions about PDFs and images with page-level citations. Every multi-digit figure in a draft answer has to appear in the evidence, and if no chunk clears the similarity threshold the model is never called — the system refuses instead.`,
-      `RAG work = "${DOCU.title}". FastAPI backend, ${metric('doculens-vision-rag', 'Vector index')} index, ${metric('doculens-vision-rag', 'Answer model')} on Ollama, and five layered hallucination controls. The repository documents those as reducing hallucination, not eliminating it.`
+      `For RAG, look at "${title(DOCU)}". It reaches ${metric('doculens', 'Answer accuracy')} answer accuracy and ${metric('doculens', 'Citation accuracy')} page-level citation accuracy at ${metric('doculens', 'Median latency')} median latency — PyMuPDF for native PDF text, Tesseract for scans, nomic-embed-text embeddings into a hybrid FAISS + BM25 index, and Qwen2.5 on Ollama answering only from the retrieved chunks.`,
+      `"${title(DOCU)}" answers questions about PDFs and images with page-level citations. Every multi-digit figure in a draft answer has to appear in the evidence, and if no chunk clears the similarity threshold the model is never called — the system refuses instead.`,
+      `RAG work = "${title(DOCU)}". FastAPI backend, hybrid FAISS + BM25 retrieval, Qwen2.5 on Ollama, and five layered hallucination controls. It holds ${metric('doculens', '250-page books')} accuracy on two 250-page real books. The repository documents those as reducing hallucination, not eliminating it.`
     ]
   },
   {
@@ -75,19 +80,19 @@ const INTENTS: Intent[] = [
     matches: ['mcp', 'mlops', 'agentic', 'claude desktop'],
     action: { label: 'View MLOps MCP Project', appId: 'projects', projectId: 'mlops-agent-mcp' },
     variants: [
-      `"${MCP.title}" exposes ${metric('mlops-agent-mcp', 'MCP tools')} over ${metric('mlops-agent-mcp', 'Transport')} and plugs into ${metric('mlops-agent-mcp', 'Clients')}. It profiles datasets, cleans them, trains and evaluates models and runs ${metric('mlops-agent-mcp', 'Vector Store')} retrieval — all local, no cloud data leakage.`,
-      `His MCP project is "${MCP.title}". A FastMCP server over scikit-learn training (Random Forest, Gradient Boosting, MLP, deep MLP) that also generates a Streamlit dashboard and an HTML report at the end of each run.`,
-      `On the tool-calling side: "${MCP.title}" automates profiling, preprocessing, training, evaluation and report generation through MCP, with Ollama keeping inference local.`
+      `"${title(MCP)}" exposes ${metric('mlops-agent-mcp', 'MCP tools')} over ${metric('mlops-agent-mcp', 'Transport')} and plugs into ${metric('mlops-agent-mcp', 'Clients')}. It profiles datasets, cleans them, trains and evaluates models and runs ${metric('mlops-agent-mcp', 'Vector Store')} retrieval — all local, no cloud data leakage.`,
+      `His MCP project is "${title(MCP)}". A FastMCP server over scikit-learn training (Random Forest, Gradient Boosting, MLP, deep MLP) that also generates a Streamlit dashboard and an HTML report at the end of each run.`,
+      `On the tool-calling side: "${title(MCP)}" automates profiling, preprocessing, training, evaluation and report generation through MCP, with Ollama keeping inference local.`
     ]
   },
   {
     key: 'ocr',
     matches: ['handwriting', 'handwritten', 'trocr', 'ocr', 'scan'],
-    action: { label: 'View Handwriting Agent', appId: 'projects', projectId: 'handwriting-document-agent' },
+    action: { label: 'View Handwriting Agent', appId: 'projects', projectId: 'handwriterag' },
     variants: [
-      `"${HAND.title}" reads handwritten pages: binarize, deskew and line segmentation first, then ${metric('handwriting-document-agent', 'Handwriting model')} per line with Tesseract handling printed scans. Retrieval is ${metric('handwriting-document-agent', 'Retrieval')} before a cross-encoder rerank.`,
-      `On the synthetic handwriting page shipped in the repo, "${HAND.title}" measured ${metric('handwriting-document-agent', 'Synthetic page CER')} character error rate and 0.204 word error rate at 0.993 mean token confidence. No number is claimed for real human handwriting because none has been measured against a transcript.`,
-      `${HAND.title} runs with ${metric('handwriting-document-agent', 'API keys')}. Per-claim verification instead of whole-draft verification moved answered questions from 6 of 19 to 11–12 of 19 on a 13-page scanned deck.`
+      `"${title(HAND)}" reads handwritten pages: binarize, deskew and line segmentation first, then TrOCR for handwriting per line with Tesseract handling printed scans. Retrieval is ${metric('handwriterag', 'Retrieval')} before a cross-encoder rerank.`,
+      `On synthetic handwriting pages, "${title(HAND)}" measured ${metric('handwriterag', 'Character error rate')} character error rate and ${metric('handwriterag', 'Word error rate')} word error rate at ${metric('handwriterag', 'Token confidence')} mean token confidence. No number is claimed for real human handwriting because none has been measured against a transcript.`,
+      `${title(HAND)} runs fully offline with no API keys. Per-claim verification instead of whole-draft verification keeps unsupported statements out of every answer, and OCR confidence gating drops low-confidence transcriptions before retrieval.`
     ]
   },
   {
@@ -95,7 +100,7 @@ const INTENTS: Intent[] = [
     matches: ['prediction', 'predictive', 'random forest', 'classifier', 'regression', 'model', 'training'],
     action: { label: 'View MLOps Data Agent', appId: 'projects', projectId: 'mlops-agent-mcp' },
     variants: [
-      `Predictive ML lives inside "${MCP.title}". It trains scikit-learn Random Forest and Gradient Boosting models plus MLP and deep MLP networks, runs hyperparameter search, and returns confusion matrices, HTML reports and a generated Streamlit dashboard through ${metric('mlops-agent-mcp', 'MCP tools')} exposed over ${metric('mlops-agent-mcp', 'Transport')}.`,
+      `Predictive ML lives inside "${title(MCP)}". It trains scikit-learn Random Forest and Gradient Boosting models plus MLP and deep MLP networks, runs hyperparameter search, and returns confusion matrices, HTML reports and a generated Streamlit dashboard through ${metric('mlops-agent-mcp', 'MCP tools')} exposed over ${metric('mlops-agent-mcp', 'Transport')}.`,
       `Classic modelling also covers the InternPe internship: an IPL match predictor built from preprocessing, feature engineering and one-hot encoding, plus used-car price regression and diabetes risk prediction in Python, Pandas, NumPy and Scikit-learn.`,
       `No benchmark score is claimed for those models. The repositories document the workflow and the evaluation artifacts it produces, and only the numbers that were actually measured are quoted here.`
     ]

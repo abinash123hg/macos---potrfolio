@@ -80,7 +80,7 @@ export const PORTFOLIO_DATA = {
         'A 50-question benchmark scored for answer accuracy and page-level citation accuracy, plus an 80.6% accuracy run over two 250-page real books.',
       githubUrl: 'https://github.com/abinash123hg/retrieval-augmented-vision-ai-assistant',
       featured: true
-    },,
+    },
     {
       id: 'handwriterag',
       title: 'HandwriteRAG \u2014 Offline Hybrid RAG for Handwritten Documents',
@@ -127,7 +127,7 @@ export const PORTFOLIO_DATA = {
         'Character error rate, word error rate and mean token confidence measured on synthetic handwritten pages.',
       githubUrl: 'https://github.com/abinash123hg/document-understanding-agent',
       featured: true
-    },,
+    },
 {
       id: 'mlops-agent-mcp',
       title: 'MLOps & Autonomous Data Agent with MCP',
