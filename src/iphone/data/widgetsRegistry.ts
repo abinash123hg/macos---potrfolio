@@ -112,6 +112,18 @@ export const DEFAULT_PLACED_WIDGETS: PlacedWidget[] = [
     size: 'medium',
     page: 0
   },
+  /*
+    Page two fills every cell: one full-width widget, then two small ones side
+    by side. Leaving a single small widget alone left a two-column hole, which
+    is what made the page look misaligned against the icon grid below it.
+  */
+  {
+    instanceId: 'widget-recruiter-1',
+    widgetId: 'widget-recruiter-glance',
+    type: 'recruiter_glance',
+    size: 'medium',
+    page: 1
+  },
   {
     instanceId: 'widget-calendar-1',
     widgetId: 'widget-calendar',
@@ -120,10 +132,10 @@ export const DEFAULT_PLACED_WIDGETS: PlacedWidget[] = [
     page: 1
   },
   {
-    instanceId: 'widget-recruiter-1',
-    widgetId: 'widget-recruiter-glance',
-    type: 'recruiter_glance',
-    size: 'medium',
+    instanceId: 'widget-battery-1',
+    widgetId: 'widget-battery',
+    type: 'battery',
+    size: 'small',
     page: 1
   },
   {

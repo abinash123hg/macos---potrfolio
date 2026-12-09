@@ -398,7 +398,7 @@ export const HomeScreen: React.FC = () => {
               sound.tap();
               toggleSpotlight();
             }}
-            className="absolute left-1/2 -translate-x-1/2 z-[15] flex items-center gap-1 h-[24px] px-3 rounded-full bg-black/25 backdrop-blur-xl border border-white/15 text-white/85 text-[11px] font-medium active:scale-95 transition-transform"
+            className="absolute left-0 right-0 mx-auto w-fit z-[15] flex items-center gap-1 h-[24px] px-3 rounded-full bg-black/25 backdrop-blur-xl border border-white/15 text-white/85 text-[11px] font-medium active:scale-95 transition-transform"
             style={{
               // The pager already ends above the dots and dock, so the pill
               // hugs the pager's own bottom edge like iOS 18.
