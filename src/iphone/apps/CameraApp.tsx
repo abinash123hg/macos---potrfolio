@@ -16,6 +16,7 @@ const STYLES: { id: StyleId; label: string; css: string }[] = [
 ];
 
 const ZOOM_LEVELS = [0.5, 1, 2] as const;
+
 const zoomScale = (zoom: number) => (zoom === 0.5 ? 1 : zoom === 1 ? 1.35 : 2);
 
 // 'back'/'front' are not valid facingMode values; the real enums are
@@ -237,7 +238,7 @@ export const CameraApp: React.FC = () => {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
               transition={IOS_SPRING_SNAP}
-              className="absolute w-[74px] h-[74px] border border-[#ffd60a] pointer-events-none"
+              className="absolute w-[74px] h-[74px] border border-white pointer-events-none"
               style={{ left: focusPoint.x - 37, top: focusPoint.y - 37 }}
             />
           )}
@@ -252,7 +253,7 @@ export const CameraApp: React.FC = () => {
             aria-label={`Flash: ${flashMode}`}
             data-testid="camera-flash"
             className={`flex items-center gap-1.5 h-8 px-2.5 rounded-full backdrop-blur-md active:opacity-70 ${
-              flashMode === 'off' ? 'bg-black/35 text-white' : 'bg-[#ffd60a] text-black'
+              flashMode === 'off' ? 'bg-black/35 text-white' : 'bg-white text-black'
             }`}
           >
             {flashMode === 'off' ? <ZapOff className="w-4 h-4" /> : <Zap className="w-4 h-4" />}
@@ -288,7 +289,7 @@ export const CameraApp: React.FC = () => {
                 onPointerDown={(event) => event.stopPropagation()}
                 data-testid={`camera-zoom-${level}`}
                 className={`w-9 h-9 rounded-full text-[11px] font-semibold transition-colors ${
-                  zoom === level ? 'bg-[#ffd60a] text-black' : 'text-white/85'
+                  zoom === level ? 'bg-white text-black' : 'text-white/85'
                 }`}
               >
                 {level}×
@@ -310,7 +311,7 @@ export const CameraApp: React.FC = () => {
               setMode(entry);
             }}
             className={`text-[12px] font-semibold uppercase tracking-wide ${
-              mode === entry ? 'text-[#ffd60a]' : 'text-white/55'
+              mode === entry ? 'text-white' : 'text-white/55'
             }`}
           >
             {entry}

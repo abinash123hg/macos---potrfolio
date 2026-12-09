@@ -55,6 +55,7 @@ interface StudioCardProps {
   variant?: 'card' | 'panel';
   onClick?: () => void;
   padded?: boolean;
+  style?: React.CSSProperties;
 }
 
 export const StudioCard: React.FC<StudioCardProps> = ({
@@ -62,10 +63,17 @@ export const StudioCard: React.FC<StudioCardProps> = ({
   className = '',
   variant = 'card',
   onClick,
-  padded = true
+  padded = true,
+  style
 }) => {
   const base = `${variant === 'card' ? 'st-card' : 'st-panel'} ${padded ? 'st-card__pad' : ''} ${className}`;
-  if (!onClick) return <div className={base}>{children}</div>;
+  if (!onClick) {
+    return (
+      <div className={base} style={style}>
+        {children}
+      </div>
+    );
+  }
   return (
     <div
       role="button"
@@ -78,6 +86,7 @@ export const StudioCard: React.FC<StudioCardProps> = ({
         }
       }}
       className={`${base} st-card--tap`}
+      style={style}
     >
       {children}
     </div>

@@ -15,12 +15,15 @@ interface CalEvent {
   calendar: CalendarName;
 }
 
+/* One accent: every calendar marks its days in ink, and the label beside an
+   event says which calendar it came from. */
+const INK = 'var(--st-ink)';
 const CALENDARS: Record<CalendarName, { color: string }> = {
-  Availability: { color: '#30d158' },
-  Career: { color: '#0a84ff' },
-  Certification: { color: '#ff453a' },
-  Academic: { color: '#bf5af2' },
-  Personal: { color: '#ff9f0a' }
+  Availability: { color: INK },
+  Career: { color: INK },
+  Certification: { color: INK },
+  Academic: { color: INK },
+  Personal: { color: INK }
 };
 
 const pad = (value: number) => String(value).padStart(2, '0');
@@ -148,11 +151,10 @@ export const CalendarApp: React.FC = () => {
   const selectedLabel = `${WEEKDAY_NAMES[selectedDate.getDay()]}, ${MONTHS[selectedDate.getMonth()]} ${selectedDate.getDate()}`.toUpperCase();
   const selectedNiceLabel = `${WEEKDAY_SHORT[selectedDate.getDay()]}, ${MONTHS[selectedDate.getMonth()]} ${selectedDate.getDate()}`;
 
-  const surface = isDark ? 'bg-black text-white' : 'bg-white text-black';
-  const muted = isDark ? 'text-white/45' : 'text-black/45';
+  const muted = 'st-caption';
 
   return (
-    <div className={`flex-1 min-h-0 w-full flex flex-col overflow-hidden ${surface}`} data-testid="calendar-app">
+    <div className="st-screen" data-theme={isDark ? 'dark' : 'light'} data-testid="calendar-app">
       {/* Month header */}
       <div className="shrink-0 px-4 pt-1 pb-1 flex items-end justify-between">
         <div className="flex items-center gap-1">
@@ -228,16 +230,15 @@ export const CalendarApp: React.FC = () => {
               >
                 <span
                   className={`w-[30px] h-[30px] rounded-full flex items-center justify-center text-[16px] leading-none tabular-nums transition-colors ${
-                    isSelected
-                      ? isDark
-                        ? 'bg-white text-black font-semibold'
-                        : 'bg-black text-white font-semibold'
-                      : isToday
-                        ? 'text-[#ff453a] font-semibold'
-                        : inMonth
-                          ? isDark ? 'text-white' : 'text-black'
-                          : isDark ? 'text-white/25' : 'text-black/25'
+                    isSelected || isToday ? 'font-semibold' : ''
                   }`}
+                  style={
+                    isSelected
+                      ? { background: INK, color: 'var(--st-bg)' }
+                      : isToday
+                        ? { color: INK, boxShadow: `inset 0 0 0 1px var(--st-line-strong)` }
+                        : { color: inMonth ? 'var(--st-ink)' : 'var(--st-muted)', opacity: inMonth ? 1 : 0.55 }
+                  }
                 >
                   {date.getDate()}
                 </span>
@@ -257,7 +258,7 @@ export const CalendarApp: React.FC = () => {
       </motion.div>
 
       {/* Selected day */}
-      <div className={`shrink-0 mt-1 px-4 py-2 border-t ${isDark ? 'border-white/10' : 'border-black/10'}`}>
+      <div className={`shrink-0 mt-1 px-4 py-2 border-t border-[var(--st-line)]`}>
         <div className={`text-[11px] font-semibold tracking-wide ${muted}`} data-testid="calendar-selected-day">
           {selectedLabel}
         </div>
@@ -283,8 +284,8 @@ export const CalendarApp: React.FC = () => {
       </div>
 
       {/* iOS toolbar */}
-      <div className={`shrink-0 h-[44px] px-4 flex items-center justify-between border-t ${isDark ? 'border-white/10' : 'border-black/10'}`}>
-        <button type="button" onClick={goToday} data-testid="calendar-today" className="text-[15px] font-medium text-[#0a84ff] active:opacity-60">
+      <div className={`shrink-0 h-[44px] px-4 flex items-center justify-between border-t border-[var(--st-line)]`}>
+        <button type="button" onClick={goToday} data-testid="calendar-today" className="text-[15px] font-medium text-[var(--st-ink)] active:opacity-60">
           Today
         </button>
         <button
@@ -294,7 +295,7 @@ export const CalendarApp: React.FC = () => {
             setSheet('calendars');
           }}
           data-testid="calendar-calendars"
-          className="text-[15px] font-medium text-[#0a84ff] active:opacity-60"
+          className="text-[15px] font-medium text-[var(--st-ink)] active:opacity-60"
         >
           Calendars
         </button>
@@ -306,7 +307,7 @@ export const CalendarApp: React.FC = () => {
           }}
           aria-label="Add event"
           data-testid="calendar-add"
-          className="w-8 h-8 rounded-full flex items-center justify-center text-[#0a84ff] active:opacity-60"
+          className="w-8 h-8 rounded-full flex items-center justify-center text-[var(--st-ink)] active:opacity-60"
         >
           <Plus className="w-5 h-5" />
         </button>
@@ -330,7 +331,7 @@ export const CalendarApp: React.FC = () => {
               transition={IOS_SPRING_SNAP}
               onClick={(event) => event.stopPropagation()}
               data-testid="calendar-calendars-sheet"
-              className={`relative w-full rounded-t-[20px] pb-6 px-4 pt-3 ${isDark ? 'bg-[#1c1c1e] text-white' : 'bg-white text-black'}`}
+              className={`relative w-full rounded-t-[20px] pb-6 px-4 pt-3 bg-[var(--st-surface)] text-[var(--st-ink)]`}
             >
               <div className="w-9 h-[5px] rounded-full bg-current opacity-20 mx-auto mb-3" />
               <div className="flex items-center justify-between mb-2">
@@ -349,7 +350,7 @@ export const CalendarApp: React.FC = () => {
                       sound.tap();
                       setHidden((prev) => (prev.includes(name) ? prev.filter((item) => item !== name) : [...prev, name]));
                     }}
-                    className={`w-full flex items-center gap-3 py-2.5 border-b last:border-b-0 ${isDark ? 'border-white/10' : 'border-black/10'}`}
+                    className={`w-full flex items-center gap-3 py-2.5 border-b last:border-b-0 border-[var(--st-line)]`}
                   >
                     <span className="w-3 h-3 rounded-full" style={{ background: CALENDARS[name].color, opacity: on ? 1 : 0.3 }} />
                     <span className={`flex-1 text-left text-[15px] ${on ? '' : 'opacity-40'}`}>{name}</span>
@@ -380,7 +381,7 @@ export const CalendarApp: React.FC = () => {
               transition={IOS_SPRING_SNAP}
               onClick={(event) => event.stopPropagation()}
               data-testid="calendar-new-sheet"
-              className={`relative w-full rounded-t-[20px] px-4 pt-3 pb-6 ${isDark ? 'bg-[#1c1c1e] text-white' : 'bg-white text-black'}`}
+              className={`relative w-full rounded-t-[20px] px-4 pt-3 pb-6 bg-[var(--st-surface)] text-[var(--st-ink)]`}
             >
               <div className="w-9 h-[5px] rounded-full bg-current opacity-20 mx-auto mb-3" />
               <div className="flex items-center justify-between mb-3">

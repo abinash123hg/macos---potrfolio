@@ -1,16 +1,23 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { Send, Bot, RefreshCw, ArrowRight } from 'lucide-react';
-import { AppHeader } from '../components/ui/AppHeader';
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowRight, RefreshCw, Send } from 'lucide-react';
+import {
+  StudioScreen,
+  StudioTopBar,
+  StudioHeadline,
+  StudioChip,
+  StudioIconButton,
+  StudioButton
+} from '../components/studio';
 import { PORTFOLIO_DATA } from '../data/portfolio';
 import { ChatMessage, AppId } from '../types';
 import { useOSStore } from '../store/useOSStore';
 
 const P = PORTFOLIO_DATA.personal;
-// Resilient lookups. These are evaluated inside module-level template
-// literals, so a missing project or metric must degrade gracefully instead of
-// throwing, a throw here blanks the entire iOS shell.
-const projectById = (id: string) =>
-  PORTFOLIO_DATA.projects.find((p) => p && p.id === id);
+
+// Resilient lookups. These run inside module-level template literals, so a
+// missing project or metric has to degrade instead of throwing, a throw here
+// blanks the entire iOS shell.
+const projectById = (id: string) => PORTFOLIO_DATA.projects.find((p) => p && p.id === id);
 const metric = (id: string, label: string) =>
   projectById(id)?.metrics?.find((m) => m.label === label)?.value ?? '';
 const title = (p?: { title?: string }) => p?.title ?? 'his ML project';
@@ -20,16 +27,16 @@ const HAND = projectById('handwriterag');
 const MCP = projectById('mlops-agent-mcp');
 
 const GREETINGS = [
-  `Hi! I'm Abinash's AI Portfolio Assistant. I can answer questions about his local RAG pipelines, OCR and handwriting recognition, the MCP agent server, or his background.`,
-  `You're talking to Abinash's portfolio assistant. Everything I say comes from his recorded projects, internships and credentials, ask away.`,
-  `Hello, I answer from Abinash's portfolio data: document AI and RAG systems, the MCP tool server, predictive ML, internships, certifications and contact details.`
+  `I answer from Abinash's recorded projects, internships and credentials. Ask about the local RAG pipelines, the OCR and handwriting work, the MCP agent server, or his background.`,
+  `This assistant only speaks from Abinash's portfolio data. Nothing is invented, and if a detail is not on record it says so.`,
+  `Ask about document AI and RAG systems, the MCP tool server, predictive ML, the internship, certifications or how to reach him.`
 ];
 
 const GREETING_ACTIONS = [
-  { label: 'View RAG Projects' },
-  { label: 'What is his MCP Agent?' },
-  { label: 'Education & CGPA' },
-  { label: 'Contact Info' }
+  { label: 'View RAG projects' },
+  { label: 'What is his MCP agent?' },
+  { label: 'Education and CGPA' },
+  { label: 'Contact info' }
 ];
 
 const makeGreeting = (): ChatMessage => ({
@@ -58,11 +65,11 @@ const INTENTS: Intent[] = [
   {
     key: 'about',
     matches: ['who is', 'about', 'specialize', 'bio', 'profile'],
-    action: { label: 'Open About App', appId: 'about' },
+    action: { label: 'Open About', appId: 'about' },
     variants: [
-      `${P.name} is an ${P.title}. ${P.positioning} He is pursuing his B.Tech in CSE (AI & ML) at Centurion University of Technology and Management with a CGPA of ${P.cgpa}.`,
-      `In short: ${P.name} is an ${P.role} focused on ${P.primaryAreas.slice(0, 3).join(', ').replace(/, ([^,]*)$/, ' and $1')}. He's a B.Tech CSE (AI & ML) student at ${P.college}, currently at ${P.cgpa}.`,
-      `${P.name} describes his work as: ${P.headline}. He's at CUTM doing B.Tech CSE (AI & ML), CGPA ${P.cgpa}, and he's ${P.statusBadge}.`
+      `${P.name} is an ${P.title}. ${P.positioning} He is studying B.Tech CSE (AI and ML) at Centurion University of Technology and Management with a CGPA of ${P.cgpa}.`,
+      `In short: ${P.name} is an ${P.role} focused on ${P.primaryAreas.slice(0, 3).join(', ').replace(/, ([^,]*)$/, ' and $1')}. He is at ${P.college}, currently ${P.cgpa}.`,
+      `${P.name} describes his work as: ${P.headline}. He is at CUTM reading B.Tech CSE (AI and ML), CGPA ${P.cgpa}, and is ${P.statusBadge}.`
     ]
   },
   {
@@ -70,59 +77,59 @@ const INTENTS: Intent[] = [
     matches: ['rag', 'retrieval', 'doculens', 'document qa', 'pdf'],
     action: { label: 'Inspect DocuLens', appId: 'projects', projectId: 'doculens' },
     variants: [
-      `For RAG, look at "${title(DOCU)}". It reaches ${metric('doculens', 'Answer accuracy')} answer accuracy and ${metric('doculens', 'Citation accuracy')} page-level citation accuracy at ${metric('doculens', 'Median latency')} median latency, PyMuPDF for native PDF text, Tesseract for scans, nomic-embed-text embeddings into a hybrid FAISS + BM25 index, and Qwen2.5 on Ollama answering only from the retrieved chunks.`,
-      `"${title(DOCU)}" answers questions about PDFs and images with page-level citations. Every multi-digit figure in a draft answer has to appear in the evidence, and if no chunk clears the similarity threshold the model is never called, the system refuses instead.`,
-      `RAG work = "${title(DOCU)}". FastAPI backend, hybrid FAISS + BM25 retrieval, Qwen2.5 on Ollama, and five layered hallucination controls. It holds ${metric('doculens', '250-page books')} accuracy on two 250-page real books. The repository documents those as reducing hallucination, not eliminating it.`
+      `For RAG, look at "${title(DOCU)}". It reaches ${metric('doculens', 'Answer accuracy')} answer accuracy and ${metric('doculens', 'Citation accuracy')} page-level citation accuracy at ${metric('doculens', 'Median latency')} median latency: PyMuPDF for native PDF text, Tesseract for scans, nomic-embed-text into a hybrid FAISS and BM25 index, and Qwen2.5 on Ollama answering only from retrieved chunks.`,
+      `"${title(DOCU)}" answers questions about PDFs and images with page-level citations. Every multi-digit figure in a draft answer has to appear in the evidence, and if no chunk clears the similarity threshold the model is never called.`,
+      `The RAG work is "${title(DOCU)}": FastAPI backend, hybrid retrieval, Qwen2.5 on Ollama, and five layers of hallucination control. It holds ${metric('doculens', '250-page books')} accuracy on two 250-page books.`
     ]
   },
   {
     key: 'mcp',
     matches: ['mcp', 'mlops', 'agentic', 'claude desktop'],
-    action: { label: 'View MLOps MCP Project', appId: 'projects', projectId: 'mlops-agent-mcp' },
+    action: { label: 'View the MCP project', appId: 'projects', projectId: 'mlops-agent-mcp' },
     variants: [
-      `"${title(MCP)}" exposes ${metric('mlops-agent-mcp', 'MCP tools')} over ${metric('mlops-agent-mcp', 'Transport')} and plugs into ${metric('mlops-agent-mcp', 'Clients')}. It profiles datasets, cleans them, trains and evaluates models and runs ${metric('mlops-agent-mcp', 'Vector Store')} retrieval, all local, no cloud data leakage.`,
-      `His MCP project is "${title(MCP)}". A FastMCP server over scikit-learn training (Random Forest, Gradient Boosting, MLP, deep MLP) that also generates a Streamlit dashboard and an HTML report at the end of each run.`,
-      `On the tool-calling side: "${title(MCP)}" automates profiling, preprocessing, training, evaluation and report generation through MCP, with Ollama keeping inference local.`
+      `"${title(MCP)}" exposes ${metric('mlops-agent-mcp', 'MCP tools')} over ${metric('mlops-agent-mcp', 'Transport')} and plugs into ${metric('mlops-agent-mcp', 'Clients')}. It profiles datasets, trains and evaluates models, and runs ${metric('mlops-agent-mcp', 'Vector Store')} retrieval, all locally.`,
+      `His MCP project is "${title(MCP)}". A FastMCP server over scikit-learn training (Random Forest, Gradient Boosting, MLP, deep MLP) that also emits a Streamlit dashboard and an HTML report per run.`,
+      `On tool calling: "${title(MCP)}" automates profiling, preprocessing, training, evaluation and reporting through MCP, with Ollama keeping inference local.`
     ]
   },
   {
     key: 'ocr',
     matches: ['handwriting', 'handwritten', 'trocr', 'ocr', 'scan'],
-    action: { label: 'View Handwriting Agent', appId: 'projects', projectId: 'handwriterag' },
+    action: { label: 'View HandwriteRAG', appId: 'projects', projectId: 'handwriterag' },
     variants: [
-      `"${title(HAND)}" reads handwritten pages: binarize, deskew and line segmentation first, then TrOCR for handwriting per line with Tesseract handling printed scans. Retrieval is ${metric('handwriterag', 'Retrieval')} before a cross-encoder rerank.`,
-      `On synthetic handwriting pages, "${title(HAND)}" measured ${metric('handwriterag', 'Character error rate')} character error rate and ${metric('handwriterag', 'Word error rate')} word error rate at ${metric('handwriterag', 'Token confidence')} mean token confidence. No number is claimed for real human handwriting because none has been measured against a transcript.`,
-      `${title(HAND)} runs fully offline with no API keys. Per-claim verification instead of whole-draft verification keeps unsupported statements out of every answer, and OCR confidence gating drops low-confidence transcriptions before retrieval.`
+      `"${title(HAND)}" reads handwritten pages: binarize, deskew and line segmentation first, then TrOCR per line with Tesseract for printed scans. Retrieval is ${metric('handwriterag', 'Retrieval')} before a cross-encoder rerank.`,
+      `On synthetic handwriting pages, "${title(HAND)}" measured ${metric('handwriterag', 'Character error rate')} character error rate and ${metric('handwriterag', 'Word error rate')} word error rate at ${metric('handwriterag', 'Token confidence')} mean token confidence. No figure is claimed for real handwriting because none has been measured against a transcript.`,
+      `${title(HAND)} runs fully offline with no API keys. Per-claim verification keeps unsupported statements out of answers, and OCR confidence gating drops weak transcriptions before retrieval.`
     ]
   },
   {
     key: 'ml',
     matches: ['prediction', 'predictive', 'random forest', 'classifier', 'regression', 'model', 'training'],
-    action: { label: 'View MLOps Data Agent', appId: 'projects', projectId: 'mlops-agent-mcp' },
+    action: { label: 'View the data agent', appId: 'projects', projectId: 'mlops-agent-mcp' },
     variants: [
-      `Predictive ML lives inside "${title(MCP)}". It trains scikit-learn Random Forest and Gradient Boosting models plus MLP and deep MLP networks, runs hyperparameter search, and returns confusion matrices, HTML reports and a generated Streamlit dashboard through ${metric('mlops-agent-mcp', 'MCP tools')} exposed over ${metric('mlops-agent-mcp', 'Transport')}.`,
-      `Classic modelling also covers the InternPe internship: an IPL match predictor built from preprocessing, feature engineering and one-hot encoding, plus used-car price regression and diabetes risk prediction in Python, Pandas, NumPy and Scikit-learn.`,
-      `No benchmark score is claimed for those models. The repositories document the workflow and the evaluation artifacts it produces, and only the numbers that were actually measured are quoted here.`
+      `Predictive ML lives inside "${title(MCP)}". It trains Random Forest and Gradient Boosting models plus MLP and deep MLP networks, runs hyperparameter search, and returns confusion matrices and an HTML report through ${metric('mlops-agent-mcp', 'MCP tools')}.`,
+      `Classic modelling also covers the internship: an IPL match predictor built from preprocessing and one-hot encoding, used-car price regression, and diabetes risk prediction in Python with scikit-learn.`,
+      `No benchmark score is claimed for those models. The repositories document the workflow and the artefacts it produces, and only measured numbers are quoted.`
     ]
   },
   {
     key: 'education',
     matches: ['education', 'cgpa', 'college', 'university', 'cutm'],
-    action: { label: 'View Education App', appId: 'education' },
+    action: { label: 'View Education', appId: 'education' },
     variants: [
-      `${P.degree} at ${P.college}, Bhubaneswar (2024–present), CGPA ${P.cgpa}. Before that, +2 Science at Royal Higher Secondary Education, Bhubaneswar.`,
-      `He's at Centurion University (CUTM) on the AI & ML track of B.Tech CSE, currently ${P.cgpa}, with +2 Science from Royal Higher Secondary Education behind him.`,
-      `B.Tech CSE (AI & ML) at ${P.college} since 2024, ${P.cgpa} CGPA, after +2 Science at Royal Higher Secondary Education, Bhubaneswar.`
+      `${P.degree} at ${P.college}, Bhubaneswar, CGPA ${P.cgpa}. Before that, +2 Science at Royal Higher Secondary Education.`,
+      `He is at Centurion University on the AI and ML track of B.Tech CSE, currently ${P.cgpa}, with +2 Science behind him.`,
+      `B.Tech CSE (AI and ML) at ${P.college}, ${P.cgpa} CGPA, after +2 Science at Royal Higher Secondary Education.`
     ]
   },
   {
     key: 'experience',
     matches: ['work', 'experience', 'job', 'company', 'internship', 'internpe'],
-    action: { label: 'View Experience App', appId: 'experience' },
+    action: { label: 'View Experience', appId: 'experience' },
     variants: [
-      `One professional role: Data Analyst Intern at InternPe in Bhubaneswar, Odisha, from August 2026 to the present, the only experience on his CV.`,
-      `At InternPe he delivered 4 end-to-end machine learning projects in Python (Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn), covering preprocessing, exploratory data analysis and feature engineering.`,
-      `The InternPe work covered a neural network for breast cancer classification, a classification pipeline for diabetes risk, IPL match prediction with one-hot encoding, and a Random Forest used-car price regressor that reached an R² of 0.83, evaluated with MAE and RMSE.`
+      `One professional role: Data Analyst Intern at InternPe in Bhubaneswar, from August 2026 to present.`,
+      `At InternPe he delivered four end-to-end machine learning projects in Python covering preprocessing, exploratory data analysis and feature engineering.`,
+      `The InternPe work covered breast cancer classification with a neural network, diabetes risk classification, IPL match prediction, and a Random Forest used-car price regressor at R² 0.83.`
     ]
   },
   {
@@ -130,49 +137,49 @@ const INTENTS: Intent[] = [
     matches: ['cert', 'oracle', 'adobe', 'tata', 'deloitte', 'credentials'],
     action: { label: 'View Certifications', appId: 'certifications' },
     variants: [
-      `${PORTFOLIO_DATA.certifications.length} credentials on record: ${PORTFOLIO_DATA.certifications.map((c) => `${c.title} (${c.issuer})`).join(', ')}. Scans and verification links are in the Certifications app.`,
-      `Seven in total, the Anthropic Claude Certification Program, the Oracle Agentic AI Foundations Associate, Databricks' Get Started with Databricks for Generative AI, Adobe's AI Essentials for Marketers, Elements of AI from the University of Helsinki, and the Tata and Deloitte Forage job simulations.`,
-      `His strongest credential is the Oracle Agentic AI Foundations Associate; the Tata and Deloitte entries are Forage job simulations, and the Adobe one is a certificate of completion. Every entry has its issuer, date and skills listed in the Certifications app.`
+      `${PORTFOLIO_DATA.certifications.length} credentials on record, including the Anthropic Claude programme, the Oracle Agentic AI Foundations Associate, Databricks GenAI, Adobe AI Essentials and the Tata and Deloitte simulations.`,
+      `Credentials span Anthropic, Oracle, Databricks, Adobe, the University of Helsinki and two Forage job simulations. Scans and verification links are in the Certifications app.`,
+      `The strongest single credential is the Oracle Agentic AI Foundations Associate. The Tata and Deloitte entries are Forage simulations, and Adobe is a certificate of completion.`
     ]
   },
   {
     key: 'contact',
     matches: ['contact', 'email', 'phone', 'reach', 'github', 'linkedin'],
-    action: { label: 'Open Contact App', appId: 'contact' },
+    action: { label: 'Open Contact', appId: 'contact' },
     variants: [
-      `Direct: ${P.email} · ${P.phone} · GitHub ${P.github} · LinkedIn ${P.linkedin}. Based in ${P.locationShort}.`,
-      `Email ${P.email}, or catch him on LinkedIn (${P.linkedin}); code is on GitHub at ${P.github}. He's in Bhubaneswar and remote-friendly.`,
-      `Reachable at ${P.phone} or ${P.email}. Profiles: ${P.github} and ${P.linkedin}.`
+      `Direct: ${P.email}, ${P.phone}. GitHub and LinkedIn are on the Contact screen.`,
+      `Email ${P.email}. Code is on GitHub, and the profile is on LinkedIn. He is in Bhubaneswar and remote friendly.`,
+      `Reachable at ${P.phone} or ${P.email}.`
     ]
   },
   {
     key: 'resume',
     matches: ['resume', 'cv', 'download'],
-    action: { label: 'Open Resume App', appId: 'resume' },
+    action: { label: 'Open Resume', appId: 'resume' },
     variants: [
-      `The CV is in the Resume app as "${P.resumeFileName}", summary, experience, projects, skills and education in one file.`,
-      `You can open "${P.resumeFileName}" right here in the Resume app; same document, sectioned the way recruiters expect.`,
-      `It's available as "${P.resumeFileName}" inside the Resume app, covering experience, projects, skills and education.`
+      `The CV is "${P.resumeFileName}", one page, in the Resume app with summary, experience, projects, skills and education.`,
+      `"${P.resumeFileName}" is in the Resume app, sectioned the way recruiters expect.`,
+      `It is available as "${P.resumeFileName}" inside the Resume app.`
     ]
   },
   {
     key: 'stack',
     matches: ['tech', 'stack', 'tools', 'python'],
-    action: { label: 'View Skills Matrix', appId: 'skills' },
+    action: { label: 'View Skills', appId: 'skills' },
     variants: [
-      `Core stack: Python for everything; Pandas, NumPy, scikit-learn and PyTorch for modelling; FAISS and ChromaDB with Ollama for retrieval and local inference; TrOCR, Tesseract and PyMuPDF for document and OCR work; FastAPI to serve it.`,
-      `Day to day he works in Python, Pandas and NumPy, scikit-learn, Random Forest pipelines, plus RAG tooling (FAISS, ChromaDB, BM25, cross-encoder reranking, Ollama with qwen2.5:3b and nomic-embed-text) and FastAPI for the API layer.`,
-      `Retrieval: FAISS, ChromaDB, BM25, cross-encoder reranking. Document AI: TrOCR, Tesseract, PyMuPDF, OpenCV. Agents: FastMCP over stdio. Models: scikit-learn, PyTorch, Random Forest. Serving: FastAPI, Streamlit. Tools: Git, Jupyter, Google Colab, VS Code, MySQL and SQLite.`
+      `Core stack: Python throughout; Pandas, NumPy, scikit-learn and PyTorch for modelling; FAISS and ChromaDB with Ollama for retrieval; TrOCR, Tesseract and PyMuPDF for documents; FastAPI to serve it.`,
+      `Day to day: Python, Pandas, NumPy, scikit-learn, Random Forest pipelines, RAG tooling with FAISS, ChromaDB, BM25 and cross-encoder reranking, and FastAPI for the API layer.`,
+      `Retrieval: FAISS, ChromaDB, BM25, reranking. Documents: TrOCR, Tesseract, PyMuPDF, OpenCV. Agents: FastMCP. Serving: FastAPI and Streamlit.`
     ]
   }
 ];
 
 const FALLBACK: { action: BotAction; variants: string[] } = {
-  action: { label: 'View Candidate Brief', appId: 'recruiter' },
+  action: { label: 'View the candidate brief', appId: 'recruiter' },
   variants: [
-    `That specific detail isn't recorded in the portfolio data. What is: DocuLens, the handwriting document agent, the MCP data agent and his predictive ML work, plus experience, certifications and contact details, ask about any of those.`,
-    `I only answer from Abinash's portfolio data, and that isn't in it. Try asking about his RAG projects, the OCR and handwriting work, the MCP engine, his internships, certifications, or how to contact him.`,
-    `Nothing in the recorded data covers that. His documented work is local RAG and document AI, OCR and handwriting recognition, the MCP tool server and predictive ML, pick any of those and I'll go deep.`
+    `That detail is not in the portfolio data. On record: DocuLens, the handwriting agent, the MCP data agent and the predictive ML work, plus experience, certifications and contact details.`,
+    `I only answer from Abinash's data and that is not in it. Try the RAG projects, the OCR work, the MCP engine, the internship, certifications, or contact.`,
+    `Nothing recorded covers that. The documented work is local RAG and document AI, OCR and handwriting, the MCP tool server and predictive ML.`
   ]
 };
 
@@ -183,27 +190,24 @@ const answerFor = (query: string) => {
 };
 
 export const ChatbotApp: React.FC = () => {
-  const { openApp, selectProject, theme } = useOSStore();
+  const { openApp, selectProject } = useOSStore();
   const [messages, setMessages] = useState<ChatMessage[]>(() => [makeGreeting()]);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
-  const messagesListRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const bagRef = useRef<Record<string, number[]>>({});
   const lastPickRef = useRef<Record<string, number>>({});
-  const isDark = theme === 'dark';
 
-  // Scroll only the transcript itself. scrollIntoView() would also scroll the
-  // device viewport (overflow-hidden ancestors stay scrollable), which shifted
-  // the whole iPhone UI upwards and broke the home screen layout.
+  // Scroll only the transcript. scrollIntoView() would also scroll the device
+  // viewport through its overflow-hidden ancestors and shift the whole shell.
   useEffect(() => {
-    const list = messagesListRef.current;
-    if (!list) return;
-    list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
+    const node = scrollRef.current;
+    if (!node) return;
+    node.scrollTo({ top: node.scrollHeight, behavior: 'smooth' });
   }, [messages, isTyping]);
 
-  // Same question twice should not read like a canned reply. Each intent draws
-  // from a shuffled bag of its phrasings, so every variant is used before any
-  // one repeats, three asks in a row give three different answers.
+  // Same question twice should not read like a canned reply: each intent draws
+  // from a shuffled bag, so every phrasing is used before any one repeats.
   const pickVariant = (key: string, variants: string[]) => {
     if (variants.length < 2) return variants[0];
     let bag = bagRef.current[key];
@@ -218,196 +222,206 @@ export const ChatbotApp: React.FC = () => {
       }
       bagRef.current[key] = bag;
     }
-    const index = bag.pop();
+    const index = bag.pop() as number;
     lastPickRef.current[key] = index;
     return variants[index];
   };
 
-  const handleSend = (textToSend?: string) => {
+  const send = (textToSend?: string) => {
     const query = textToSend || input;
     if (!query.trim()) return;
 
-    const userMsg: ChatMessage = {
-      id: `user-${Date.now()}`,
-      sender: 'user',
-      text: query.trim(),
-      timestamp: 'Just now'
-    };
-
-    setMessages((prev) => [...prev, userMsg]);
+    setMessages((prev) => [
+      ...prev,
+      { id: `user-${Date.now()}`, sender: 'user', text: query.trim(), timestamp: 'Just now' }
+    ]);
     if (!textToSend) setInput('');
     setIsTyping(true);
 
     window.setTimeout(() => {
       const intent = answerFor(query);
       const action = intent.action;
-      const botMsg: ChatMessage = {
-        id: `bot-${Date.now()}`,
-        sender: 'assistant',
-        text: pickVariant(intent.key, intent.variants),
-        timestamp: 'Just now',
-        suggestedActions: [
-          {
-            label: action.label,
-            action: () => {
-              if (action.projectId) selectProject(action.projectId);
-              if (action.appId) openApp(action.appId);
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `bot-${Date.now()}`,
+          sender: 'assistant',
+          text: pickVariant(intent.key, intent.variants),
+          timestamp: 'Just now',
+          suggestedActions: [
+            {
+              label: action.label,
+              action: () => {
+                if (action.projectId) selectProject(action.projectId);
+                if (action.appId) openApp(action.appId);
+              }
             }
-          }
-        ]
-      };
-      setMessages((prev) => [...prev, botMsg]);
+          ]
+        }
+      ]);
       setIsTyping(false);
     }, 380 + Math.round(Math.random() * 420));
   };
 
-  const resetChat = () => {
+  const reset = () => {
     bagRef.current = {};
     lastPickRef.current = {};
     setMessages([makeGreeting()]);
   };
 
+  const prompts = [
+    'Who is Abinash?',
+    'Which RAG projects exist?',
+    'Explain the MCP engine',
+    'What certifications?',
+    'How do I contact him?'
+  ];
+
   return (
-    <div className="flex-1 min-h-0 w-full flex flex-col overflow-hidden">
-      <AppHeader
-        title="AI Twin Assistant"
-        subtitle="Grounded in Verified Portfolio Data"
-        rightAction={
-          <button
-            onClick={resetChat}
-            className="p-1.5 rounded-full  text-zinc-400  transition-colors"
-            title="Reset Chat"
-          >
-            <RefreshCw className="w-4 h-4" />
-          </button>
+    <StudioScreen
+      scrollRef={scrollRef}
+      bottomInset={158}
+      overlay={
+        <div className="absolute inset-x-4 bottom-5 z-40 flex flex-col gap-2">
+          <div className="flex gap-1.5 overflow-x-auto pb-0.5" style={{ scrollbarWidth: 'none' }}>
+            {prompts.map((prompt) => (
+              <StudioChip key={prompt} onClick={() => send(prompt)}>
+                {prompt}
+              </StudioChip>
+            ))}
+          </div>
+          <div className="st-card flex items-center gap-2" style={{ padding: 8, borderRadius: 24 }}>
+            <input
+              value={input}
+              onChange={(event) => setInput(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter') send();
+              }}
+              placeholder="Ask about the RAG, OCR or MCP work"
+              aria-label="Ask the assistant"
+              className="flex-1 bg-transparent px-2"
+              style={{ fontSize: 14, color: 'var(--st-ink)', outline: 'none', border: 0 }}
+            />
+            <button
+              type="button"
+              onClick={() => send()}
+              disabled={!input.trim()}
+              aria-label="Send"
+              className="flex items-center justify-center rounded-full"
+              style={{
+                width: 36,
+                height: 36,
+                flex: '0 0 auto',
+                background: input.trim() ? 'var(--st-ink)' : 'var(--st-surface-2)',
+                color: input.trim() ? 'var(--st-bg)' : 'var(--st-muted)'
+              }}
+            >
+              <Send size={16} strokeWidth={2} />
+            </button>
+          </div>
+        </div>
+      }
+    >
+      <StudioTopBar
+        actions={
+          <StudioIconButton label="Reset the conversation" onClick={reset}>
+            <RefreshCw size={15} strokeWidth={1.9} />
+          </StudioIconButton>
         }
       />
 
-      {/* Messages List. min-h-0 lets the transcript shrink when the keyboard is
-          up instead of forcing the whole app taller than the screen. */}
-      <div ref={messagesListRef} className="flex-1 min-h-0 p-3 overflow-y-auto no-scrollbar space-y-3">
+      <StudioHeadline
+        title="Assistant"
+        caption="Answers only from the recorded portfolio data."
+      />
+
+      <div className="flex flex-col gap-3">
         {messages.map((msg) => {
           const isUser = msg.sender === 'user';
           return (
-            <div
-              key={msg.id}
-              className={`flex flex-col ${isUser ? 'items-end' : 'items-start'}`}
-            >
-              <div className="flex items-end gap-1.5 max-w-[85%]">
-                {!isUser && (
-                  <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-violet-600 to-indigo-600 flex items-center justify-center text-white text-[10px] shrink-0 mb-1">
-                    <Bot className="w-3.5 h-3.5" />
-                  </div>
-                )}
-
-                <div
-                  className={`p-3 rounded-2xl text-xs leading-relaxed ${
-                    isUser
-                      ? 'bg-blue-600 text-white rounded-br-xs shadow-md'
-                      : isDark
-                      ? 'bg-zinc-800/90 text-zinc-100 rounded-bl-xs border border-white/10 shadow-md'
-                      : 'bg-zinc-200 text-zinc-900 rounded-bl-xs shadow-sm'
-                  }`}
-                >
-                  <p className="whitespace-pre-line">{msg.text}</p>
-                </div>
+            <div key={msg.id} className={`flex flex-col gap-2 ${isUser ? 'items-end' : 'items-start'}`}>
+              <div
+                style={
+                  isUser
+                    ? {
+                        maxWidth: '86%',
+                        padding: '10px 14px',
+                        borderRadius: '18px 18px 6px 18px',
+                        background: 'var(--st-ink)',
+                        color: 'var(--st-bg)',
+                        fontSize: 14,
+                        lineHeight: 1.5
+                      }
+                    : {
+                        maxWidth: '92%',
+                        padding: '12px 14px',
+                        borderRadius: '18px 18px 18px 6px',
+                        background: 'var(--st-surface)',
+                        border: 'var(--st-card-border)',
+                        boxShadow: 'var(--st-shadow)',
+                        color: 'var(--st-ink)',
+                        fontSize: 14,
+                        lineHeight: 1.55
+                      }
+                }
+              >
+                <p style={{ whiteSpace: 'pre-line', margin: 0 }}>{msg.text}</p>
               </div>
 
-              {/* Action Chip Link if provided */}
-              {msg.suggestedActions && msg.suggestedActions.length > 0 && (
-                <div className="flex flex-wrap gap-1.5 mt-2 ml-7">
-                  {msg.suggestedActions.map((action, idx) => (
+              {msg.suggestedActions && msg.suggestedActions.length > 0 ? (
+                <div className="flex flex-wrap gap-1.5">
+                  {msg.suggestedActions.map((action, index) => (
                     <button
-                      key={idx}
+                      key={index}
+                      type="button"
                       onClick={() => {
-                        if (action.action) {
-                          action.action();
-                        } else {
-                          handleSend(action.label);
-                        }
+                        if (action.action) action.action();
+                        else send(action.label);
                       }}
-                      className="px-2.5 py-1 rounded-full bg-blue-500/15  border border-blue-500/30 text-blue-400 text-[10px] font-semibold flex items-center gap-1 transition-all active:scale-95 cursor-pointer"
+                      className="st-chip"
+                      style={{ height: 30 }}
                     >
-                      <span>{action.label}</span>
-                      <ArrowRight className="w-3 h-3" />
+                      {action.label}
+                      <ArrowRight size={12} strokeWidth={2.2} />
                     </button>
                   ))}
                 </div>
-              )}
+              ) : null}
             </div>
           );
         })}
 
-        {/* Typing indicator */}
-        {isTyping && (
-          <div className="flex items-center gap-1.5">
-            <div className="w-6 h-6 rounded-full bg-violet-600 flex items-center justify-center text-white text-[10px]">
-              <Bot className="w-3.5 h-3.5" />
-            </div>
-            <div className="px-3 py-2 rounded-2xl bg-zinc-800 border border-white/10 flex items-center gap-1 text-zinc-400 text-xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-bounce [animation-delay:-0.3s]" />
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-bounce [animation-delay:-0.15s]" />
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-bounce" />
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* Suggested Quick Prompts */}
-      <div className={`px-3 py-1.5 shrink-0 flex items-center gap-1.5 overflow-x-auto no-scrollbar border-t ${
-        isDark ? 'border-white/5 bg-zinc-950/40' : 'border-zinc-200 bg-zinc-50'
-      }`}>
-        {[
-          'Who is Abinash?',
-          'What RAG projects has he built?',
-          'Explain his MCP MLOps engine',
-          'What certifications does he have?',
-          'How can I contact him?'
-        ].map((prompt) => (
-          <button
-            key={prompt}
-            onClick={() => handleSend(prompt)}
-            className={`px-2.5 py-1 rounded-full border text-[10px] whitespace-nowrap shrink-0 transition-colors ${
-              isDark
-                ? 'bg-white/5  border-white/10 text-zinc-300'
-                : 'bg-white  border-zinc-200 text-zinc-700 shadow-xs'
-            }`}
+        {isTyping ? (
+          <div
+            className="flex items-center gap-1"
+            style={{
+              alignSelf: 'flex-start',
+              padding: '12px 14px',
+              borderRadius: '18px',
+              background: 'var(--st-surface)',
+              border: 'var(--st-card-border)'
+            }}
           >
-            {prompt}
-          </button>
-        ))}
+            {[0, 1, 2].map((dot) => (
+              <span
+                key={dot}
+                className="animate-bounce"
+                style={{
+                  width: 5,
+                  height: 5,
+                  borderRadius: 999,
+                  background: 'var(--st-muted)',
+                  animationDelay: `${dot * 0.12}s`
+                }}
+              />
+            ))}
+          </div>
+        ) : null}
       </div>
 
-      {/* Message Input Bar (iMessage Style) */}
-      <div className={`p-3 pb-6 shrink-0 border-t flex items-center gap-2 ${
-        isDark ? 'bg-zinc-950/90 border-white/10' : 'bg-white/95 border-zinc-200'
-      }`}>
-        <input
-          type="text"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') handleSend();
-          }}
-          placeholder="Ask anything about Abinash's AI/ML work..."
-          className={`flex-1 h-9 px-3 rounded-full text-xs border focus:outline-none focus:border-blue-500 ${
-            isDark
-              ? 'bg-zinc-800 text-white placeholder-zinc-400 border-white/10'
-              : 'bg-zinc-100 text-zinc-900 placeholder-zinc-500 border-zinc-200'
-          }`}
-        />
-        <button
-          onClick={() => handleSend()}
-          disabled={!input.trim()}
-          className={`w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer ${
-            input.trim()
-              ? 'bg-blue-600 text-white shadow-md active:scale-95'
-              : isDark ? 'bg-zinc-800 text-zinc-500 cursor-not-allowed' : 'bg-zinc-200 text-zinc-400 cursor-not-allowed'
-          }`}
-        >
-          <Send className="w-4 h-4 ml-0.5" />
-        </button>
-      </div>
-    </div>
+      <StudioButton variant="ghost" full onClick={() => openApp('recruiter')}>
+        See the full candidate brief
+      </StudioButton>
+    </StudioScreen>
   );
 };

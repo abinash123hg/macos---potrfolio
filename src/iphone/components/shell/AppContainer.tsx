@@ -326,7 +326,10 @@ export const AppContainer: React.FC = () => {
               willChange: 'transform, opacity'
             }}
             aria-hidden={!isActive}
-            inert={!isActive}
+            /* `inert` is an HTML attribute, not a motion prop, and React 18
+               warns when it is given a boolean. An empty string is the valid
+               serialisation, and the spread keeps the type checker happy. */
+            {...(!isActive ? { inert: '' } : {})}
             onAnimationComplete={() => {
               if (activeRef.current === appId) prepare(appId);
             }}

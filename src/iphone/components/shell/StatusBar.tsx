@@ -194,7 +194,7 @@ export const StatusBar: React.FC = () => {
 
           {wifi && isOnline && !airplaneMode && <WifiGlyph />}
 
-          <BatteryGlyph level={level} charging={isCharging} tint={batteryTint} />
+          <BatteryGlyph level={level} charging={Boolean(isCharging)} tint={batteryTint} />
         </button>
       </div>
     </div>
