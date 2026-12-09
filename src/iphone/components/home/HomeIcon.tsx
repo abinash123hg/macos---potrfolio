@@ -25,10 +25,12 @@ interface HomeIconProps {
   onDrop: (dx: number, dy: number, el: HTMLElement) => void;
 }
 
-// iOS renders app names in white over the wallpaper with a subtle shadow.
+// iOS renders app names at 11pt regular in white. The previous pair of
+// rgba(0,0,0,.85)/.55 shadows stamped every label into the wallpaper and was
+// the single strongest "cheap" tell on the home screen.
 const NAME_STYLE: React.CSSProperties = {
   color: '#ffffff',
-  textShadow: '0 1px 2px rgba(0,0,0,0.85), 0 2px 6px rgba(0,0,0,0.55)'
+  textShadow: '0 1px 2px rgba(0,0,0,0.28)'
 };
 
 export const HomeIcon: React.FC<HomeIconProps> = ({
@@ -54,26 +56,50 @@ export const HomeIcon: React.FC<HomeIconProps> = ({
 
   // Home-screen icons open on tap. iOS keeps its long-press menu on the real
   // phone; this portfolio does not imitate it, so a hold does nothing.
+  /** Pointer travel beyond this is a drag, not a tap. */
+  const TAP_SLOP = 16;
+
+  const openTarget = () => {
+    if (app) onOpenApp(app.id);
+    if (folder) onOpenFolder(folder.id);
+  };
+
   const handlePointerDown = (e: React.PointerEvent) => {
     moved.current = false;
+    suppressClick.current = false;
     if (editing) return;
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     start.current = { x: e.clientX, y: e.clientY };
-    try {
-      (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-    } catch {}
+    // No setPointerCapture here. Capturing on an icon that React may re-render
+    // (badge, appearance, editing) sends the pointerup to a detached node, and
+    // the derived click then lands on an ancestor, the tap silently did
+    // nothing, which is exactly why icons felt dead.
   };
 
   const handlePointerMove = (e: React.PointerEvent) => {
     if (moved.current) return;
-    if (Math.hypot(e.clientX - start.current.x, e.clientY - start.current.y) > 8) {
+    if (Math.hypot(e.clientX - start.current.x, e.clientY - start.current.y) > TAP_SLOP) {
       moved.current = true;
     }
   };
 
+  /*
+    Open on pointerup rather than trusting the synthetic click. A click is only
+    dispatched when mousedown and mouseup resolve to the same element; with a
+    mouse or trackpad, a couple of pixels of drift or a mid-gesture re-render is
+    enough for the browser to retarget it to the grid, and the icon does
+    nothing. Firing on pointerup makes a tap reliable and lets the following
+    click be swallowed so it cannot double-open.
+  */
   const handlePointerUp = () => {
-    // A swipe that started on an icon must not also open it.
-    if (moved.current) suppressClick.current = true;
+    if (editing) return;
+    if (moved.current) {
+      // A swipe that started on an icon must not also open it.
+      suppressClick.current = true;
+      return;
+    }
+    suppressClick.current = true;
+    openTarget();
   };
 
   const handleClick = () => {
@@ -82,8 +108,7 @@ export const HomeIcon: React.FC<HomeIconProps> = ({
       suppressClick.current = false;
       return;
     }
-    if (app) onOpenApp(app.id);
-    if (folder) onOpenFolder(folder.id);
+    openTarget();
   };
 
   const colors = (folder?.appIds || [])
@@ -100,7 +125,10 @@ export const HomeIcon: React.FC<HomeIconProps> = ({
       drag={editing}
       dragMomentum={false}
       dragElastic={0.02}
-      whileTap={editing ? undefined : { scale: 0.96 }}
+      /* iOS dims an icon under a finger; it does not scale it. Scaling is the
+         drag affordance, so a tap that also shrinks the tile reads as a web
+         button rather than a home-screen icon. */
+      whileTap={editing ? undefined : { opacity: 0.55 }}
       onDragStart={() => {
         suppressClick.current = true;
         onDragState(true);

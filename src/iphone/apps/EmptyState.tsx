@@ -37,7 +37,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
 
         <button
           onClick={onAction || closeApp}
-          className="px-5 py-2.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold flex items-center gap-2 shadow-lg shadow-blue-500/25 active:scale-95 transition-all cursor-pointer"
+          className="px-5 py-2.5 rounded-full bg-blue-600  text-white text-xs font-semibold flex items-center gap-2 shadow-lg shadow-blue-500/25 active:scale-95 transition-all cursor-pointer"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>{actionLabel}</span>

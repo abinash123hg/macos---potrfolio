@@ -98,7 +98,7 @@ export const AboutApp: React.FC = () => {
             </div>
             <a
               href={`mailto:${PORTFOLIO_DATA.personal.email}`}
-              className="font-medium text-blue-500 hover:underline truncate max-w-[180px]"
+              className="font-medium text-blue-500  truncate max-w-[180px]"
             >
               {PORTFOLIO_DATA.personal.email}
             </a>
@@ -108,7 +108,7 @@ export const AboutApp: React.FC = () => {
         <div className="grid grid-cols-2 gap-2">
           <button
             onClick={() => openApp('resume')}
-            className="p-3 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-600 dark:text-amber-400 hover:bg-amber-500/25 flex items-center justify-center gap-2 text-xs font-semibold transition-all"
+            className="p-3 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-600 dark:text-amber-400  flex items-center justify-center gap-2 text-xs font-semibold transition-all"
           >
             <FileText className="w-4 h-4" />
             <span>Open Resume</span>
@@ -116,7 +116,7 @@ export const AboutApp: React.FC = () => {
 
           <button
             onClick={() => openApp('contact')}
-            className="p-3 rounded-2xl bg-blue-500/15 border border-blue-500/30 text-blue-600 dark:text-blue-400 hover:bg-blue-500/25 flex items-center justify-center gap-2 text-xs font-semibold transition-all"
+            className="p-3 rounded-2xl bg-blue-500/15 border border-blue-500/30 text-blue-600 dark:text-blue-400  flex items-center justify-center gap-2 text-xs font-semibold transition-all"
           >
             <Mail className="w-4 h-4" />
             <span>Contact Abinash</span>
@@ -125,11 +125,11 @@ export const AboutApp: React.FC = () => {
 
         <div className="flex items-center gap-2 pt-1">
           <button
-            onClick={() => openSafari(PORTFOLIO_DATA.personal.github, 'GitHub — abinash123hg')}
+            onClick={() => openSafari(PORTFOLIO_DATA.personal.github, 'GitHub, abinash123hg')}
             className={`flex-1 p-2.5 rounded-2xl border flex items-center justify-center gap-1.5 text-xs font-medium transition-colors cursor-pointer ${
               isDark
-                ? 'bg-white/5 hover:bg-white/10 border-white/10 text-zinc-300'
-                : 'bg-zinc-100 hover:bg-zinc-200 border-zinc-200 text-zinc-700'
+                ? 'bg-white/5  border-white/10 text-zinc-300'
+                : 'bg-zinc-100  border-zinc-200 text-zinc-700'
             }`}
           >
             <span>GitHub Profile</span>
@@ -137,11 +137,11 @@ export const AboutApp: React.FC = () => {
           </button>
 
           <button
-            onClick={() => openSafari(PORTFOLIO_DATA.personal.linkedin, 'LinkedIn — Abinash Swain')}
+            onClick={() => openSafari(PORTFOLIO_DATA.personal.linkedin, 'LinkedIn, Abinash Swain')}
             className={`flex-1 p-2.5 rounded-2xl border flex items-center justify-center gap-1.5 text-xs font-medium transition-colors cursor-pointer ${
               isDark
-                ? 'bg-white/5 hover:bg-white/10 border-white/10 text-blue-400'
-                : 'bg-zinc-100 hover:bg-zinc-200 border-zinc-200 text-blue-600'
+                ? 'bg-white/5  border-white/10 text-blue-400'
+                : 'bg-zinc-100  border-zinc-200 text-blue-600'
             }`}
           >
             <span>LinkedIn Profile</span>

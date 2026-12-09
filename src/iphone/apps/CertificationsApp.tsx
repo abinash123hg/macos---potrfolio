@@ -66,7 +66,7 @@ export const CertificationsApp: React.FC = () => {
   const handleVerify = (cert: Certification, e: React.MouseEvent) => {
     e.stopPropagation();
     if (cert.verificationUrl) {
-      openSafari(cert.verificationUrl, `${cert.issuer} — Verification`);
+      openSafari(cert.verificationUrl, `${cert.issuer}, Verification`);
     } else {
       showToast({
         id: `verify-${cert.id}`,
@@ -113,8 +113,8 @@ export const CertificationsApp: React.FC = () => {
             onClick={() => setGroupOpen(true)}
             className={`p-3.5 rounded-3xl border shadow-lg cursor-pointer transition-all flex flex-col gap-3 ${
               isDark
-                ? 'bg-zinc-900/90 border-white/10 hover:border-amber-500/40 text-white'
-                : 'bg-white border-zinc-200 hover:border-amber-500/40 text-zinc-900'
+                ? 'bg-zinc-900/90 border-white/10  text-white'
+                : 'bg-white border-zinc-200  text-zinc-900'
             }`}
           >
             <div className="flex items-center justify-between">
@@ -164,8 +164,8 @@ export const CertificationsApp: React.FC = () => {
             onClick={() => selectCert(cert.id)}
             className={`p-3.5 rounded-3xl border shadow-lg cursor-pointer transition-all flex flex-col gap-3 ${
               isDark
-                ? 'bg-zinc-900/90 border-white/10 hover:border-amber-500/40 text-white'
-                : 'bg-white border-zinc-200 hover:border-amber-500/40 text-zinc-900'
+                ? 'bg-zinc-900/90 border-white/10  text-white'
+                : 'bg-white border-zinc-200  text-zinc-900'
             }`}
           >
             {/* Header Badge */}
@@ -192,7 +192,7 @@ export const CertificationsApp: React.FC = () => {
                   <img
                     src={resolveMediaUrl(cert.imageSrc, 'certifications')}
                     alt={cert.title}
-                    className="w-full h-full object-cover object-top group-hover:scale-103 transition-transform duration-300"
+                    className="w-full h-full object-cover object-top  transition-transform duration-300"
                     loading="lazy"
                   />
                 </picture>
@@ -226,7 +226,7 @@ export const CertificationsApp: React.FC = () => {
                   </span>
                   <button
                     onClick={(e) => handleCopy(cert.credentialId!, e)}
-                    className="p-1 text-zinc-400 hover:text-white transition-colors"
+                    className="p-1 text-zinc-400  transition-colors"
                     title="Copy ID"
                   >
                     <Copy className="w-3 h-3" />
@@ -251,7 +251,7 @@ export const CertificationsApp: React.FC = () => {
             <div className="flex items-center gap-2 pt-1">
               <button
                 onClick={() => selectCert(cert.id)}
-                className="flex-1 py-2 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
+                className="flex-1 py-2 px-3 rounded-xl bg-white/10  text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
               >
                 <FileCheck className="w-3.5 h-3.5 text-amber-400" />
                 <span>View Scan</span>
@@ -260,7 +260,7 @@ export const CertificationsApp: React.FC = () => {
               {cert.verificationUrl && (
                 <button
                   onClick={(e) => handleVerify(cert, e)}
-                  className="flex-1 py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-md"
+                  className="flex-1 py-2 px-3 rounded-xl bg-blue-600  text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-md"
                 >
                   <span>Verify in Safari</span>
                   <ExternalLink className="w-3 h-3" />
@@ -297,7 +297,7 @@ export const CertificationsApp: React.FC = () => {
               </div>
               <button
                 onClick={() => selectCert(null)}
-                className="w-8 h-8 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white flex items-center justify-center cursor-pointer active:scale-95"
+                className="w-8 h-8 rounded-full bg-zinc-800  text-white flex items-center justify-center cursor-pointer active:scale-95"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -348,7 +348,7 @@ export const CertificationsApp: React.FC = () => {
                       </span>
                       <button
                         onClick={(e) => handleCopy(activeCert.credentialId!, e)}
-                        className="text-[10px] text-blue-400 hover:underline font-semibold"
+                        className="text-[10px] text-blue-400  font-semibold"
                       >
                         {copiedId === activeCert.credentialId ? 'Copied' : 'Copy'}
                       </button>
@@ -371,7 +371,7 @@ export const CertificationsApp: React.FC = () => {
             >
               <button
                 onClick={() => selectCert(null)}
-                className="flex-1 p-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors active:scale-98"
+                className="flex-1 p-3 rounded-2xl bg-white/10  text-white text-xs font-semibold transition-colors active:scale-98"
               >
                 Back to Certifications
               </button>
@@ -382,7 +382,7 @@ export const CertificationsApp: React.FC = () => {
                     selectCert(null);
                     handleVerify(activeCert, e);
                   }}
-                  className="flex-1 p-3 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-lg active:scale-98"
+                  className="flex-1 p-3 rounded-2xl bg-blue-600  text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-lg active:scale-98"
                 >
                   <span>Verify in Safari</span>
                   <ExternalLink className="w-3.5 h-3.5" />

@@ -49,7 +49,7 @@ export const ExpandedBrightnessSheet: React.FC<Props> = ({ onClose }) => {
         </div>
         <button
           onClick={onClose}
-          className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-zinc-300 active:scale-95 transition-all"
+          className="w-7 h-7 rounded-full bg-white/10  flex items-center justify-center text-zinc-300 active:scale-95 transition-all"
         >
           <X className="w-4 h-4" />
         </button>
@@ -95,7 +95,7 @@ export const ExpandedBrightnessSheet: React.FC<Props> = ({ onClose }) => {
           className={`py-3 px-1.5 rounded-2xl border flex flex-col items-center justify-center gap-1.5 transition-all ${
             theme === 'dark'
               ? 'bg-blue-600/30 border-blue-500/60 text-white'
-              : 'bg-white/10 border-white/10 text-zinc-400 hover:bg-white/15'
+              : 'bg-white/10 border-white/10 text-zinc-400 '
           }`}
         >
           <Moon className={`w-4 h-4 ${theme === 'dark' ? 'text-blue-400' : 'text-zinc-400'}`} />
@@ -109,7 +109,7 @@ export const ExpandedBrightnessSheet: React.FC<Props> = ({ onClose }) => {
           className={`py-3 px-1.5 rounded-2xl border flex flex-col items-center justify-center gap-1.5 transition-all ${
             nightShift
               ? 'bg-amber-600/30 border-amber-500/60 text-white'
-              : 'bg-white/10 border-white/10 text-zinc-400 hover:bg-white/15'
+              : 'bg-white/10 border-white/10 text-zinc-400 '
           }`}
         >
           <Eye className={`w-4 h-4 ${nightShift ? 'text-amber-400' : 'text-zinc-400'}`} />
@@ -123,7 +123,7 @@ export const ExpandedBrightnessSheet: React.FC<Props> = ({ onClose }) => {
           className={`py-3 px-1.5 rounded-2xl border flex flex-col items-center justify-center gap-1.5 transition-all ${
             trueTone
               ? 'bg-blue-600/30 border-blue-500/60 text-white'
-              : 'bg-white/10 border-white/10 text-zinc-400 hover:bg-white/15'
+              : 'bg-white/10 border-white/10 text-zinc-400 '
           }`}
         >
           <Sparkles className={`w-4 h-4 ${trueTone ? 'text-blue-400' : 'text-zinc-400'}`} />

@@ -133,7 +133,7 @@ export const PORTFOLIO_DATA = {
       title: 'MLOps & Autonomous Data Agent with MCP',
       category: 'AI / Machine Learning',
       tagline: 'Offline Model Context Protocol server that runs the full tabular ML lifecycle from VS Code, Cursor or Claude Desktop',
-      description: 'A Python MCP server built on the official FastMCP SDK that exposes nine MLOps tools over stdio: dataset profiling and cleaning, model training and evaluation, hyperparameter search, neural network and deep MLP training, confusion-matrix plots, HTML reports and a generated Streamlit dashboard — all local, with ChromaDB vector search and Ollama inference for grounded analysis.',
+      description: 'A Python MCP server built on the official FastMCP SDK that exposes nine MLOps tools over stdio: dataset profiling and cleaning, model training and evaluation, hyperparameter search, neural network and deep MLP training, confusion-matrix plots, HTML reports and a generated Streamlit dashboard, all local, with ChromaDB vector search and Ollama inference for grounded analysis.',
       technologies: [
         'Python',
         'FastMCP',
@@ -157,7 +157,7 @@ export const PORTFOLIO_DATA = {
         'Client IDE / Claude Desktop / Cursor',
         'FastMCP server over stdio (JSON-RPC frames only on stdout)',
         'Dataset profiling, imputation and cleaning',
-        'Model training — Random Forest, Gradient Boosting, MLP, deep MLP',
+        'Model training, Random Forest, Gradient Boosting, MLP, deep MLP',
         '3-fold cross-validated hyperparameter search',
         'ChromaDB vector store and local Ollama inference',
         '300-DPI confusion matrix, HTML report, generated Streamlit app'

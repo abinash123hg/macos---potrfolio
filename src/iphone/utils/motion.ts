@@ -62,7 +62,7 @@ export class VelocityMeter {
     return this.value;
   }
 
-  /** px/ms — the unit framer's `velocity` option expects. */
+  /** px/ms, the unit framer's `velocity` option expects. */
   get velocity() {
     return this.value;
   }

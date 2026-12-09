@@ -13,7 +13,7 @@ export const RecentProjectsWidget: React.FC<RecentProjectsWidgetProps> = ({ size
   const isDark = theme === 'dark';
   const primary = isDark ? 'text-white' : 'text-zinc-900';
   const muted = isDark ? 'text-zinc-400' : 'text-zinc-600';
-  const rowSurface = isDark ? 'bg-white/5 hover:bg-white/10 border-white/5' : 'bg-black/[0.04] hover:bg-black/[0.08] border-black/[0.08]';
+  const rowSurface = isDark ? 'bg-white/5  border-white/5' : 'bg-black/[0.04]  border-black/[0.08]';
   const badgeSurface = isDark ? 'bg-white/10 text-zinc-300' : 'bg-black/[0.06] text-zinc-700';
 
   const projects = PORTFOLIO_DATA.projects.slice(0, 3).map((p) => ({
@@ -37,7 +37,7 @@ export const RecentProjectsWidget: React.FC<RecentProjectsWidgetProps> = ({ size
         </div>
         <button
           onClick={() => setActiveApp('projects')}
-          className="text-[10px] text-sky-400 font-medium hover:underline"
+          className="text-[10px] text-sky-400 font-medium "
         >
           All ({PORTFOLIO_DATA.projects.length}) →
         </button>
@@ -53,7 +53,7 @@ export const RecentProjectsWidget: React.FC<RecentProjectsWidgetProps> = ({ size
             <div>
               <div className={`text-[11px] font-bold ${primary} flex items-center gap-1`}>
                 <span>{proj.name}</span>
-                <ArrowUpRight className="w-3 h-3 text-zinc-400 group-hover:text-sky-400 transition-colors" />
+                <ArrowUpRight className="w-3 h-3 text-zinc-400  transition-colors" />
               </div>
               <div className={`text-[9px] ${muted} truncate max-w-[170px]`}>{proj.desc}</div>
             </div>

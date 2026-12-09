@@ -82,7 +82,7 @@ export const ExpandedConnectivitySheet: React.FC<Props> = ({ onClose }) => {
 
         <button
           onClick={onClose}
-          className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-zinc-300 active:scale-95 transition-all"
+          className="w-7 h-7 rounded-full bg-white/10  flex items-center justify-center text-zinc-300 active:scale-95 transition-all"
         >
           <X className="w-4 h-4" />
         </button>
@@ -96,7 +96,7 @@ export const ExpandedConnectivitySheet: React.FC<Props> = ({ onClose }) => {
             <button
               onClick={toggleAirplaneMode}
               className={`p-3 rounded-2xl flex items-center gap-3 transition-all ${
-                airplaneMode ? 'bg-amber-500 text-white' : 'bg-white/10 hover:bg-white/15 text-zinc-300'
+                airplaneMode ? 'bg-amber-500 text-white' : 'bg-white/10  text-zinc-300'
               }`}
             >
               <div className="w-8 h-8 rounded-full bg-black/20 flex items-center justify-center shrink-0">
@@ -150,7 +150,7 @@ export const ExpandedConnectivitySheet: React.FC<Props> = ({ onClose }) => {
                   e.stopPropagation();
                   setActiveSubTab('wifi');
                 }}
-                className="p-1 rounded-full hover:bg-black/20"
+                className="p-1 rounded-full "
               >
                 <ChevronRight className="w-4 h-4 opacity-70" />
               </button>
@@ -179,7 +179,7 @@ export const ExpandedConnectivitySheet: React.FC<Props> = ({ onClose }) => {
                   e.stopPropagation();
                   setActiveSubTab('bluetooth');
                 }}
-                className="p-1 rounded-full hover:bg-black/20"
+                className="p-1 rounded-full "
               >
                 <ChevronRight className="w-4 h-4 opacity-70" />
               </button>
@@ -188,7 +188,7 @@ export const ExpandedConnectivitySheet: React.FC<Props> = ({ onClose }) => {
             {/* AirDrop */}
             <div
               onClick={() => setActiveSubTab('airdrop')}
-              className="p-3 rounded-2xl bg-white/10 hover:bg-white/15 text-zinc-300 flex items-center justify-between cursor-pointer"
+              className="p-3 rounded-2xl bg-white/10  text-zinc-300 flex items-center justify-between cursor-pointer"
             >
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 rounded-full bg-black/20 flex items-center justify-center shrink-0 text-blue-400">
@@ -270,7 +270,7 @@ export const ExpandedConnectivitySheet: React.FC<Props> = ({ onClose }) => {
                   className={`p-2.5 rounded-2xl border flex items-center justify-between cursor-pointer transition-all ${
                     isSelected
                       ? 'bg-blue-600/30 border-blue-500/50 text-white'
-                      : 'bg-white/5 border-white/5 hover:bg-white/10 text-zinc-300'
+                      : 'bg-white/5 border-white/5  text-zinc-300'
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
@@ -314,7 +314,7 @@ export const ExpandedConnectivitySheet: React.FC<Props> = ({ onClose }) => {
                   className={`p-2.5 rounded-2xl border flex items-center justify-between cursor-pointer transition-all ${
                     isSelected
                       ? 'bg-blue-600/30 border-blue-500/50 text-white'
-                      : 'bg-white/5 border-white/5 hover:bg-white/10 text-zinc-300'
+                      : 'bg-white/5 border-white/5  text-zinc-300'
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
@@ -351,7 +351,7 @@ export const ExpandedConnectivitySheet: React.FC<Props> = ({ onClose }) => {
                 className={`p-3 rounded-2xl border flex items-center justify-between cursor-pointer transition-all ${
                   airDropMode === opt.id
                     ? 'bg-blue-600/30 border-blue-500/50 text-white'
-                    : 'bg-white/5 border-white/5 hover:bg-white/10 text-zinc-300'
+                    : 'bg-white/5 border-white/5  text-zinc-300'
                 }`}
               >
                 <div>

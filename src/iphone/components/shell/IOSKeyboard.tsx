@@ -271,9 +271,13 @@ export const IOSKeyboard: React.FC = () => {
               setMode(mode === 'symbols' ? 'numbers' : 'symbols');
               sound.keyboardType();
             }}
-            className={`w-[42px] h-[42px] rounded-[6px] flex items-center justify-center shrink-0 ${specialKey}`}
+            /*
+              The globe key switches input language; the symbols key is a text
+              key. Using a globe glyph for "#+=" was a straight mislabel.
+            */
+            className={`w-[42px] h-[42px] rounded-[6px] text-[13px] font-semibold shrink-0 ${specialKey}`}
           >
-            <Globe className="w-[18px] h-[18px]" strokeWidth={1.8} />
+            {mode === 'symbols' ? '123' : '#+='}
           </button>
           <button
             type="button"
@@ -281,11 +285,11 @@ export const IOSKeyboard: React.FC = () => {
             data-key="space"
             onMouseDown={(event) => event.preventDefault()}
             onClick={() => insert(' ')}
-            className={`flex-1 h-[42px] rounded-[6px] text-[14px] font-normal ${letterKey}`}
+            /* iOS leaves the space bar blank. */
+            className={`flex-1 h-[42px] rounded-[6px] ${letterKey}`}
             style={{ boxShadow: '0 1px 0 rgba(0,0,0,0.28)' }}
-          >
-            space
-          </button>
+          />
+
           <button
             type="button"
             aria-label="Return"

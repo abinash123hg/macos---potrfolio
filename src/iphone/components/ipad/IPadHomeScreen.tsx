@@ -49,14 +49,14 @@ export const IPadHomeScreen: React.FC = () => {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.35, delay: 0.05 }}
           onClick={() => handleLaunch('about')}
-          className="p-4 rounded-[22px] bg-white/20 dark:bg-black/35 backdrop-blur-2xl border border-white/20 dark:border-white/10 shadow-lg cursor-pointer hover:bg-white/25 transition-all group"
+          className="p-4 rounded-[22px] bg-white/20 dark:bg-black/35 backdrop-blur-2xl border border-white/20 dark:border-white/10 shadow-lg cursor-pointer  transition-all group"
         >
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-[14px] overflow-hidden border border-cyan-400/40 shadow-sm shrink-0">
               <img
                 src="/assets/images/abinash-profile-192.webp"
                 alt="Abinash Swain"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                className="w-full h-full object-cover  transition-transform"
               />
             </div>
             <div className="min-w-0 flex-1">
@@ -70,7 +70,7 @@ export const IPadHomeScreen: React.FC = () => {
           </div>
           <div className="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px] text-white/80">
             <span>View Profile & Highlights</span>
-            <ChevronRight className="w-3.5 h-3.5 text-cyan-300 group-hover:translate-x-0.5 transition-transform" />
+            <ChevronRight className="w-3.5 h-3.5 text-cyan-300  transition-transform" />
           </div>
         </motion.div>
 
@@ -125,7 +125,7 @@ export const IPadHomeScreen: React.FC = () => {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.35, delay: 0.15 }}
           onClick={() => handleLaunch('skills')}
-          className="p-4 rounded-[22px] bg-white/20 dark:bg-black/35 backdrop-blur-2xl border border-white/20 dark:border-white/10 shadow-lg cursor-pointer hover:bg-white/25 transition-all group"
+          className="p-4 rounded-[22px] bg-white/20 dark:bg-black/35 backdrop-blur-2xl border border-white/20 dark:border-white/10 shadow-lg cursor-pointer  transition-all group"
         >
           <div className="flex items-center justify-between mb-2">
             <span className="text-[11px] font-bold uppercase tracking-wider text-white/70 flex items-center gap-1">
@@ -168,7 +168,7 @@ export const IPadHomeScreen: React.FC = () => {
                 onClick={() => handleLaunch(app.id)}
                 className="flex flex-col items-center gap-1.5 cursor-pointer group"
               >
-                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-[16px] sm:rounded-[18px] overflow-hidden shadow-lg group-hover:shadow-xl transition-shadow flex items-center justify-center">
+                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-[16px] sm:rounded-[18px] overflow-hidden shadow-lg  transition-shadow flex items-center justify-center">
                   <AppIconGlyph name={app.iconName} className="w-[58px] h-[58px]" />
                 </div>
                 <span className="text-[11.5px] sm:text-xs font-medium text-white drop-shadow-md text-center truncate max-w-[76px]">

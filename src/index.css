@@ -3386,3 +3386,991 @@ a:hover .swash__initial {
 .ios-device-viewport {
   contain: paint;
 }
+
+/* ==========================================================================
+   iOS system layer
+   --------------------------------------------------------------------------
+   Everything above this block grew out of the macOS half of the product, so
+   the phone shell inherited web-app defaults: Inter instead of SF, Tailwind
+   zinc instead of Apple's greys, 12px body text instead of 17pt, and drop
+   shadows on surfaces iOS leaves flat. This block corrects those against
+   Apple's own metrics. It is deliberately unlayered and last in the cascade,
+   so it wins without a specificity war.
+   ========================================================================== */
+
+:root {
+  /* SF Pro first: Apple devices get the real face, everything else falls to
+     Inter, which is the closest free metric match (cv11/ss01 approximate SF's
+     single-storey a and open digits). */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-rounded: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont,
+    "Inter", system-ui, sans-serif;
+
+  font-family: var(--font-sans);
+  font-optical-sizing: auto;
+  font-feature-settings: "kern" 1, "cv11" 1, "ss01" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Apple system colours. Using these instead of the Tailwind palette is what
+     stops the shell reading as a generic dark web dashboard. */
+  --ios-blue: #0a84ff;
+  --ios-green: #30d158;
+  --ios-red: #ff453a;
+  --ios-orange: #ff9f0a;
+  --ios-yellow: #ffd60a;
+  --ios-purple: #5e5ce6;
+  --ios-pink: #ff375f;
+  --ios-teal: #40c8e0;
+
+  /* Label / fill / separator hierarchy from the HIG. */
+  --ios-label: #ffffff;
+  --ios-label-2: rgba(235, 235, 245, 0.6);
+  --ios-label-3: rgba(235, 235, 245, 0.3);
+  --ios-fill: rgba(120, 120, 128, 0.32);
+  --ios-fill-2: rgba(120, 120, 128, 0.24);
+  --ios-separator: rgba(84, 84, 88, 0.65);
+
+  /* Dark surfaces. Apple's greys run warmer and lighter than Tailwind zinc. */
+  --ios-bg-2: #1c1c1e;
+  --ios-bg-3: #2c2c2e;
+  --ios-bg-4: #3a3a3c;
+
+  /* iOS type scale. The shell previously ran a 9-12px web scale, which is the
+     main reason app screens did not read as iOS. */
+  --ios-text-11: 11px;
+  --ios-text-13: 13px;
+  --ios-text-15: 15px;
+  --ios-text-17: 17px;
+  --ios-text-20: 20px;
+  --ios-text-22: 22px;
+  --ios-text-28: 28px;
+  --ios-text-34: 34px;
+
+  /* iPhone 15 Pro geometry */
+  --ios-statusbar-h: 54px;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* The status bar relies on wallpaper contrast, not on a drop shadow. The old
+   rule stamped a 70% black shadow on every glyph, which made the whole top
+   strip look printed rather than projected. */
+.iphone-shell .iphone-status-bar,
+.iphone-shell .iphone-status-bar button,
+.iphone-shell .iphone-status-bar svg {
+  color: inherit !important;
+  text-shadow: none !important;
+}
+
+.iphone-shell .ios-status-bar button {
+  text-shadow: none;
+}
+
+/* 17pt semibold with UIKit's -0.4px tracking, not a 16px web semibold. */
+.iphone-shell .iphone-status-bar .ios-status-time {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Home-screen labels: 11pt regular with no shadow. The previous pair of
+   rgba(0,0,0,.85)/.55 shadows made them look stamped into the wallpaper. */
+.iphone-shell .iphone-home-screen .ios-app-label {
+  font-size: var(--ios-label-size, 11px);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+
+/* App icons sit almost flat on the wallpaper. */
+.iphone-shell .iphone-home-screen .ios-app-tile {
+  box-shadow: none;
+}
+
+/* iOS material = blur + saturation boost. A bare blur greys the wallpaper and
+   is the difference between "glass" and "frosted box". */
+.iphone-shell .iphone-home-screen .ios-home-dock-surface {
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+}
+
+/* Grouped inset lists replace the bordered card recipe across the apps. */
+.ios-group {
+  background: var(--ios-bg-2);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+html.light .ios-group {
+  background: #ffffff;
+}
+
+.ios-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 11px 16px;
+  gap: 12px;
+  font-size: var(--ios-text-17);
+  color: var(--ios-label);
+}
+
+html.light .ios-row {
+  color: #1c1c1e;
+}
+
+/* UIKit separators start at the text inset, never at the row edge. */
+.ios-row + .ios-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 0;
+  height: 0.33px;
+  background: var(--ios-separator);
+}
+
+.ios-row--inset::before {
+  left: 60px !important;
+}
+
+.ios-row__value {
+  margin-left: auto;
+  color: var(--ios-label-2);
+  font-size: var(--ios-text-17);
+}
+
+/* The header hairline only appears once content scrolls under it, the way
+   UINavigationBar draws its shadow on scroll. */
+.ios-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 8px;
+  color: var(--ios-label);
+  background: transparent;
+  transition: background-color 180ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.ios-navbar--raised {
+  background: rgba(28, 28, 30, 0.72);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 0.33px 0 var(--ios-separator);
+}
+
+html.light .ios-navbar--raised {
+  background: rgba(249, 249, 249, 0.82);
+}
+
+.ios-navbar__title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: var(--ios-text-17);
+  font-weight: 600;
+  letter-spacing: -0.4px;
+  white-space: nowrap;
+}
+
+.ios-tint {
+  color: var(--ios-blue);
+}
+
+.ios-tint:active {
+  opacity: 0.45;
+}
+
+@layer components {
+  /*
+    iOS 18 Control Center tile. A translucent fill over the blurred wallpaper —
+    no border, no shadow, and no second backdrop blur (the panel behind it is
+    already blurred). Each tile previously carried four visual layers, which is
+    what made the whole grid read as a sheet of stickers.
+  */
+  .cc-tile {
+    background: rgba(120, 120, 128, 0.28);
+    border: 0;
+    box-shadow: none;
+  }
+}
+
+/* ==========================================================================
+   App screens — material and type detox
+   --------------------------------------------------------------------------
+   The 18 remaining screens were all written from the same web-dashboard recipe:
+   `bg-zinc-900/80 border border-white/10 rounded-3xl shadow-sm` at 11-12px.
+   Rather than rewrite every screen, these rules remap those utilities to iOS
+   surfaces and the iOS type scale, scoped to app windows only. It is one place
+   to keep correct instead of 18 copies of the same mistake.
+   ========================================================================== */
+
+/* iOS grouped radius is 10-11px. 24px reads as a dashboard tile. */
+.iphone-shell [data-app-window] .rounded-3xl { border-radius: 11px; }
+.iphone-shell [data-app-window] .rounded-2xl { border-radius: 10px; }
+
+/* No hairline around cards. iOS separates with surface contrast, not strokes. */
+.iphone-shell [data-app-window] [class*="border-white/"],
+.iphone-shell [data-app-window] [class*="border-zinc-"],
+.iphone-shell [data-app-window] [class*="border-black/"] {
+  border-color: transparent !important;
+}
+
+/* iOS cards do not cast shadows. */
+.iphone-shell [data-app-window] [class*="shadow-"] {
+  box-shadow: none !important;
+}
+
+/* Apple's greys instead of Tailwind zinc/neutral. */
+.iphone-shell [data-app-window] [class*="bg-zinc-900"] {
+  background-color: var(--ios-bg-2) !important;
+}
+.iphone-shell [data-app-window] [class*="bg-zinc-800"] {
+  background-color: var(--ios-bg-3) !important;
+}
+.iphone-shell [data-app-window] [class*="bg-white/5"] {
+  background-color: rgba(120, 120, 128, 0.16) !important;
+}
+
+/* The 9-12px web scale, lifted to the iOS scale. */
+.iphone-shell [data-app-window] [class*="text-[9px]"] { font-size: 11px; }
+.iphone-shell [data-app-window] [class*="text-[10px]"] { font-size: 12px; }
+.iphone-shell [data-app-window] [class*="text-[11px]"] { font-size: 13px; }
+.iphone-shell [data-app-window] .text-xs { font-size: 14px; }
+.iphone-shell [data-app-window][data-app-window] .font-bold { font-weight: 600; }
+
+/* Momentum + overscroll containment on every app scroller. */
+.iphone-shell [data-app-window] main,
+.iphone-shell .ios-app-scroll,
+.iphone-shell .ios-app-window main {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  scrollbar-width: none;
+}
+.iphone-shell [data-app-window] main::-webkit-scrollbar,
+.iphone-shell .ios-app-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==========================================================================
+   Navigation + motion
+   ========================================================================== */
+
+/* UINavigationController push: the incoming screen slides in from the right and
+   the outgoing one dims and drifts left. Applying this class to an app's inner
+   screen is the difference between "an iOS app" and "a React state swap". */
+@keyframes ios-push-in {
+  from {
+    opacity: 0;
+    transform: translate3d(26%, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ios-push-under {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0.62;
+    transform: translate3d(-22%, 0, 0);
+  }
+}
+
+.ios-push-enter {
+  animation: ios-push-in 340ms cubic-bezier(0.32, 0.72, 0, 1) both;
+  will-change: transform, opacity;
+}
+
+.ios-push-under {
+  animation: ios-push-under 340ms cubic-bezier(0.32, 0.72, 0, 1) both;
+  will-change: transform, opacity;
+}
+
+/* Bar buttons and list rows answer to a colour change, not a scale. */
+.iphone-shell [data-app-window] button:active,
+.iphone-shell [data-app-window] [role="button"]:active {
+  opacity: 0.62;
+  transition: opacity 90ms linear;
+}
+
+/* Home screen keeps the 8pt gutter iOS leaves under the status bar. The old
+   2.75rem padding put the first widget row directly under the clock. */
+.iphone-shell .iphone-home-screen {
+  padding-top: calc(54px + 8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios-push-enter,
+  .ios-push-under {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Minimal Studio — the surface system every app screen is built from
+   --------------------------------------------------------------------------
+   Cool grey ground, pure white cards with a 1px hairline and a shallow shadow,
+   black-on-white contrast for the one selected segment, dashed outlines for
+   anything you fill in or add, and a frosted white pill bar floating 18pt off
+   the bottom edge.
+
+   Every value below is a token, and the dark block re-points the same names, so
+   an app never hardcodes a colour and never ends up half-themed.
+   ========================================================================== */
+
+.st-screen {
+  --st-bg: #f5f5f7;
+  --st-surface: #ffffff;
+  --st-surface-2: #ebebef;
+  --st-ink: #111113;
+  --st-ink-2: #55555c;
+  --st-muted: #7c7c84;
+  --st-line: rgba(17, 17, 19, 0.07);
+  --st-line-strong: #d4d4dc;
+  --st-tint: rgba(255, 255, 255, 0.7);
+
+  --st-radius: 22px;
+  --st-radius-md: 18px;
+  --st-radius-sm: 16px;
+  --st-card-border: 1px solid rgba(17, 17, 19, 0.04);
+  --st-shadow: 0 2px 10px rgba(0, 0, 0, 0.035), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --st-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --st-shadow-lg: 0 12px 32px -8px rgba(0, 0, 0, 0.14), 0 2px 6px rgba(0, 0, 0, 0.04);
+  --st-tabbar-bg: rgba(255, 255, 255, 0.88);
+  --st-tabbar-border: rgba(255, 255, 255, 0.95);
+  --st-tab-active: #ececef;
+
+  position: relative;
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+  background: var(--st-bg);
+  color: var(--st-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.st-screen[data-theme='dark'] {
+  --st-bg: #0c0c0e;
+  --st-surface: #17171a;
+  --st-surface-2: #202024;
+  --st-ink: #f5f5f7;
+  --st-ink-2: #c7c7ce;
+  --st-muted: #8b8b93;
+  --st-line: rgba(255, 255, 255, 0.08);
+  --st-line-strong: #3a3a3f;
+  --st-tint: rgba(255, 255, 255, 0.045);
+  --st-card-border: 1px solid rgba(255, 255, 255, 0.06);
+  --st-shadow: 0 2px 10px rgba(0, 0, 0, 0.42), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --st-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --st-shadow-lg: 0 12px 32px -8px rgba(0, 0, 0, 0.66), 0 2px 6px rgba(0, 0, 0, 0.3);
+  --st-tabbar-bg: rgba(28, 28, 32, 0.86);
+  --st-tabbar-border: rgba(255, 255, 255, 0.08);
+  --st-tab-active: #2c2c31;
+}
+
+.st-scroll {
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  scrollbar-width: none;
+}
+
+.st-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.st-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 6px 16px 0;
+}
+
+/* ---------------------------------------------------------------- headings */
+
+.st-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 28px;
+  font-weight: 650;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  color: var(--st-ink);
+}
+
+.st-heading {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--st-ink);
+}
+
+.st-caption {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 450;
+  letter-spacing: 0.005em;
+  color: var(--st-muted);
+}
+
+.st-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--st-muted);
+}
+
+.st-body {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: -0.003em;
+  color: var(--st-ink-2);
+}
+
+/* --------------------------------------------------------------- top chrome */
+
+.st-topbar {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  margin: 0 -4px;
+  padding: 0 4px;
+}
+
+.st-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  padding-right: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--st-ink);
+}
+
+.st-back svg {
+  margin-top: 1px;
+  opacity: 0.85;
+}
+
+.st-topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.st-headline {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.st-headline__text {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.st-headline__caption {
+  text-wrap: pretty;
+}
+
+.st-iconbtn {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--st-surface);
+  color: var(--st-ink);
+  box-shadow: var(--st-shadow-sm);
+}
+
+.st-iconbtn:active {
+  opacity: 0.62;
+}
+
+/* ---------------------------------------------------------------- sections */
+
+.st-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.st-section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.st-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--st-muted);
+}
+
+.st-link:active {
+  opacity: 0.6;
+}
+
+/* ---------------------------------------------------------------- surfaces */
+
+.st-card {
+  background: var(--st-surface);
+  border: var(--st-card-border);
+  border-radius: var(--st-radius);
+  box-shadow: var(--st-shadow);
+}
+
+.st-panel {
+  background: var(--st-surface);
+  border: var(--st-card-border);
+  border-radius: var(--st-radius-md);
+  box-shadow: var(--st-shadow);
+}
+
+.st-card__pad {
+  padding: 15px;
+}
+
+.st-card--tap:active,
+.st-row--tap:active {
+  opacity: 0.86;
+}
+
+/* ------------------------------------------------------------------- stats */
+
+.st-statgrid {
+  display: grid;
+  gap: 8px;
+  padding: 16px 10px;
+  background: var(--st-surface-2);
+  border-radius: 20px;
+  text-align: center;
+}
+
+.st-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+}
+
+.st-stat__value {
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--st-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.st-stat__label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--st-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* --------------------------------------------------------------- segmented */
+
+.st-segmented {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--st-surface);
+  box-shadow: var(--st-shadow-sm);
+}
+
+.st-segment {
+  display: inline-flex;
+  flex: 1 1 0%;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  color: var(--st-muted);
+  transition: background-color 160ms cubic-bezier(0.32, 0.72, 0, 1), color 160ms;
+}
+
+.st-segment[aria-selected='true'] {
+  background: var(--st-ink);
+  color: var(--st-bg);
+}
+
+/* ------------------------------------------------------------------- chips */
+
+.st-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--st-line);
+  background: var(--st-surface);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--st-ink);
+  white-space: nowrap;
+}
+
+.st-chip[data-active='true'] {
+  background: var(--st-ink);
+  border-color: var(--st-ink);
+  color: var(--st-bg);
+}
+
+.st-chip:active {
+  opacity: 0.7;
+}
+
+/* -------------------------------------------------------------------- rows */
+
+.st-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+}
+
+.st-row + .st-row {
+  border-top: 1px solid var(--st-line);
+}
+
+.st-row__lead {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--st-surface-2);
+  color: var(--st-ink);
+}
+
+.st-row__body {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.st-row__title {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--st-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.st-row__caption {
+  font-size: 12px;
+  font-weight: 450;
+  color: var(--st-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.st-row__chevron {
+  flex: 0 0 auto;
+  color: var(--st-muted);
+  opacity: 0.75;
+}
+
+/* ----------------------------------------------------------------- buttons */
+
+.st-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--st-line-strong);
+  background: var(--st-surface);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--st-ink);
+}
+
+.st-btn--solid {
+  background: var(--st-ink);
+  border-color: var(--st-ink);
+  color: var(--st-bg);
+}
+
+.st-btn--ghost {
+  border-color: transparent;
+  background: transparent;
+}
+
+.st-btn:active {
+  opacity: 0.72;
+}
+
+/* Dashed add / fill affordance */
+.st-dashed {
+  border: 1px dashed var(--st-line-strong);
+  background: var(--st-tint);
+  color: var(--st-ink-2);
+}
+
+.st-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  border-radius: var(--st-radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.st-add:active {
+  opacity: 0.7;
+}
+
+.st-add__plus {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--st-muted);
+}
+
+/* ------------------------------------------------------------------ inputs */
+
+.st-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px dashed var(--st-line-strong);
+  border-radius: var(--st-radius-sm);
+  background: var(--st-tint);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 450;
+  letter-spacing: -0.003em;
+  color: var(--st-ink);
+  outline: none;
+}
+
+.st-input::placeholder {
+  color: var(--st-muted);
+}
+
+.st-input:focus {
+  border-style: solid;
+  border-color: var(--st-ink);
+}
+
+/* ------------------------------------------------------------------- media */
+
+.st-thumb {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--st-radius-sm);
+  background: var(--st-surface-2);
+}
+
+.st-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--st-radius-md);
+  background-color: var(--st-surface-2);
+  background-size: cover;
+  background-position: center;
+}
+
+.st-hero__scrim {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 72%;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.58) 100%);
+}
+
+.st-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+}
+
+.st-divider {
+  height: 1px;
+  background: var(--st-line);
+}
+
+/* -------------------------------------------------------------- bottom bar */
+
+.st-tabbar {
+  position: absolute;
+  right: 16px;
+  bottom: 18px;
+  left: 16px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 6px;
+  border: 1px solid var(--st-tabbar-border);
+  border-radius: 999px;
+  background: var(--st-tabbar-bg);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: var(--st-shadow-lg);
+}
+
+.st-tab {
+  position: relative;
+  display: flex;
+  flex: 1 1 0%;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 44px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--st-muted);
+}
+
+.st-tab[aria-current='page'] {
+  color: var(--st-ink);
+}
+
+.st-tab__pill {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 999px;
+  background: var(--st-tab-active);
+}
+
+.st-tab__icon,
+.st-tab__label {
+  position: relative;
+  z-index: 1;
+}
+
+/* The bar stays icon-led; only the current section spells itself out, which
+   keeps four sections readable without turning the pill into a toolbar. */
+.st-tab__label {
+  display: none;
+}
+
+.st-tab[aria-current='page'] .st-tab__label {
+  display: inline;
+}
+
+.st-tab__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.st-tab__icon svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.7;
+}
+
+/* ------------------------------------------------------------------- misc  */
+
+.st-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 34px 16px;
+  text-align: center;
+}
+
+.st-empty__title {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--st-ink);
+}
+
+.st-empty__caption {
+  font-size: 12.5px;
+  color: var(--st-muted);
+}
+
+/* A single hairline separator that reads as an inset rule, not a border box. */
+.st-rule {
+  height: 1px;
+  margin: 2px 0;
+  background: var(--st-line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-tab__pill {
+    transition: none !important;
+  }
+}

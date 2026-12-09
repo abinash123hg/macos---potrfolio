@@ -41,7 +41,7 @@ export const ResumeApp: React.FC = () => {
     if (navigator.share) {
       navigator.share({
         title: 'Abinash Swain - AI/ML Resume',
-        text: `${PORTFOLIO_DATA.personal.name} — ${PORTFOLIO_DATA.personal.title} Resume`,
+        text: `${PORTFOLIO_DATA.personal.name}, ${PORTFOLIO_DATA.personal.title} Resume`,
         url: window.location.href
       }).catch(() => {});
     } else {
@@ -60,14 +60,14 @@ export const ResumeApp: React.FC = () => {
           <div className="flex items-center gap-2">
             <button
               onClick={handleShare}
-              className="p-1.5 rounded-full hover:bg-white/10 text-blue-400 active:scale-95 transition-all"
+              className="p-1.5 rounded-full  text-blue-400 active:scale-95 transition-all"
               title="Share"
             >
               {shared ? <CheckCircle2 className="w-4 h-4 text-emerald-400" /> : <Share2 className="w-4 h-4" />}
             </button>
             <button
               onClick={handleDownload}
-              className="p-1.5 rounded-full hover:bg-white/10 text-amber-400 active:scale-95 transition-all"
+              className="p-1.5 rounded-full  text-amber-400 active:scale-95 transition-all"
               title="Download PDF"
             >
               <Download className="w-4 h-4" />
@@ -98,7 +98,7 @@ export const ResumeApp: React.FC = () => {
           <button
             onClick={handleDownload}
             disabled={downloading}
-            className="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs flex items-center gap-1.5 shadow-md active:scale-95 transition-all"
+            className="px-3 py-1.5 rounded-xl bg-amber-500  text-zinc-950 font-bold text-xs flex items-center gap-1.5 shadow-md active:scale-95 transition-all"
           >
             {downloading ? (
               <span>Saving...</span>
@@ -172,7 +172,7 @@ export const ResumeApp: React.FC = () => {
               {PORTFOLIO_DATA.experience.map((exp) => (
                 <div key={exp.id} className="space-y-0.5">
                   <div className="flex justify-between font-semibold text-white">
-                    <span>{exp.company} — {exp.role}</span>
+                    <span>{exp.company}, {exp.role}</span>
                     <span className="text-[10px] text-zinc-400">{exp.period}</span>
                   </div>
                   <p className="text-[11px] text-zinc-300 line-clamp-2">

@@ -1,4 +1,4 @@
-﻿﻿﻿﻿import React from 'react';
+import React from 'react';
 import { WidgetSize } from '../../data/widgetsRegistry';
 import { CheckCircle2 } from 'lucide-react';
 import { useOSStore } from '../../store/useOSStore';
@@ -31,9 +31,9 @@ export const RecruiterWidget: React.FC<RecruiterWidgetProps> = ({ size }) => {
         handleOpenRecruiter();
       }
     },
-    'aria-label': 'Open Recruiter Quick Glance — Abinash Swain portfolio summary',
+    'aria-label': 'Open Recruiter Quick Glance, Abinash Swain portfolio summary',
     className:
-      'w-full h-full px-3.5 py-3 flex flex-col justify-between select-none cursor-pointer hover:opacity-95 transition-opacity overflow-hidden',
+      'w-full h-full px-3.5 py-3 flex flex-col justify-between select-none cursor-pointer  transition-opacity overflow-hidden',
   };
 
   const statusChip = (
@@ -43,7 +43,7 @@ export const RecruiterWidget: React.FC<RecruiterWidgetProps> = ({ size }) => {
     </span>
   );
 
-  // iOS small widget (2 columns) — only room for the headline facts.
+  // iOS small widget (2 columns), only room for the headline facts.
   if (size === 'small') {
     return (
       <div {...shellProps}>
@@ -65,7 +65,7 @@ export const RecruiterWidget: React.FC<RecruiterWidgetProps> = ({ size }) => {
     );
   }
 
-  // iOS medium widget (4 columns) — headline facts plus the quick metrics row.
+  // iOS medium widget (4 columns), headline facts plus the quick metrics row.
   return (
     <div {...shellProps}>
       <div className="flex items-center justify-between gap-2 min-w-0">

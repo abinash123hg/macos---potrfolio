@@ -218,13 +218,13 @@ export const HomeScreen: React.FC = () => {
     }
     dragRef.current = drag;
 
-    // Without capture, lifting a finger outside the pager never delivers
-    // pointerup and the page never settles — the swipe just freezes mid-slide.
-    try {
-      e.currentTarget.setPointerCapture(e.pointerId);
-    } catch {
-      /* Older Safari: capture is best-effort. */
-    }
+    /*
+      Capture is deliberately NOT taken here. The pager wraps every home icon,
+      so capturing on pointerdown retargets the pointerup (and the click derived
+      from it) to the pager itself, the icon's onClick never fired and tapping
+      an app did nothing. Capture is taken in moveDrag instead, once the gesture
+      is confirmed as a horizontal page swipe.
+    */
   };
 
   const moveDrag = (e: React.PointerEvent) => {
@@ -238,6 +238,14 @@ export const HomeScreen: React.FC = () => {
         drag.axis = 'x';
         clearEmptyPress(drag);
         beginPaging();
+        // Take the pointer now that this is definitively a page swipe, so
+        // lifting outside the pager still delivers pointerup and the page
+        // settles instead of freezing mid-slide.
+        try {
+          e.currentTarget.setPointerCapture(e.pointerId);
+        } catch {
+          /* Older Safari: capture is best-effort. */
+        }
       } else if (dy > 10 && Math.abs(dy) > Math.abs(dx)) {
         drag.axis = 'y';
         clearEmptyPress(drag);
@@ -315,7 +323,7 @@ export const HomeScreen: React.FC = () => {
       data-paging={paging ? 'true' : undefined}
       className="ios-wallpaper-text iphone-home-screen relative flex-1 min-h-0 w-full flex flex-col select-none overflow-hidden"
     >
-      <h1 className="sr-only">Abinash Swain — AI/ML Portfolio</h1>
+      <h1 className="sr-only">Abinash Swain, AI/ML Portfolio</h1>
 
       {/* Edit-mode toolbar (jiggle mode) */}
       <AnimatePresence>
@@ -455,7 +463,6 @@ export const HomeScreen: React.FC = () => {
             className={`w-[7px] h-[7px] rounded-full transition-colors ${
               i === activePage ? 'bg-white' : 'bg-white/35'
             }`}
-            style={{ boxShadow: '0 1px 3px rgba(0,0,0,0.35)' }}
           />
         ))}
       </div>
@@ -466,7 +473,12 @@ export const HomeScreen: React.FC = () => {
       {/* Dock */}
       <div
         data-testid="home-dock"
-        className="absolute left-[8px] right-[8px] bg-white/20 backdrop-blur-2xl flex items-center justify-around px-[10px] ios-wallpaper-text"
+        /*
+          `ios-home-dock-surface` carries the real material: blur plus a
+          saturation boost. A bare `backdrop-blur-2xl` with no saturate() desaturates
+          the wallpaper behind the dock and reads as a frosted box, not glass.
+        */
+        className="absolute left-[8px] right-[8px] ios-home-dock-surface flex items-center justify-around px-[10px] ios-wallpaper-text"
         style={{
           bottom: 'var(--ios-dock-bottom)',
           height: 'var(--ios-dock-height)',
@@ -479,8 +491,11 @@ export const HomeScreen: React.FC = () => {
         {dockApps.map((app) => (
           <motion.div
             key={app.id}
-            whileTap={{ scale: 0.96 }}
-            onClick={() => {
+            /* Dock icons dim on press and open on pointerup, the same contract
+               as the grid: a click derived from mousedown/mouseup can be
+               retargeted to an ancestor and vanish. */
+            whileTap={{ opacity: 0.6 }}
+            onPointerUp={() => {
               if (!isHomeEditing) openApp(app.id);
             }}
             className={`flex flex-col items-center cursor-pointer ${isHomeEditing ? 'animate-jiggle' : ''}`}

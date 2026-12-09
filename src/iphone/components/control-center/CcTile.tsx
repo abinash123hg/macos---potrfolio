@@ -83,14 +83,9 @@ const TileButton: React.FC<{
         e.preventDefault();
         onLongPress?.();
       }}
-      className={`relative w-full h-full ${radiusFor(size)} border border-white/15 flex flex-col items-center justify-center gap-0.5 transition-[background-color,transform,color] duration-150 active:scale-[0.96] ${
-        active ? activeClass || 'bg-[#0a84ff] text-white' : 'bg-[#1c1c1e]/80 text-white/90'
+      className={`relative w-full h-full cc-tile ${radiusFor(size)} flex flex-col items-center justify-center gap-0.5 transition-[background-color,transform,color] duration-150 active:scale-[0.96] ${
+        active ? activeClass || 'bg-[#0a84ff] text-white' : 'text-white/90'
       } ${disabled ? 'opacity-45' : ''}`}
-      style={{
-        backdropFilter: 'blur(24px) saturate(160%)',
-        WebkitBackdropFilter: 'blur(24px) saturate(160%)',
-        boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.22)'
-      }}
     >
       {children ?? (
         <>
@@ -145,21 +140,37 @@ const VerticalSlider: React.FC<{
           timer.current = null;
         }
       }}
-      className={`relative w-full h-full overflow-hidden ${radiusFor(size)} border border-white/15 cursor-pointer touch-none transition-transform duration-150 ${
-        dragging ? 'scale-[1.04]' : ''
+      /*
+        The brightness and volume controls are tall capsules on iOS, fully
+        rounded ends, white fill rising from the bottom, white glyph drawn on
+        top with a soft shadow. The old build used a 26px radius on a 320px tall
+        tile and inverted the glyph with mix-blend-difference, which cut a hard
+        horizontal line through the icon wherever the fill ended.
+      */
+      className={`relative w-full h-full overflow-hidden rounded-full cursor-pointer touch-none transition-transform duration-150 ${
+        dragging ? 'scale-[1.03]' : ''
       }`}
-      style={{
-        backdropFilter: 'blur(24px) saturate(160%)',
-        WebkitBackdropFilter: 'blur(24px) saturate(160%)',
-        boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.22)'
-      }}
+      style={{ background: 'rgba(120, 120, 128, 0.32)' }}
     >
-      <div className="absolute inset-0 bg-[#1c1c1e]/80" />
       <div
-        className="absolute inset-x-0 bottom-0 bg-white transition-[height] duration-75"
-        style={{ height: `${value}%` }}
+        className="absolute inset-x-0 bottom-0"
+        style={{
+          height: `${value}%`,
+          background: '#ffffff',
+          borderTopLeftRadius: 30,
+          borderTopRightRadius: 30,
+          transition: 'height 70ms linear'
+        }}
       />
-      <div className="absolute inset-0 flex items-center justify-center mix-blend-difference text-white">
+      {/* The glyph has to invert against its own fill: white over the dark
+          track, dark over the white fill. */}
+      <div
+        className="absolute inset-0 flex items-center justify-center"
+        style={{
+          color: value > 55 ? 'rgba(60, 60, 67, 0.92)' : '#ffffff',
+          textShadow: value > 55 ? 'none' : '0 1px 3px rgba(0,0,0,0.35)'
+        }}
+      >
         {mode === 'brightness' ? (
           <Sun className="w-6 h-6" strokeWidth={2.2} />
         ) : value === 0 ? (
@@ -223,13 +234,7 @@ export const CcTile: React.FC<{ id: string; size: CcSize; actions: CcTileActions
     case 'connectivity':
       return (
         <div
-          className="relative w-full h-full rounded-[30px] border border-white/15 p-2 grid grid-cols-2 gap-1.5"
-          style={{
-            backdropFilter: 'blur(24px) saturate(160%)',
-            WebkitBackdropFilter: 'blur(24px) saturate(160%)',
-            background: 'rgba(28,28,30,0.72)',
-            boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.22)'
-          }}
+          className="relative w-full h-full rounded-[30px] cc-tile p-2 grid grid-cols-2 gap-1.5"
         >
           <button
             type="button"
@@ -286,13 +291,7 @@ export const CcTile: React.FC<{ id: string; size: CcSize; actions: CcTileActions
     case 'media':
       return (
         <div
-          className="relative w-full h-full rounded-[30px] border border-white/15 p-3 flex flex-col text-left"
-          style={{
-            backdropFilter: 'blur(24px) saturate(160%)',
-            WebkitBackdropFilter: 'blur(24px) saturate(160%)',
-            background: 'rgba(28,28,30,0.72)',
-            boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.22)'
-          }}
+          className="relative w-full h-full rounded-[30px] cc-tile p-3 flex flex-col text-left"
         >
           <button
             type="button"
@@ -325,7 +324,7 @@ export const CcTile: React.FC<{ id: string; size: CcSize; actions: CcTileActions
                 type="button"
                 aria-label={isPlayingMedia ? 'Pause' : 'Play'}
                 onClick={toggleMediaPlay}
-                className="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 active:scale-95 transition-all flex items-center justify-center text-white"
+                className="w-8 h-8 rounded-full bg-white/20  active:scale-95 transition-all flex items-center justify-center text-white"
               >
                 {isPlayingMedia ? <Pause className="w-4 h-4 fill-current" /> : <Play className="w-4 h-4 fill-current ml-0.5" />}
               </button>
@@ -333,7 +332,7 @@ export const CcTile: React.FC<{ id: string; size: CcSize; actions: CcTileActions
                 type="button"
                 aria-label="Next track"
                 onClick={nextMediaTrack}
-                className="w-7 h-7 rounded-full hover:bg-white/15 active:scale-95 transition-all flex items-center justify-center text-white/80"
+                className="w-7 h-7 rounded-full  active:scale-95 transition-all flex items-center justify-center text-white/80"
               >
                 <SkipForward className="w-4 h-4 fill-current" />
               </button>

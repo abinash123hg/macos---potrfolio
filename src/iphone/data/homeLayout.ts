@@ -1,7 +1,7 @@
 import { AppId } from '../types';
 
 // Free-form Home Screen layout. Icons sit on an explicit 4×6 cell grid, so a
-// page can have gaps exactly like iOS — nothing is auto-packed.
+// page can have gaps exactly like iOS, nothing is auto-packed.
 
 export type HomeSlotKind = 'app' | 'folder';
 

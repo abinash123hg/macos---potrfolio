@@ -62,7 +62,7 @@ export const TrashApp: React.FC = () => {
           items.length > 0 && (
             <button
               onClick={handleEmpty}
-              className="text-xs font-semibold text-rose-400 hover:text-rose-300"
+              className="text-xs font-semibold text-rose-400 "
             >
               Empty
             </button>

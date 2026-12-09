@@ -193,7 +193,7 @@ export const ConnectivityPage: React.FC = () => {
             const next = airDropMode === 'off' ? 'contacts' : airDropMode === 'contacts' ? 'everyone' : 'off';
             setAirDropMode(next);
           }}
-          className="p-3 rounded-2xl bg-zinc-900/80 border border-white/10 text-white cursor-pointer hover:bg-zinc-850"
+          className="p-3 rounded-2xl bg-zinc-900/80 border border-white/10 text-white cursor-pointer "
         >
           <div className="flex items-center gap-2 text-blue-400 mb-1">
             <Share2 className="w-4 h-4" />
@@ -207,7 +207,7 @@ export const ConnectivityPage: React.FC = () => {
           className={`p-3 rounded-2xl border transition-all cursor-pointer ${
             personalHotspot
               ? 'bg-emerald-600/30 border-emerald-500/50 text-white'
-              : 'bg-zinc-900/80 border-white/10 text-zinc-300 hover:bg-zinc-850'
+              : 'bg-zinc-900/80 border-white/10 text-zinc-300 '
           }`}
         >
           <div className="flex items-center gap-2 text-emerald-400 mb-1">
@@ -224,7 +224,7 @@ export const ConnectivityPage: React.FC = () => {
         className={`p-3 rounded-2xl border flex items-center justify-between cursor-pointer transition-all ${
           vpnConnected
             ? 'bg-indigo-600/30 border-indigo-500/50 text-white'
-            : 'bg-zinc-900/80 border-white/10 text-zinc-300 hover:bg-zinc-850'
+            : 'bg-zinc-900/80 border-white/10 text-zinc-300 '
         }`}
       >
         <div className="flex items-center gap-3">

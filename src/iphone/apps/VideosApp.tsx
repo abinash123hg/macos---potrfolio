@@ -132,8 +132,8 @@ export const VideosApp: React.FC = () => {
               selectedCategory === cat
                 ? 'bg-blue-600 text-white shadow-md'
                 : isDark
-                ? 'bg-zinc-900/90 text-zinc-400 hover:text-white border border-white/5'
-                : 'bg-zinc-200 text-zinc-700 hover:text-black border border-zinc-300'
+                ? 'bg-zinc-900/90 text-zinc-400  border border-white/5'
+                : 'bg-zinc-200 text-zinc-700  border border-zinc-300'
             }`}
           >
             {cat}
@@ -152,8 +152,8 @@ export const VideosApp: React.FC = () => {
             onClick={() => handleOpenVideo(idx)}
             className={`group rounded-3xl border overflow-hidden cursor-pointer shadow-lg transition-all active:scale-[0.98] ${
               isDark
-                ? 'bg-zinc-900/80 border-white/10 hover:border-blue-500/40'
-                : 'bg-white border-zinc-200 hover:border-blue-400 shadow-sm'
+                ? 'bg-zinc-900/80 border-white/10 '
+                : 'bg-white border-zinc-200  shadow-sm'
             }`}
           >
             {/* Video Preview Container */}
@@ -162,7 +162,7 @@ export const VideosApp: React.FC = () => {
                 muted
                 playsInline
                 preload="metadata"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100"
+                className="w-full h-full object-cover  transition-transform duration-500 opacity-80 "
               >
                 {resolveMediaWebm(video.url) && (
                   <source src={resolveMediaWebm(video.url)} type="video/webm" />
@@ -173,7 +173,7 @@ export const VideosApp: React.FC = () => {
 
               {/* Play Icon Pill */}
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                <div className="w-12 h-12 rounded-full bg-blue-600/90 text-white flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform backdrop-blur-sm">
+                <div className="w-12 h-12 rounded-full bg-blue-600/90 text-white flex items-center justify-center shadow-xl  transition-transform backdrop-blur-sm">
                   <Play className="w-5 h-5 fill-white translate-x-0.5" />
                 </div>
               </div>
@@ -222,7 +222,7 @@ export const VideosApp: React.FC = () => {
             transition={{ type: 'spring', stiffness: 350, damping: 30 }}
             className="absolute inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col justify-between"
           >
-            {/* Modal Header — hidden in fullscreen so the video owns the screen */}
+            {/* Modal Header, hidden in fullscreen so the video owns the screen */}
             {!isFullscreen && (
               <div className="p-4 flex items-center justify-between border-b border-white/10">
                 <div className="flex-1 truncate pr-2 text-left">
@@ -237,14 +237,14 @@ export const VideosApp: React.FC = () => {
                   <button
                     onClick={() => setIsFullscreen(true)}
                     aria-label="Fullscreen"
-                    className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors"
+                    className="w-8 h-8 rounded-full bg-white/10  flex items-center justify-center text-white transition-colors"
                   >
                     <Maximize2 className="w-4 h-4" />
                   </button>
                   <button
                     onClick={handleCloseModal}
                     aria-label="Close"
-                    className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors"
+                    className="w-8 h-8 rounded-full bg-white/10  flex items-center justify-center text-white transition-colors"
                   >
                     <X className="w-5 h-5" />
                   </button>
@@ -279,7 +279,7 @@ export const VideosApp: React.FC = () => {
                 <button
                   onClick={() => setIsFullscreen(false)}
                   aria-label="Exit fullscreen"
-                  className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/55 hover:bg-black/75 border border-white/15 flex items-center justify-center text-white transition-colors backdrop-blur-md"
+                  className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/55  border border-white/15 flex items-center justify-center text-white transition-colors backdrop-blur-md"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -290,13 +290,13 @@ export const VideosApp: React.FC = () => {
                   {/* Prev / Next Floating Arrows */}
                   <button
                     onClick={handlePrev}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 border border-white/10 flex items-center justify-center text-white transition-all backdrop-blur-md"
+                    className="absolute left-4 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60  border border-white/10 flex items-center justify-center text-white transition-all backdrop-blur-md"
                   >
                     <ChevronLeft className="w-5 h-5" />
                   </button>
                   <button
                     onClick={handleNext}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 border border-white/10 flex items-center justify-center text-white transition-all backdrop-blur-md"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60  border border-white/10 flex items-center justify-center text-white transition-all backdrop-blur-md"
                   >
                     <ChevronRight className="w-5 h-5" />
                   </button>

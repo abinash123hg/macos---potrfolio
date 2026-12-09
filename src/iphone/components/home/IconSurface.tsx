@@ -58,7 +58,7 @@ interface IconSurfaceProps {
  * share it so Light / Dark / Tinted rendering stays identical everywhere.
  *
  * The outline is a mask on the inner layer, and a mask clips the element's own
- * box-shadow with it — so the drop shadow sits on an unmasked wrapper that
+ * box-shadow with it, so the drop shadow sits on an unmasked wrapper that
  * matches the same radius. Nothing is filtered, which keeps a full home grid of
  * icons cheap to composite while dragging.
  */
@@ -85,7 +85,10 @@ export const IconSurface: React.FC<IconSurfaceProps> = ({
         width: size,
         height: size,
         borderRadius: radius,
-        boxShadow: '0 4px 10px rgba(0,0,0,0.32)'
+        // Home-screen icons sit almost flat on the wallpaper. The old
+        // 0 4px 10px/0.32 shadow lifted every tile off the screen and made the
+        // grid look like a floating sticker sheet.
+        boxShadow: '0 1px 3px rgba(0,0,0,0.10)'
       }}
     >
       <div
@@ -111,18 +114,16 @@ export const IconSurface: React.FC<IconSurfaceProps> = ({
         }}
       >
         {ArtSvg ? <ArtSvg /> : <AppIconGlyph name={app.iconName} className="text-white" />}
+        {/*
+          Dark mode darkens the icon artwork (iOS does this). Light mode does
+          NOT wash it with a white film, the old 22%/8% overlay sat on every
+          tile and was why the whole grid looked hazy next to a real iPhone.
+        */}
         {mode === 'dark' && (
           <span
             aria-hidden
             className="absolute inset-0 pointer-events-none"
-            style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0.28), rgba(0,0,0,0.5))' }}
-          />
-        )}
-        {mode === 'light' && (
-          <span
-            aria-hidden
-            className="absolute inset-0 pointer-events-none"
-            style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0.08))' }}
+            style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0.26), rgba(0,0,0,0.46))' }}
           />
         )}
       </div>

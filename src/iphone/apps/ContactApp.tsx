@@ -72,7 +72,7 @@ export const ContactApp: React.FC = () => {
           {/* Email */}
           <a
             href={`mailto:${PORTFOLIO_DATA.personal.email}`}
-            className="p-3 rounded-2xl bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/30 text-blue-400 flex items-center gap-2.5 text-xs font-semibold transition-all active:scale-98"
+            className="p-3 rounded-2xl bg-blue-600/20  border border-blue-500/30 text-blue-400 flex items-center gap-2.5 text-xs font-semibold transition-all active:scale-98"
           >
             <Mail className="w-4 h-4" />
             <div className="text-left">
@@ -84,7 +84,7 @@ export const ContactApp: React.FC = () => {
           {/* Call */}
           <a
             href={`tel:${PORTFOLIO_DATA.personal.phone}`}
-            className="p-3 rounded-2xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/30 text-emerald-400 flex items-center gap-2.5 text-xs font-semibold transition-all active:scale-98"
+            className="p-3 rounded-2xl bg-emerald-600/20  border border-emerald-500/30 text-emerald-400 flex items-center gap-2.5 text-xs font-semibold transition-all active:scale-98"
           >
             <Phone className="w-4 h-4" />
             <div className="text-left">
@@ -96,10 +96,10 @@ export const ContactApp: React.FC = () => {
           {/* GitHub - In-App Safari */}
           <div
             onClick={() => {
-              setSafariNavigation(PORTFOLIO_DATA.personal.github, 'GitHub — abinash123hg');
+              setSafariNavigation(PORTFOLIO_DATA.personal.github, 'GitHub, abinash123hg');
               openApp('safari');
             }}
-            className="p-3 rounded-2xl bg-zinc-800 hover:bg-zinc-700 border border-white/10 text-white flex items-center gap-2.5 text-xs font-semibold transition-all active:scale-98 cursor-pointer"
+            className="p-3 rounded-2xl bg-zinc-800  border border-white/10 text-white flex items-center gap-2.5 text-xs font-semibold transition-all active:scale-98 cursor-pointer"
           >
             <Github className="w-4 h-4" />
             <div className="text-left">
@@ -111,10 +111,10 @@ export const ContactApp: React.FC = () => {
           {/* LinkedIn - In-App Safari */}
           <div
             onClick={() => {
-              setSafariNavigation(PORTFOLIO_DATA.personal.linkedin, 'LinkedIn — Abinash Swain');
+              setSafariNavigation(PORTFOLIO_DATA.personal.linkedin, 'LinkedIn, Abinash Swain');
               openApp('safari');
             }}
-            className="p-3 rounded-2xl bg-sky-600/20 hover:bg-sky-600/30 border border-sky-500/30 text-sky-400 flex items-center gap-2.5 text-xs font-semibold transition-all active:scale-98 cursor-pointer"
+            className="p-3 rounded-2xl bg-sky-600/20  border border-sky-500/30 text-sky-400 flex items-center gap-2.5 text-xs font-semibold transition-all active:scale-98 cursor-pointer"
           >
             <Linkedin className="w-4 h-4" />
             <div className="text-left">
@@ -140,7 +140,7 @@ export const ContactApp: React.FC = () => {
             </div>
             <button
               onClick={handleCopyEmail}
-              className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white transition-colors"
+              className="p-2 rounded-xl bg-white/5  text-zinc-400  transition-colors"
             >
               {copiedEmail ? <CheckCircle2 className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
             </button>
@@ -156,7 +156,7 @@ export const ContactApp: React.FC = () => {
             </div>
             <button
               onClick={handleCopyPhone}
-              className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white transition-colors"
+              className="p-2 rounded-xl bg-white/5  text-zinc-400  transition-colors"
             >
               {copiedPhone ? <CheckCircle2 className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
             </button>
@@ -215,7 +215,7 @@ export const ContactApp: React.FC = () => {
               </div>
               <button
                 type="submit"
-                className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 font-bold text-white shadow-md flex items-center justify-center gap-1.5 transition-all active:scale-98"
+                className="w-full py-2.5 rounded-xl bg-blue-600  font-bold text-white shadow-md flex items-center justify-center gap-1.5 transition-all active:scale-98"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>Transmit Message</span>

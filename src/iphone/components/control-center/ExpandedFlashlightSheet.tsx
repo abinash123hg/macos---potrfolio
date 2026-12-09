@@ -33,7 +33,7 @@ export const ExpandedFlashlightSheet: React.FC<Props> = ({ onClose }) => {
         </div>
         <button
           onClick={onClose}
-          className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-zinc-300 active:scale-95 transition-all"
+          className="w-7 h-7 rounded-full bg-white/10  flex items-center justify-center text-zinc-300 active:scale-95 transition-all"
         >
           <X className="w-4 h-4" />
         </button>
@@ -53,7 +53,7 @@ export const ExpandedFlashlightSheet: React.FC<Props> = ({ onClose }) => {
               className={`flex-1 rounded-2xl transition-all cursor-pointer ${
                 isActive
                   ? 'bg-amber-400 shadow-md shadow-amber-500/30'
-                  : 'bg-white/10 hover:bg-white/20'
+                  : 'bg-white/10 '
               }`}
             />
           );
@@ -66,7 +66,7 @@ export const ExpandedFlashlightSheet: React.FC<Props> = ({ onClose }) => {
         className={`mt-5 px-6 py-2.5 rounded-2xl border font-bold text-xs flex items-center gap-2 transition-all active:scale-95 ${
           flashlight
             ? 'bg-amber-500 text-zinc-950 border-amber-400 shadow-lg shadow-amber-500/20'
-            : 'bg-white/10 text-white border-white/10 hover:bg-white/20'
+            : 'bg-white/10 text-white border-white/10 '
         }`}
       >
         <Flame className="w-4 h-4" />

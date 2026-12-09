@@ -260,7 +260,7 @@ export const SafariApp: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleRefresh}
-                  className="p-1 rounded-full text-zinc-400 hover:text-white transition-colors"
+                  className="p-1 rounded-full text-zinc-400  transition-colors"
                   title="Reload page"
                 >
                   <RotateCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin text-blue-400' : ''}`} />
@@ -298,7 +298,7 @@ export const SafariApp: React.FC = () => {
                   className="flex flex-col items-center gap-1.5 group cursor-pointer active:scale-95 transition-transform"
                 >
                   <div
-                    className={`w-14 h-14 rounded-2xl ${fav.accent} shadow-md flex items-center justify-center border border-white/10 group-hover:scale-105 transition-all`}
+                    className={`w-14 h-14 rounded-2xl ${fav.accent} shadow-md flex items-center justify-center border border-white/10  transition-all`}
                   >
                     {fav.iconType === 'github' && <Github className="w-7 h-7" />}
                     {fav.iconType === 'linkedin' && <Linkedin className="w-7 h-7" />}
@@ -326,7 +326,7 @@ export const SafariApp: React.FC = () => {
                 <div
                   onClick={() => navigateTo('https://github.com/abinash123hg')}
                   className={`p-3 rounded-2xl border shadow-sm cursor-pointer flex items-center justify-between transition-all active:scale-98 ${
-                    isDark ? 'bg-zinc-900/80 border-white/10 hover:bg-zinc-800' : 'bg-white border-zinc-200 hover:bg-zinc-50'
+                    isDark ? 'bg-zinc-900/80 border-white/10 ' : 'bg-white border-zinc-200 '
                   }`}
                 >
                   <div className="flex items-center gap-3">
@@ -334,7 +334,7 @@ export const SafariApp: React.FC = () => {
                       <Github className="w-5 h-5" />
                     </div>
                     <div>
-                      <h4 className="text-xs font-bold text-white">GitHub — abinash123hg</h4>
+                      <h4 className="text-xs font-bold text-white">GitHub, abinash123hg</h4>
                       <p className="text-[11px] text-zinc-400">Repositories, FastMCP tools & RAG pipelines</p>
                     </div>
                   </div>
@@ -344,7 +344,7 @@ export const SafariApp: React.FC = () => {
                 <div
                   onClick={() => navigateTo('https://www.linkedin.com/in/abinashswain-/')}
                   className={`p-3 rounded-2xl border shadow-sm cursor-pointer flex items-center justify-between transition-all active:scale-98 ${
-                    isDark ? 'bg-zinc-900/80 border-white/10 hover:bg-zinc-800' : 'bg-white border-zinc-200 hover:bg-zinc-50'
+                    isDark ? 'bg-zinc-900/80 border-white/10 ' : 'bg-white border-zinc-200 '
                   }`}
                 >
                   <div className="flex items-center gap-3">
@@ -427,7 +427,7 @@ export const SafariApp: React.FC = () => {
                       </div>
                       <div className="pt-2 border-t border-white/10">
                         <span className="text-zinc-400 block text-[10px]">Current Experience</span>
-                        <span className="font-semibold text-white">{PORTFOLIO_DATA.experience[1].company} — {PORTFOLIO_DATA.experience[1].role}</span>
+                        <span className="font-semibold text-white">{PORTFOLIO_DATA.experience[1].company}, {PORTFOLIO_DATA.experience[1].role}</span>
                       </div>
                     </div>
                   </div>
@@ -458,7 +458,7 @@ export const SafariApp: React.FC = () => {
           onClick={handleGoBack}
           disabled={historyIndex <= 0}
           className={`p-2 rounded-full transition-all active:scale-95 ${
-            historyIndex > 0 ? 'text-blue-500 hover:bg-blue-500/15' : 'text-zinc-600 opacity-40 cursor-not-allowed'
+            historyIndex > 0 ? 'text-blue-500 ' : 'text-zinc-600 opacity-40 cursor-not-allowed'
           }`}
           title="Back"
         >
@@ -469,7 +469,7 @@ export const SafariApp: React.FC = () => {
           onClick={handleGoForward}
           disabled={historyIndex >= history.length - 1}
           className={`p-2 rounded-full transition-all active:scale-95 ${
-            historyIndex < history.length - 1 ? 'text-blue-500 hover:bg-blue-500/15' : 'text-zinc-600 opacity-40 cursor-not-allowed'
+            historyIndex < history.length - 1 ? 'text-blue-500 ' : 'text-zinc-600 opacity-40 cursor-not-allowed'
           }`}
           title="Forward"
         >
@@ -478,7 +478,7 @@ export const SafariApp: React.FC = () => {
 
         <button
           onClick={handleShare}
-          className="p-2 rounded-full text-blue-500 hover:bg-blue-500/15 transition-all active:scale-95"
+          className="p-2 rounded-full text-blue-500  transition-all active:scale-95"
           title="Share Page"
         >
           {copiedLink ? <CheckCircle2 className="w-5 h-5 text-emerald-400" /> : <Share2 className="w-5 h-5" />}
@@ -488,7 +488,7 @@ export const SafariApp: React.FC = () => {
           <button
             onClick={() => setViewMode(viewMode === 'iframe' ? 'reader' : 'iframe')}
             className={`p-2 rounded-full transition-all active:scale-95 ${
-              viewMode === 'reader' ? 'text-blue-500 bg-blue-500/15' : 'text-blue-500 hover:bg-blue-500/15'
+              viewMode === 'reader' ? 'text-blue-500 bg-blue-500/15' : 'text-blue-500 '
             }`}
             title={viewMode === 'reader' ? 'Show live page' : 'Show reader view'}
           >
@@ -499,7 +499,7 @@ export const SafariApp: React.FC = () => {
         <button
           onClick={handleGoHome}
           className={`p-2 rounded-full transition-all active:scale-95 ${
-            isHomePage ? 'text-blue-500 bg-blue-500/15' : 'text-zinc-400 hover:text-white hover:bg-white/10'
+            isHomePage ? 'text-blue-500 bg-blue-500/15' : 'text-zinc-400  '
           }`}
           title="Start Page"
         >
@@ -510,7 +510,7 @@ export const SafariApp: React.FC = () => {
           onClick={handleOpenExternal}
           disabled={isHomePage}
           className={`p-2 rounded-full transition-all active:scale-95 ${
-            !isHomePage ? 'text-zinc-400 hover:text-white hover:bg-white/10' : 'text-zinc-600 opacity-40 cursor-not-allowed'
+            !isHomePage ? 'text-zinc-400  ' : 'text-zinc-600 opacity-40 cursor-not-allowed'
           }`}
           title="Open in new window"
         >

@@ -40,7 +40,7 @@ export const IPadStageManager: React.FC<IPadStageManagerProps> = ({
               sound.tap();
               onToggleStageManager();
             }}
-            className="px-2.5 py-0.5 rounded-full bg-black/40 hover:bg-black/60 text-white/70 hover:text-white backdrop-blur-md border border-white/10 flex items-center gap-1 text-[10px] cursor-pointer transition-all shadow-xs"
+            className="px-2.5 py-0.5 rounded-full bg-black/40  text-white/70  backdrop-blur-md border border-white/10 flex items-center gap-1 text-[10px] cursor-pointer transition-all shadow-xs"
             title="Toggle Stage Manager"
           >
             <div className="w-1 h-1 rounded-full bg-white/80" />
@@ -81,7 +81,7 @@ export const IPadStageManager: React.FC<IPadStageManagerProps> = ({
                   <AppIconGlyph name={app.iconName} className="w-5 h-5" />
                 </div>
               </div>
-              <div className="text-[9px] font-medium text-white/80 truncate w-full text-center group-hover:text-cyan-300">
+              <div className="text-[9px] font-medium text-white/80 truncate w-full text-center ">
                 {app.name}
               </div>
             </motion.button>
@@ -151,7 +151,7 @@ export const IPadStageManager: React.FC<IPadStageManagerProps> = ({
                 sound.tap();
                 onToggleStageManager();
               }}
-              className="p-1 rounded-md hover:bg-white/10 text-white/70 hover:text-white cursor-pointer transition-colors"
+              className="p-1 rounded-md  text-white/70  cursor-pointer transition-colors"
               title="Toggle Fullscreen Mode"
             >
               <Maximize2 className="w-3 h-3" />

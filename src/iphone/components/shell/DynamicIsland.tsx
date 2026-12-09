@@ -6,7 +6,7 @@ import {
   Pause,
   FileCheck,
   PhoneCall,
-  Sparkles,
+  Activity,
   X,
   Timer,
   BatteryCharging,
@@ -220,7 +220,7 @@ export const DynamicIsland: React.FC = () => {
       return (
         <div className="w-full flex items-center justify-between">
           <div className="flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-cyan-400 animate-spin [animation-duration:3s]" />
+            <Activity className="w-3.5 h-3.5 text-cyan-400" />
             <span className="text-[11px] font-medium text-cyan-300">DocuLens</span>
           </div>
           <span className="text-[10px] text-zinc-400 bg-cyan-950/80 px-1.5 py-0.5 rounded-full border border-cyan-800/50">
@@ -310,7 +310,7 @@ export const DynamicIsland: React.FC = () => {
             <button
               type="button"
               onClick={toggleMusic}
-              className="w-7 h-7 rounded-full bg-zinc-800 hover:bg-zinc-700 flex items-center justify-center text-white shrink-0"
+              className="w-7 h-7 rounded-full bg-zinc-800  flex items-center justify-center text-white shrink-0"
               aria-label={isPlayingMusic ? 'Pause' : 'Play'}
             >
               {isPlayingMusic ? (
@@ -322,7 +322,7 @@ export const DynamicIsland: React.FC = () => {
             <button
               type="button"
               onClick={() => toggleDynamicIsland(false)}
-              className="w-7 h-7 rounded-full bg-zinc-900 text-zinc-400 hover:text-white flex items-center justify-center shrink-0"
+              className="w-7 h-7 rounded-full bg-zinc-900 text-zinc-400  flex items-center justify-center shrink-0"
               aria-label="Collapse"
             >
               <X className="w-3 h-3" />
@@ -402,7 +402,7 @@ export const DynamicIsland: React.FC = () => {
           <button
             type="button"
             onClick={() => toggleDynamicIsland(false)}
-            className="w-7 h-7 rounded-full bg-zinc-900 text-zinc-400 hover:text-white flex items-center justify-center shrink-0"
+            className="w-7 h-7 rounded-full bg-zinc-900 text-zinc-400  flex items-center justify-center shrink-0"
             aria-label="Collapse"
           >
             <X className="w-3 h-3" />
@@ -420,7 +420,7 @@ export const DynamicIsland: React.FC = () => {
             }}
           >
             <div className="w-8 h-8 rounded-lg bg-cyan-500/20 border border-cyan-500/30 flex items-center justify-center shrink-0">
-              <Sparkles className="w-4 h-4 text-cyan-400" />
+              <Activity className="w-4 h-4 text-cyan-400" />
             </div>
             <div className="min-w-0">
               <div className="text-[11px] font-semibold text-white truncate">DocuLens RAG Engine</div>
@@ -430,7 +430,7 @@ export const DynamicIsland: React.FC = () => {
           <button
             type="button"
             onClick={() => toggleDynamicIsland(false)}
-            className="w-7 h-7 rounded-full bg-zinc-900 text-zinc-400 hover:text-white flex items-center justify-center shrink-0"
+            className="w-7 h-7 rounded-full bg-zinc-900 text-zinc-400  flex items-center justify-center shrink-0"
             aria-label="Collapse"
           >
             <X className="w-3 h-3" />
@@ -458,7 +458,7 @@ export const DynamicIsland: React.FC = () => {
           <button
             type="button"
             onClick={() => toggleDynamicIsland(false)}
-            className="w-7 h-7 rounded-full bg-zinc-900 text-zinc-400 hover:text-white flex items-center justify-center shrink-0"
+            className="w-7 h-7 rounded-full bg-zinc-900 text-zinc-400  flex items-center justify-center shrink-0"
             aria-label="Collapse"
           >
             <X className="w-3 h-3" />
@@ -480,7 +480,7 @@ export const DynamicIsland: React.FC = () => {
           <button
             type="button"
             onClick={() => toggleDynamicIsland(false)}
-            className="w-7 h-7 rounded-full bg-zinc-900 text-zinc-400 hover:text-white flex items-center justify-center shrink-0"
+            className="w-7 h-7 rounded-full bg-zinc-900 text-zinc-400  flex items-center justify-center shrink-0"
             aria-label="Collapse"
           >
             <X className="w-3 h-3" />
@@ -513,7 +513,7 @@ export const DynamicIsland: React.FC = () => {
               type="button"
               onClick={clearIslandActivity}
               aria-label="Dismiss activity"
-              className="w-6 h-6 rounded-full bg-zinc-900 text-zinc-400 hover:text-white flex items-center justify-center"
+              className="w-6 h-6 rounded-full bg-zinc-900 text-zinc-400  flex items-center justify-center"
             >
               <X className="w-3 h-3" />
             </button>
@@ -542,7 +542,7 @@ export const DynamicIsland: React.FC = () => {
             }}
           >
             <div className="w-8 h-8 rounded-lg bg-blue-500/20 border border-blue-500/30 flex items-center justify-center shrink-0">
-              <Sparkles className="w-4 h-4 text-blue-400" />
+              <Activity className="w-4 h-4 text-blue-400" />
             </div>
             <div className="min-w-0">
               <div className="text-[11px] font-semibold text-white truncate">Abinash • AI/ML 2027</div>
@@ -552,7 +552,7 @@ export const DynamicIsland: React.FC = () => {
           <button
             type="button"
             onClick={() => toggleDynamicIsland(false)}
-            className="w-7 h-7 rounded-full bg-zinc-900 text-zinc-400 hover:text-white flex items-center justify-center shrink-0"
+            className="w-7 h-7 rounded-full bg-zinc-900 text-zinc-400  flex items-center justify-center shrink-0"
             aria-label="Collapse"
           >
             <X className="w-3 h-3" />
@@ -576,7 +576,10 @@ export const DynamicIsland: React.FC = () => {
         onPointerLeave={clearHold}
         onClick={handleClick}
         whileTap={{ scale: 0.97 }}
-        className="bg-black text-white cursor-pointer shadow-[0_8px_24px_rgba(0,0,0,0.55)] flex items-center justify-between overflow-hidden border border-white/[0.06] px-2.5"
+        /* No rim and no drop shadow: the real island is a hole in the display,
+           and a 24px black shadow under it is what made it look like a sticker
+           floating over the wallpaper. */
+        className="bg-black text-white cursor-pointer flex items-center justify-between overflow-hidden px-2.5"
         aria-label="Dynamic Island"
       >
         <AnimatePresence initial={false}>

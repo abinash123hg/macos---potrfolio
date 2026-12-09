@@ -8,7 +8,7 @@ import { useOSStore } from '../store/useOSStore';
 const P = PORTFOLIO_DATA.personal;
 // Resilient lookups. These are evaluated inside module-level template
 // literals, so a missing project or metric must degrade gracefully instead of
-// throwing — a throw here blanks the entire iOS shell.
+// throwing, a throw here blanks the entire iOS shell.
 const projectById = (id: string) =>
   PORTFOLIO_DATA.projects.find((p) => p && p.id === id);
 const metric = (id: string, label: string) =>
@@ -21,8 +21,8 @@ const MCP = projectById('mlops-agent-mcp');
 
 const GREETINGS = [
   `Hi! I'm Abinash's AI Portfolio Assistant. I can answer questions about his local RAG pipelines, OCR and handwriting recognition, the MCP agent server, or his background.`,
-  `You're talking to Abinash's portfolio assistant. Everything I say comes from his recorded projects, internships and credentials — ask away.`,
-  `Hello — I answer from Abinash's portfolio data: document AI and RAG systems, the MCP tool server, predictive ML, internships, certifications and contact details.`
+  `You're talking to Abinash's portfolio assistant. Everything I say comes from his recorded projects, internships and credentials, ask away.`,
+  `Hello, I answer from Abinash's portfolio data: document AI and RAG systems, the MCP tool server, predictive ML, internships, certifications and contact details.`
 ];
 
 const GREETING_ACTIONS = [
@@ -70,8 +70,8 @@ const INTENTS: Intent[] = [
     matches: ['rag', 'retrieval', 'doculens', 'document qa', 'pdf'],
     action: { label: 'Inspect DocuLens', appId: 'projects', projectId: 'doculens' },
     variants: [
-      `For RAG, look at "${title(DOCU)}". It reaches ${metric('doculens', 'Answer accuracy')} answer accuracy and ${metric('doculens', 'Citation accuracy')} page-level citation accuracy at ${metric('doculens', 'Median latency')} median latency — PyMuPDF for native PDF text, Tesseract for scans, nomic-embed-text embeddings into a hybrid FAISS + BM25 index, and Qwen2.5 on Ollama answering only from the retrieved chunks.`,
-      `"${title(DOCU)}" answers questions about PDFs and images with page-level citations. Every multi-digit figure in a draft answer has to appear in the evidence, and if no chunk clears the similarity threshold the model is never called — the system refuses instead.`,
+      `For RAG, look at "${title(DOCU)}". It reaches ${metric('doculens', 'Answer accuracy')} answer accuracy and ${metric('doculens', 'Citation accuracy')} page-level citation accuracy at ${metric('doculens', 'Median latency')} median latency, PyMuPDF for native PDF text, Tesseract for scans, nomic-embed-text embeddings into a hybrid FAISS + BM25 index, and Qwen2.5 on Ollama answering only from the retrieved chunks.`,
+      `"${title(DOCU)}" answers questions about PDFs and images with page-level citations. Every multi-digit figure in a draft answer has to appear in the evidence, and if no chunk clears the similarity threshold the model is never called, the system refuses instead.`,
       `RAG work = "${title(DOCU)}". FastAPI backend, hybrid FAISS + BM25 retrieval, Qwen2.5 on Ollama, and five layered hallucination controls. It holds ${metric('doculens', '250-page books')} accuracy on two 250-page real books. The repository documents those as reducing hallucination, not eliminating it.`
     ]
   },
@@ -80,7 +80,7 @@ const INTENTS: Intent[] = [
     matches: ['mcp', 'mlops', 'agentic', 'claude desktop'],
     action: { label: 'View MLOps MCP Project', appId: 'projects', projectId: 'mlops-agent-mcp' },
     variants: [
-      `"${title(MCP)}" exposes ${metric('mlops-agent-mcp', 'MCP tools')} over ${metric('mlops-agent-mcp', 'Transport')} and plugs into ${metric('mlops-agent-mcp', 'Clients')}. It profiles datasets, cleans them, trains and evaluates models and runs ${metric('mlops-agent-mcp', 'Vector Store')} retrieval — all local, no cloud data leakage.`,
+      `"${title(MCP)}" exposes ${metric('mlops-agent-mcp', 'MCP tools')} over ${metric('mlops-agent-mcp', 'Transport')} and plugs into ${metric('mlops-agent-mcp', 'Clients')}. It profiles datasets, cleans them, trains and evaluates models and runs ${metric('mlops-agent-mcp', 'Vector Store')} retrieval, all local, no cloud data leakage.`,
       `His MCP project is "${title(MCP)}". A FastMCP server over scikit-learn training (Random Forest, Gradient Boosting, MLP, deep MLP) that also generates a Streamlit dashboard and an HTML report at the end of each run.`,
       `On the tool-calling side: "${title(MCP)}" automates profiling, preprocessing, training, evaluation and report generation through MCP, with Ollama keeping inference local.`
     ]
@@ -112,7 +112,7 @@ const INTENTS: Intent[] = [
     variants: [
       `${P.degree} at ${P.college}, Bhubaneswar (2024–present), CGPA ${P.cgpa}. Before that, +2 Science at Royal Higher Secondary Education, Bhubaneswar.`,
       `He's at Centurion University (CUTM) on the AI & ML track of B.Tech CSE, currently ${P.cgpa}, with +2 Science from Royal Higher Secondary Education behind him.`,
-      `B.Tech CSE (AI & ML) at ${P.college} since 2024 — ${P.cgpa} CGPA — after +2 Science at Royal Higher Secondary Education, Bhubaneswar.`
+      `B.Tech CSE (AI & ML) at ${P.college} since 2024, ${P.cgpa} CGPA, after +2 Science at Royal Higher Secondary Education, Bhubaneswar.`
     ]
   },
   {
@@ -120,7 +120,7 @@ const INTENTS: Intent[] = [
     matches: ['work', 'experience', 'job', 'company', 'internship', 'internpe'],
     action: { label: 'View Experience App', appId: 'experience' },
     variants: [
-      `One professional role: Data Analyst Intern at InternPe in Bhubaneswar, Odisha, from August 2026 to the present — the only experience on his CV.`,
+      `One professional role: Data Analyst Intern at InternPe in Bhubaneswar, Odisha, from August 2026 to the present, the only experience on his CV.`,
       `At InternPe he delivered 4 end-to-end machine learning projects in Python (Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn), covering preprocessing, exploratory data analysis and feature engineering.`,
       `The InternPe work covered a neural network for breast cancer classification, a classification pipeline for diabetes risk, IPL match prediction with one-hot encoding, and a Random Forest used-car price regressor that reached an R² of 0.83, evaluated with MAE and RMSE.`
     ]
@@ -131,7 +131,7 @@ const INTENTS: Intent[] = [
     action: { label: 'View Certifications', appId: 'certifications' },
     variants: [
       `${PORTFOLIO_DATA.certifications.length} credentials on record: ${PORTFOLIO_DATA.certifications.map((c) => `${c.title} (${c.issuer})`).join(', ')}. Scans and verification links are in the Certifications app.`,
-      `Seven in total — the Anthropic Claude Certification Program, the Oracle Agentic AI Foundations Associate, Databricks' Get Started with Databricks for Generative AI, Adobe's AI Essentials for Marketers, Elements of AI from the University of Helsinki, and the Tata and Deloitte Forage job simulations.`,
+      `Seven in total, the Anthropic Claude Certification Program, the Oracle Agentic AI Foundations Associate, Databricks' Get Started with Databricks for Generative AI, Adobe's AI Essentials for Marketers, Elements of AI from the University of Helsinki, and the Tata and Deloitte Forage job simulations.`,
       `His strongest credential is the Oracle Agentic AI Foundations Associate; the Tata and Deloitte entries are Forage job simulations, and the Adobe one is a certificate of completion. Every entry has its issuer, date and skills listed in the Certifications app.`
     ]
   },
@@ -150,7 +150,7 @@ const INTENTS: Intent[] = [
     matches: ['resume', 'cv', 'download'],
     action: { label: 'Open Resume App', appId: 'resume' },
     variants: [
-      `The CV is in the Resume app as "${P.resumeFileName}" — summary, experience, projects, skills and education in one file.`,
+      `The CV is in the Resume app as "${P.resumeFileName}", summary, experience, projects, skills and education in one file.`,
       `You can open "${P.resumeFileName}" right here in the Resume app; same document, sectioned the way recruiters expect.`,
       `It's available as "${P.resumeFileName}" inside the Resume app, covering experience, projects, skills and education.`
     ]
@@ -161,7 +161,7 @@ const INTENTS: Intent[] = [
     action: { label: 'View Skills Matrix', appId: 'skills' },
     variants: [
       `Core stack: Python for everything; Pandas, NumPy, scikit-learn and PyTorch for modelling; FAISS and ChromaDB with Ollama for retrieval and local inference; TrOCR, Tesseract and PyMuPDF for document and OCR work; FastAPI to serve it.`,
-      `Day to day he works in Python — Pandas and NumPy, scikit-learn, Random Forest pipelines — plus RAG tooling (FAISS, ChromaDB, BM25, cross-encoder reranking, Ollama with qwen2.5:3b and nomic-embed-text) and FastAPI for the API layer.`,
+      `Day to day he works in Python, Pandas and NumPy, scikit-learn, Random Forest pipelines, plus RAG tooling (FAISS, ChromaDB, BM25, cross-encoder reranking, Ollama with qwen2.5:3b and nomic-embed-text) and FastAPI for the API layer.`,
       `Retrieval: FAISS, ChromaDB, BM25, cross-encoder reranking. Document AI: TrOCR, Tesseract, PyMuPDF, OpenCV. Agents: FastMCP over stdio. Models: scikit-learn, PyTorch, Random Forest. Serving: FastAPI, Streamlit. Tools: Git, Jupyter, Google Colab, VS Code, MySQL and SQLite.`
     ]
   }
@@ -170,9 +170,9 @@ const INTENTS: Intent[] = [
 const FALLBACK: { action: BotAction; variants: string[] } = {
   action: { label: 'View Candidate Brief', appId: 'recruiter' },
   variants: [
-    `That specific detail isn't recorded in the portfolio data. What is: DocuLens, the handwriting document agent, the MCP data agent and his predictive ML work, plus experience, certifications and contact details — ask about any of those.`,
+    `That specific detail isn't recorded in the portfolio data. What is: DocuLens, the handwriting document agent, the MCP data agent and his predictive ML work, plus experience, certifications and contact details, ask about any of those.`,
     `I only answer from Abinash's portfolio data, and that isn't in it. Try asking about his RAG projects, the OCR and handwriting work, the MCP engine, his internships, certifications, or how to contact him.`,
-    `Nothing in the recorded data covers that. His documented work is local RAG and document AI, OCR and handwriting recognition, the MCP tool server and predictive ML — pick any of those and I'll go deep.`
+    `Nothing in the recorded data covers that. His documented work is local RAG and document AI, OCR and handwriting recognition, the MCP tool server and predictive ML, pick any of those and I'll go deep.`
   ]
 };
 
@@ -203,7 +203,7 @@ export const ChatbotApp: React.FC = () => {
 
   // Same question twice should not read like a canned reply. Each intent draws
   // from a shuffled bag of its phrasings, so every variant is used before any
-  // one repeats — three asks in a row give three different answers.
+  // one repeats, three asks in a row give three different answers.
   const pickVariant = (key: string, variants: string[]) => {
     if (variants.length < 2) return variants[0];
     let bag = bagRef.current[key];
@@ -275,7 +275,7 @@ export const ChatbotApp: React.FC = () => {
         rightAction={
           <button
             onClick={resetChat}
-            className="p-1.5 rounded-full hover:bg-white/10 text-zinc-400 hover:text-white transition-colors"
+            className="p-1.5 rounded-full  text-zinc-400  transition-colors"
             title="Reset Chat"
           >
             <RefreshCw className="w-4 h-4" />
@@ -326,7 +326,7 @@ export const ChatbotApp: React.FC = () => {
                           handleSend(action.label);
                         }
                       }}
-                      className="px-2.5 py-1 rounded-full bg-blue-500/15 hover:bg-blue-500/25 border border-blue-500/30 text-blue-400 text-[10px] font-semibold flex items-center gap-1 transition-all active:scale-95 cursor-pointer"
+                      className="px-2.5 py-1 rounded-full bg-blue-500/15  border border-blue-500/30 text-blue-400 text-[10px] font-semibold flex items-center gap-1 transition-all active:scale-95 cursor-pointer"
                     >
                       <span>{action.label}</span>
                       <ArrowRight className="w-3 h-3" />
@@ -369,8 +369,8 @@ export const ChatbotApp: React.FC = () => {
             onClick={() => handleSend(prompt)}
             className={`px-2.5 py-1 rounded-full border text-[10px] whitespace-nowrap shrink-0 transition-colors ${
               isDark
-                ? 'bg-white/5 hover:bg-white/15 border-white/10 text-zinc-300'
-                : 'bg-white hover:bg-zinc-100 border-zinc-200 text-zinc-700 shadow-xs'
+                ? 'bg-white/5  border-white/10 text-zinc-300'
+                : 'bg-white  border-zinc-200 text-zinc-700 shadow-xs'
             }`}
           >
             {prompt}

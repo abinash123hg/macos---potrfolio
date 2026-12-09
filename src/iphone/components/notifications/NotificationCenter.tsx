@@ -30,10 +30,12 @@ import type { OSNotification } from '../../data/notifications';
 import type { AppId } from '../../types';
 import { IOS_EASE, IOS_SPRING_FAST, IOS_SPRING_SNAP, clamp } from '../../utils/motion';
 
+/* iOS notification material: a warm translucent fill over the blurred
+   wallpaper, with no border. */
 const CARD_STYLE: React.CSSProperties = {
-  background: 'rgba(38, 40, 46, 0.74)',
-  backdropFilter: 'blur(22px) saturate(160%)',
-  WebkitBackdropFilter: 'blur(22px) saturate(160%)'
+  background: 'rgba(44, 44, 48, 0.68)',
+  backdropFilter: 'blur(22px) saturate(180%)',
+  WebkitBackdropFilter: 'blur(22px) saturate(180%)'
 };
 
 const SHEET_CLASS =
@@ -56,7 +58,7 @@ const resolveApp = (app?: string) => {
 
 const RANDOM_TEMPLATES = [
   { app: 'calendar', title: 'Meeting in 10 minutes', body: 'Team catch-up on Google Meet at 10:30 AM.' },
-  { app: 'music', title: 'Now Playing · Lo-Fi Focus', body: 'Abinash’s Deep Work mix — 42 min left.' },
+  { app: 'music', title: 'Now Playing · Lo-Fi Focus', body: 'Abinash’s Deep Work mix, 42 min left.' },
   { app: 'mail', title: 'New email', body: 'A recruiter asked about your projects.' },
   { app: 'projects', title: 'Project update is live', body: 'A new demo is ready for you to watch.' },
   { app: 'recruiter', title: 'Recruiter viewed your profile', body: '3 new job matches this week.' }
@@ -111,21 +113,24 @@ const CardText: React.FC<{ notif: OSNotification; lines?: number; count?: number
 }) => (
   <div className="flex-1 min-w-0 text-left">
     <div className="flex items-center gap-1.5">
-      <span className="text-[11px] font-semibold text-white/65 truncate">{notif.appName}</span>
+      {/* iOS runs 12pt app name, 15pt title, 15pt body. The previous 11/12.5/11
+          pair was the single biggest reason the notifications read as a web
+          card rather than an iOS banner. */}
+      <span className="text-[12px] font-semibold text-white/60 truncate">{notif.appName}</span>
       {count > 1 && (
-        <span className="text-[9px] font-semibold px-1.5 rounded-full bg-white/15 text-white/80">
+        <span className="text-[11px] font-semibold px-1.5 rounded-full bg-white/15 text-white/80">
           {count}
         </span>
       )}
       {muted && (
-        <span className="text-[9px] font-semibold px-1.5 rounded-full bg-white/10 text-white/55 flex items-center gap-0.5">
-          <BellOff className="w-2.5 h-2.5" />
+        <span className="text-[11px] font-semibold px-1.5 rounded-full bg-white/12 text-white/60 flex items-center gap-0.5">
+          <BellOff className="w-3 h-3" />
           Muted
         </span>
       )}
-      <span className="text-[10px] text-white/40 ml-auto shrink-0">{notif.time}</span>
+      <span className="text-[12px] text-white/50 ml-auto shrink-0">{notif.time}</span>
     </div>
-    <p className="text-[12.5px] font-semibold text-white truncate">{notif.title}</p>
+    <p className="text-[15px] font-semibold text-white truncate">{notif.title}</p>
     <p className="text-[11px] text-white/65 leading-snug" style={{ display: '-webkit-box', WebkitLineClamp: lines, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
       {notif.body}
     </p>
@@ -145,7 +150,7 @@ const SwipeRow: React.FC<{
 }> = ({ onOptions, onClear, onTap, onLongPress, optionsLabel, clearLabel, testId, children }) => {
   const x = useMotionValue(0);
   // Cards are translucent, so the actions behind them must stay invisible
-  // until the swipe exposes them — otherwise they ghost through the card.
+  // until the swipe exposes them, otherwise they ghost through the card.
   const actionsOpacity = useTransform(x, [-34, -6], [1, 0]);
   const [open, setOpen] = React.useState(false);
   const longTimer = React.useRef<number | null>(null);
@@ -474,7 +479,7 @@ export const NotificationCenter: React.FC = () => {
             }}
           />
 
-          {/* Header — drag anywhere on the panel dismisses; this is the grab area */}
+          {/* Header, drag anywhere on the panel dismisses; this is the grab area */}
           <div
             className="shrink-0 px-5 pt-11 pb-2"
             data-testid="nc-header"
@@ -725,7 +730,7 @@ export const NotificationCenter: React.FC = () => {
               <IconAction
                 icon={deliverQuietly ? Bell : BellOff}
                 label="Deliver Quietly"
-                detail={deliverQuietly ? 'On — banners suppressed everywhere' : 'Off — notifications arrive normally'}
+                detail={deliverQuietly ? 'On, banners suppressed everywhere' : 'Off, notifications arrive normally'}
                 onClick={() => setDeliverQuietly(!deliverQuietly)}
               />
 
@@ -822,7 +827,7 @@ export const NotificationCenter: React.FC = () => {
                   </div>
                 ) : (
                   <p className="text-[11px] font-semibold text-[#30d158]">
-                    {rsvp === 'accepted' ? 'Accepted — added to your calendar.' : 'Declined — the organiser was notified.'}
+                    {rsvp === 'accepted' ? 'Accepted, added to your calendar.' : 'Declined, the organiser was notified.'}
                   </p>
                 )}
               </div>

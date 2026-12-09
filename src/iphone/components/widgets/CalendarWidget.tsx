@@ -22,7 +22,7 @@ export const CalendarWidget: React.FC<CalendarWidgetProps> = ({ size }) => {
     return (
       <div
         onClick={handleOpenCalendar}
-        className="w-full h-full p-4 flex flex-col justify-between select-none cursor-pointer hover:opacity-95 transition-opacity"
+        className="w-full h-full p-4 flex flex-col justify-between select-none cursor-pointer  transition-opacity"
       >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -62,11 +62,11 @@ export const CalendarWidget: React.FC<CalendarWidgetProps> = ({ size }) => {
     );
   }
 
-  // Small 2x2 — a flat paper calendar: red weekday, big date, empty-day line.
+  // Small 2x2, a flat paper calendar: red weekday, big date, empty-day line.
   return (
     <div
       onClick={handleOpenCalendar}
-      className="w-full h-full p-3.5 flex flex-col justify-between select-none cursor-pointer hover:opacity-95 transition-opacity"
+      className="w-full h-full p-3.5 flex flex-col justify-between select-none cursor-pointer  transition-opacity"
       style={{ background: '#f9f6f2' }}
     >
       <div>

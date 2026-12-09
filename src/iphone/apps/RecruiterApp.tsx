@@ -1,202 +1,352 @@
 import React, { useState } from 'react';
-import { motion } from 'motion/react';
 import {
-  Briefcase,
-  FileText,
-  Boxes,
-  Award,
-  Building2,
-  Mail,
-  ExternalLink,
-  CheckCircle2,
+  AtSign,
+  Check,
   Copy,
   Download,
-  Sparkles,
+  FileText,
+  FolderOpen,
+  Github,
+  Linkedin,
   MapPin,
-  Calendar,
-  Share2
+  Target,
+  History,
+  ArrowUpRight
 } from 'lucide-react';
-import { AppHeader } from '../components/ui/AppHeader';
+import {
+  StudioScreen,
+  StudioTopBar,
+  StudioHeadline,
+  StudioSection,
+  StudioCard,
+  StudioChip,
+  StudioStatStrip,
+  StudioAddButton,
+  StudioRow,
+  StudioButton,
+  StudioIconButton,
+  StudioTab
+} from '../components/studio';
 import { PORTFOLIO_DATA } from '../data/portfolio';
 import { useOSStore } from '../store/useOSStore';
 
+const TABS: StudioTab[] = [
+  { id: 'brief', label: 'Brief', icon: <FileText /> },
+  { id: 'fit', label: 'Fit', icon: <Target /> },
+  { id: 'timeline', label: 'Timeline', icon: <History /> },
+  { id: 'contact', label: 'Contact', icon: <AtSign /> }
+];
+
+/** Short project names, because the 4:5 tile cannot hold a full title. */
+const SHORT_NAME: Record<string, string> = {
+  doculens: 'DocuLens',
+  handwriterag: 'HandwriteRAG',
+  mlopsagent: 'MLOps Agent',
+  iplpredictor: 'IPL Predictor'
+};
+
 export const RecruiterApp: React.FC = () => {
-  const { openApp, openSafari, theme } = useOSStore();
+  const { openApp, openSafari } = useOSStore();
+  const [tab, setTab] = useState('brief');
   const [copied, setCopied] = useState(false);
-  const isDark = theme === 'dark';
 
-  const handleCopySummary = () => {
-    const text = `Candidate: ${PORTFOLIO_DATA.personal.name}
-Target Role: ${PORTFOLIO_DATA.personal.targetRole}
-Location: ${PORTFOLIO_DATA.personal.locationShort}
-Status: ${PORTFOLIO_DATA.personal.status}
-Email: ${PORTFOLIO_DATA.personal.email}
-GitHub: ${PORTFOLIO_DATA.personal.github}
-LinkedIn: ${PORTFOLIO_DATA.personal.linkedin}
-Focus: Production RAG pipelines, MCP Agents, ML ranking, LLM tool calling.`;
+  const { personal, projects, certifications, skillsCategorized, experience, education } = PORTFOLIO_DATA;
+  const featured = projects.filter((project) => project.featured).slice(0, 3);
 
-    navigator.clipboard?.writeText(text);
+  const copyBrief = () => {
+    const brief = [
+      personal.name,
+      personal.targetRole,
+      personal.location,
+      personal.status,
+      personal.email,
+      personal.github,
+      personal.linkedin,
+      personal.positioning
+    ].join('\n');
+    navigator.clipboard?.writeText(brief);
     setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+    window.setTimeout(() => setCopied(false), 2200);
+  };
+
+  const openResume = () => {
+    window.open(`/${personal.resumeFileName}`, '_blank', 'noopener');
   };
 
   return (
-    <div className="flex-1 min-h-0 w-full flex flex-col overflow-y-auto no-scrollbar pb-16">
-      <AppHeader
-        title="Candidate Brief"
-        subtitle="Recruiter Priority"
-        rightAction={
-          <button
-            onClick={handleCopySummary}
-            className="p-1.5 rounded-full hover:bg-white/10 text-blue-400 active:scale-95 transition-all"
-            title="Copy Recruiter Brief"
-          >
-            {copied ? <CheckCircle2 className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
-          </button>
+    <StudioScreen tabs={TABS} activeTab={tab} onTabChange={setTab}>
+      <StudioTopBar
+        actions={
+          <>
+            <StudioIconButton label="Copy candidate brief" onClick={copyBrief}>
+              {copied ? <Check size={17} strokeWidth={2} /> : <Copy size={16} strokeWidth={1.8} />}
+            </StudioIconButton>
+            <StudioIconButton label="Open resume" onClick={openResume}>
+              <Download size={16} strokeWidth={1.8} />
+            </StudioIconButton>
+          </>
         }
       />
 
-      <div className="p-4 space-y-4">
-        {/* Top Executive Summary Card */}
-        <div
-          className={`p-4 rounded-3xl border shadow-xl ${
-            isDark
-              ? 'bg-zinc-900/80 border-white/10 text-white'
-              : 'bg-white border-zinc-200 text-zinc-900'
-          }`}
-        >
-          <div className="flex items-start justify-between">
-            <div>
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-[11px] font-semibold">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                {PORTFOLIO_DATA.personal.statusBadge}
-              </span>
-              <h2 className="text-xl font-bold tracking-tight mt-2">{PORTFOLIO_DATA.personal.name}</h2>
-              <p className="text-xs font-semibold text-blue-400 mt-0.5">
-                {PORTFOLIO_DATA.personal.targetRole}
-              </p>
-            </div>
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-600 flex items-center justify-center font-bold text-white shadow-lg text-lg">
-              AS
-            </div>
-          </div>
+      {tab === 'brief' && (
+        <>
+          <StudioHeadline
+            title="Abinash Swain"
+            caption="AI/ML engineer. Local RAG, LLM applications, FastAPI backends."
+          />
 
-          <div className="mt-3 pt-3 border-t border-white/10 grid grid-cols-1 gap-1.5 text-xs text-zinc-400">
-            <div className="flex items-center gap-2">
-              <MapPin className="w-3.5 h-3.5 text-rose-400 shrink-0" />
-              <span className="text-zinc-300">{PORTFOLIO_DATA.personal.locationShort}</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Briefcase className="w-3.5 h-3.5 text-blue-400 shrink-0" />
-              <span className="text-emerald-400 font-medium">{PORTFOLIO_DATA.personal.status}</span>
-            </div>
-          </div>
-        </div>
+          <StudioStatStrip
+            stats={[
+              { value: personal.cgpa.split(' ')[0], label: 'CGPA' },
+              { value: String(projects.length), label: 'Projects' },
+              { value: String(certifications.length), label: 'Credentials' }
+            ]}
+          />
 
-        {/* Positioning Statement */}
-        <div
-          className={`p-4 rounded-3xl border shadow-md ${
-            isDark ? 'bg-zinc-900/50 border-white/10' : 'bg-white border-zinc-200'
-          }`}
-        >
-          <h3 className="text-xs font-bold uppercase tracking-wider text-blue-400 mb-1.5">
-            Positioning & Focus
-          </h3>
-          <p className="text-xs leading-relaxed text-zinc-300">
-            {PORTFOLIO_DATA.personal.positioning}
-          </p>
-        </div>
-
-        {/* Primary Areas of Competency */}
-        <div
-          className={`p-4 rounded-3xl border shadow-md ${
-            isDark ? 'bg-zinc-900/50 border-white/10' : 'bg-white border-zinc-200'
-          }`}
-        >
-          <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2.5">
-            Core Target Capabilities
-          </h3>
-          <div className="grid grid-cols-2 gap-2">
-            {PORTFOLIO_DATA.personal.primaryAreas.map((area, idx) => (
-              <div
-                key={idx}
-                className="p-2 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2 text-[11px] font-medium text-zinc-200"
-              >
-                <div className="w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0" />
-                <span className="truncate">{area}</span>
+          <StudioCard>
+            <div className="flex flex-col gap-3">
+              <div className="flex items-center gap-2">
+                <StudioChip active>Open to full-time</StudioChip>
+                <span className="st-caption">{personal.locationShort.split(',')[0]}</span>
               </div>
-            ))}
-          </div>
-        </div>
+              <p className="st-body">{personal.positioning}</p>
+            </div>
+          </StudioCard>
 
-        {/* Quick Recruiter Navigation Actions */}
-        <div className="space-y-2">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400 px-1">
-            Quick Recruiter Actions
-          </h3>
+          <StudioSection title="Focus">
+            <div className="flex flex-wrap gap-1.5">
+              {personal.primaryAreas.map((area) => (
+                <StudioChip key={area}>{area}</StudioChip>
+              ))}
+            </div>
+          </StudioSection>
 
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              onClick={() => openApp('resume')}
-              className="p-3 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 flex items-center gap-2 text-xs font-semibold transition-all active:scale-98"
-            >
-              <FileText className="w-4 h-4" />
-              <span>View Resume</span>
-            </button>
-
-            <button
+          <StudioSection
+            title="Selected work"
+            action={{ label: 'Open Projects', onClick: () => openApp('projects') }}
+          >
+            <div className="grid grid-cols-3 gap-2.5">
+              {featured.map((project) => (
+                <button
+                  key={project.id}
+                  type="button"
+                  onClick={() => openApp('projects')}
+                  className="flex flex-col items-center gap-1.5"
+                >
+                  <div className="st-thumb w-full" style={{ aspectRatio: '4 / 5', borderRadius: 18 }}>
+                    {project.image ? (
+                      <img
+                        src={project.image}
+                        alt=""
+                        className="absolute inset-0 h-full w-full object-cover"
+                        loading="lazy"
+                      />
+                    ) : null}
+                    <span
+                      className="st-pill absolute"
+                      style={{
+                        left: 6,
+                        right: 6,
+                        bottom: 6,
+                        justifyContent: 'center',
+                        background: '#ffffff',
+                        color: '#111113'
+                      }}
+                    >
+                      {SHORT_NAME[project.id] ?? project.title.split(' ')[0]}
+                    </span>
+                  </div>
+                  <span className="st-caption" style={{ fontSize: 11 }}>
+                    {project.category.split(' ')[0]}
+                  </span>
+                </button>
+              ))}
+            </div>
+            <StudioAddButton
+              label="Review the full project list"
+              icon={<FolderOpen size={16} strokeWidth={1.8} />}
               onClick={() => openApp('projects')}
-              className="p-3 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 flex items-center gap-2 text-xs font-semibold transition-all active:scale-98"
-            >
-              <Boxes className="w-4 h-4" />
-              <span>View Projects</span>
-            </button>
+            />
+          </StudioSection>
 
-            <button
-              onClick={() => openApp('experience')}
-              className="p-3 rounded-2xl bg-blue-500/15 hover:bg-blue-500/25 border border-blue-500/30 text-blue-300 flex items-center gap-2 text-xs font-semibold transition-all active:scale-98"
-            >
-              <Building2 className="w-4 h-4" />
-              <span>Experience</span>
-            </button>
+          <StudioSection title="Next step">
+            <div className="flex flex-col gap-2">
+              <StudioButton variant="solid" full icon={<AtSign size={17} strokeWidth={1.9} />} onClick={() => setTab('contact')}>
+                Contact Abinash
+              </StudioButton>
+              <StudioButton full icon={<FileText size={17} strokeWidth={1.8} />} onClick={openResume}>
+                Download resume (PDF)
+              </StudioButton>
+            </div>
+          </StudioSection>
+        </>
+      )}
 
-            <button
-              onClick={() => openApp('certifications')}
-              className="p-3 rounded-2xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/30 text-purple-300 flex items-center gap-2 text-xs font-semibold transition-all active:scale-98"
-            >
-              <Award className="w-4 h-4" />
-              <span>Certifications</span>
-            </button>
+      {tab === 'fit' && (
+        <>
+          <StudioHeadline
+            title="Fit for the role"
+            caption="What is built, measured, and shipped. Each row points at the evidence."
+          />
 
-            <button
-              onClick={() => openApp('contact')}
-              className="col-span-2 p-3 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white flex items-center justify-center gap-2 text-xs font-bold shadow-lg transition-all active:scale-98"
+          <StudioFrontMatter />
+
+          <StudioSection title="Stack depth">
+            <StudioCard padded={false}>
+              {skillsCategorized.slice(0, 4).map((group) => (
+                <div key={group.category} className="st-row" style={{ alignItems: 'flex-start', flexWrap: 'wrap', gap: 8 }}>
+                  <span className="st-row__body" style={{ flexBasis: '100%' }}>
+                    <span className="st-row__title">{group.category}</span>
+                  </span>
+                  <div className="flex flex-wrap gap-1.5" style={{ flexBasis: '100%' }}>
+                    {group.skills
+                      .filter((skill) => skill.highlight)
+                      .slice(0, 6)
+                      .map((skill) => (
+                        <StudioChip key={skill.name}>{skill.name}</StudioChip>
+                      ))}
+                  </div>
+                </div>
+              ))}
+            </StudioCard>
+          </StudioSection>
+
+          <StudioSection title="Credentials that back it" action={{ label: 'All', onClick: () => openApp('certifications') }}>
+            <StudioCard padded={false}>
+              {certifications.slice(0, 3).map((cert) => (
+                <StudioRow
+                  key={cert.id}
+                  title={cert.title}
+                  caption={`${cert.issuer} · ${cert.date}`}
+                  chevron
+                  onClick={() => openApp('certifications')}
+                />
+              ))}
+            </StudioCard>
+          </StudioSection>
+        </>
+      )}
+
+      {tab === 'timeline' && (
+        <>
+          <StudioHeadline title="Timeline" caption="Roles, study, and what was certified along the way." />
+
+          <StudioSection title="Experience">
+            <StudioCard padded={false}>
+              {experience.map((role) => (
+                <StudioRow
+                  key={role.id}
+                  title={role.role}
+                  caption={`${role.company} · ${role.period}`}
+                  chevron
+                  onClick={() => openApp('experience')}
+                />
+              ))}
+            </StudioCard>
+          </StudioSection>
+
+          <StudioSection title="Education">
+            <StudioCard padded={false}>
+              {education.map((entry) => (
+                <StudioRow
+                  key={entry.id}
+                  title={entry.degree}
+                  caption={`${entry.institution} · ${entry.period}`}
+                  chevron
+                  onClick={() => openApp('education')}
+                />
+              ))}
+            </StudioCard>
+          </StudioSection>
+
+          <StudioSection title="Recent credentials" action={{ label: 'All', onClick: () => openApp('certifications') }}>
+            <StudioCard padded={false}>
+              {certifications.slice(0, 4).map((cert) => (
+                <StudioRow key={cert.id} title={cert.title} caption={cert.issuer} />
+              ))}
+            </StudioCard>
+          </StudioSection>
+        </>
+      )}
+
+      {tab === 'contact' && (
+        <>
+          <StudioHeadline title="Get in touch" caption="Replies to email within a day. Open to relocation and remote." />
+
+          <StudioCard padded={false}>
+            <a href={`mailto:${personal.email}`} className="st-row st-row--tap" style={{ display: 'flex' }}>
+              <span className="st-row__lead">
+                <AtSign size={17} strokeWidth={1.8} />
+              </span>
+              <span className="st-row__body">
+                <span className="st-row__title">Email</span>
+                <span className="st-row__caption">{personal.email}</span>
+              </span>
+              <ArrowUpRight size={15} strokeWidth={2} className="st-row__chevron" aria-hidden="true" />
+            </a>
+            <a href={`tel:${personal.phone.replace(/\s/g, '')}`} className="st-row st-row--tap" style={{ display: 'flex' }}>
+              <span className="st-row__lead">
+                <MapPin size={17} strokeWidth={1.8} />
+              </span>
+              <span className="st-row__body">
+                <span className="st-row__title">Phone</span>
+                <span className="st-row__caption">{personal.phone}</span>
+              </span>
+              <ArrowUpRight size={15} strokeWidth={2} className="st-row__chevron" aria-hidden="true" />
+            </a>
+            <div className="st-row">
+              <span className="st-row__lead">
+                <MapPin size={17} strokeWidth={1.8} />
+              </span>
+              <span className="st-row__body">
+                <span className="st-row__title">Location</span>
+                <span className="st-row__caption">{personal.location}</span>
+              </span>
+            </div>
+          </StudioCard>
+
+          <div className="flex gap-2">
+            <StudioButton
+              full
+              icon={<Github size={16} strokeWidth={1.8} />}
+              onClick={() => openSafari(personal.github, 'GitHub, abinash123hg')}
             >
-              <Mail className="w-4 h-4" />
-              <span>Contact Abinash Directly</span>
-            </button>
+              GitHub
+            </StudioButton>
+            <StudioButton
+              full
+              icon={<Linkedin size={16} strokeWidth={1.8} />}
+              onClick={() => openSafari(personal.linkedin, 'LinkedIn, Abinash Swain')}
+            >
+              LinkedIn
+            </StudioButton>
           </div>
-        </div>
 
-        {/* External Links */}
-        <div className="pt-2 flex items-center gap-2">
-          <button
-            onClick={() => openSafari(PORTFOLIO_DATA.personal.github, 'GitHub — abinash123hg')}
-            className="flex-1 p-2.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 flex items-center justify-center gap-1.5 text-xs font-medium transition-colors cursor-pointer"
-          >
-            <span>GitHub Profile</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </button>
+          <StudioAddButton
+            label={copied ? 'Brief copied to clipboard' : 'Copy the candidate brief'}
+            icon={copied ? <Check size={16} strokeWidth={2} /> : <Copy size={15} strokeWidth={1.8} />}
+            onClick={copyBrief}
+          />
+        </>
+      )}
+    </StudioScreen>
+  );
+};
 
-          <button
-            onClick={() => openSafari(PORTFOLIO_DATA.personal.linkedin, 'LinkedIn — Abinash Swain')}
-            className="flex-1 p-2.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-blue-400 flex items-center justify-center gap-1.5 text-xs font-medium transition-colors cursor-pointer"
-          >
-            <span>LinkedIn Profile</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </button>
-        </div>
-      </div>
-    </div>
+/** Three capability rows with the number that proves each one. */
+const StudioFrontMatter: React.FC = () => {
+  const rows = [
+    { title: 'Local RAG that cites pages', caption: '83.3% answer accuracy, 91.7% citation accuracy on a 50-question benchmark' },
+    { title: 'OCR for scans and handwriting', caption: 'CER 0.017 on synthetic pages, TrOCR with Tesseract fallback' },
+    { title: 'Services that run offline', caption: 'FastAPI backends over Ollama, no cloud API key at runtime' }
+  ];
+  return (
+    <StudioSection title="Where the evidence is">
+      <StudioCard padded={false}>
+        {rows.map((row) => (
+          <StudioRow key={row.title} title={row.title} caption={row.caption} />
+        ))}
+      </StudioCard>
+    </StudioSection>
   );
 };

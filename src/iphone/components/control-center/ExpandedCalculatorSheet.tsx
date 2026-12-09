@@ -110,7 +110,7 @@ export const ExpandedCalculatorSheet: React.FC<Props> = ({ onClose }) => {
         </div>
         <button
           onClick={onClose}
-          className="w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-zinc-300"
+          className="w-6 h-6 rounded-full bg-white/10  flex items-center justify-center text-zinc-300"
         >
           <X className="w-3.5 h-3.5" />
         </button>
@@ -124,69 +124,69 @@ export const ExpandedCalculatorSheet: React.FC<Props> = ({ onClose }) => {
       {/* Button Grid */}
       <div className="grid grid-cols-4 gap-2">
         {/* Row 1 */}
-        <button onClick={clearAll} className="h-11 rounded-full bg-zinc-700/80 hover:bg-zinc-600 text-white font-semibold text-xs active:scale-95 transition-all">
+        <button onClick={clearAll} className="h-11 rounded-full bg-zinc-700/80  text-white font-semibold text-xs active:scale-95 transition-all">
           AC
         </button>
-        <button onClick={toggleSign} className="h-11 rounded-full bg-zinc-700/80 hover:bg-zinc-600 text-white font-semibold text-xs active:scale-95 transition-all">
+        <button onClick={toggleSign} className="h-11 rounded-full bg-zinc-700/80  text-white font-semibold text-xs active:scale-95 transition-all">
           ±
         </button>
-        <button onClick={handlePercent} className="h-11 rounded-full bg-zinc-700/80 hover:bg-zinc-600 text-white font-semibold text-xs active:scale-95 transition-all">
+        <button onClick={handlePercent} className="h-11 rounded-full bg-zinc-700/80  text-white font-semibold text-xs active:scale-95 transition-all">
           %
         </button>
-        <button onClick={() => handleOp('÷')} className={`h-11 rounded-full font-bold text-sm active:scale-95 transition-all ${operator === '÷' ? 'bg-white text-amber-500' : 'bg-amber-500 hover:bg-amber-400 text-white'}`}>
+        <button onClick={() => handleOp('÷')} className={`h-11 rounded-full font-bold text-sm active:scale-95 transition-all ${operator === '÷' ? 'bg-white text-amber-500' : 'bg-amber-500  text-white'}`}>
           ÷
         </button>
 
         {/* Row 2 */}
-        <button onClick={() => handleDigit('7')} className="h-11 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm active:scale-95 transition-all">
+        <button onClick={() => handleDigit('7')} className="h-11 rounded-full bg-zinc-800  text-white font-semibold text-sm active:scale-95 transition-all">
           7
         </button>
-        <button onClick={() => handleDigit('8')} className="h-11 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm active:scale-95 transition-all">
+        <button onClick={() => handleDigit('8')} className="h-11 rounded-full bg-zinc-800  text-white font-semibold text-sm active:scale-95 transition-all">
           8
         </button>
-        <button onClick={() => handleDigit('9')} className="h-11 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm active:scale-95 transition-all">
+        <button onClick={() => handleDigit('9')} className="h-11 rounded-full bg-zinc-800  text-white font-semibold text-sm active:scale-95 transition-all">
           9
         </button>
-        <button onClick={() => handleOp('×')} className={`h-11 rounded-full font-bold text-sm active:scale-95 transition-all ${operator === '×' ? 'bg-white text-amber-500' : 'bg-amber-500 hover:bg-amber-400 text-white'}`}>
+        <button onClick={() => handleOp('×')} className={`h-11 rounded-full font-bold text-sm active:scale-95 transition-all ${operator === '×' ? 'bg-white text-amber-500' : 'bg-amber-500  text-white'}`}>
           ×
         </button>
 
         {/* Row 3 */}
-        <button onClick={() => handleDigit('4')} className="h-11 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm active:scale-95 transition-all">
+        <button onClick={() => handleDigit('4')} className="h-11 rounded-full bg-zinc-800  text-white font-semibold text-sm active:scale-95 transition-all">
           4
         </button>
-        <button onClick={() => handleDigit('5')} className="h-11 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm active:scale-95 transition-all">
+        <button onClick={() => handleDigit('5')} className="h-11 rounded-full bg-zinc-800  text-white font-semibold text-sm active:scale-95 transition-all">
           5
         </button>
-        <button onClick={() => handleDigit('6')} className="h-11 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm active:scale-95 transition-all">
+        <button onClick={() => handleDigit('6')} className="h-11 rounded-full bg-zinc-800  text-white font-semibold text-sm active:scale-95 transition-all">
           6
         </button>
-        <button onClick={() => handleOp('−')} className={`h-11 rounded-full font-bold text-sm active:scale-95 transition-all ${operator === '−' ? 'bg-white text-amber-500' : 'bg-amber-500 hover:bg-amber-400 text-white'}`}>
+        <button onClick={() => handleOp('−')} className={`h-11 rounded-full font-bold text-sm active:scale-95 transition-all ${operator === '−' ? 'bg-white text-amber-500' : 'bg-amber-500  text-white'}`}>
           −
         </button>
 
         {/* Row 4 */}
-        <button onClick={() => handleDigit('1')} className="h-11 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm active:scale-95 transition-all">
+        <button onClick={() => handleDigit('1')} className="h-11 rounded-full bg-zinc-800  text-white font-semibold text-sm active:scale-95 transition-all">
           1
         </button>
-        <button onClick={() => handleDigit('2')} className="h-11 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm active:scale-95 transition-all">
+        <button onClick={() => handleDigit('2')} className="h-11 rounded-full bg-zinc-800  text-white font-semibold text-sm active:scale-95 transition-all">
           2
         </button>
-        <button onClick={() => handleDigit('3')} className="h-11 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm active:scale-95 transition-all">
+        <button onClick={() => handleDigit('3')} className="h-11 rounded-full bg-zinc-800  text-white font-semibold text-sm active:scale-95 transition-all">
           3
         </button>
-        <button onClick={() => handleOp('+')} className={`h-11 rounded-full font-bold text-sm active:scale-95 transition-all ${operator === '+' ? 'bg-white text-amber-500' : 'bg-amber-500 hover:bg-amber-400 text-white'}`}>
+        <button onClick={() => handleOp('+')} className={`h-11 rounded-full font-bold text-sm active:scale-95 transition-all ${operator === '+' ? 'bg-white text-amber-500' : 'bg-amber-500  text-white'}`}>
           +
         </button>
 
         {/* Row 5 */}
-        <button onClick={() => handleDigit('0')} className="h-11 col-span-2 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm pl-5 text-left active:scale-95 transition-all">
+        <button onClick={() => handleDigit('0')} className="h-11 col-span-2 rounded-full bg-zinc-800  text-white font-semibold text-sm pl-5 text-left active:scale-95 transition-all">
           0
         </button>
-        <button onClick={handleDecimal} className="h-11 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm active:scale-95 transition-all">
+        <button onClick={handleDecimal} className="h-11 rounded-full bg-zinc-800  text-white font-semibold text-sm active:scale-95 transition-all">
           .
         </button>
-        <button onClick={calculate} className="h-11 rounded-full bg-amber-500 hover:bg-amber-400 text-white font-bold text-sm active:scale-95 transition-all">
+        <button onClick={calculate} className="h-11 rounded-full bg-amber-500  text-white font-bold text-sm active:scale-95 transition-all">
           =
         </button>
       </div>

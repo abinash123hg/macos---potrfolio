@@ -108,7 +108,7 @@ export const IPadFrame: React.FC<IPadFrameProps> = ({ children }) => {
         {/* Physical Sleep Button */}
         <div
           onClick={() => toggleLock()}
-          className="hidden sm:block absolute -top-[5px] right-24 w-12 h-[3px] bg-zinc-600 rounded-t-sm cursor-pointer hover:bg-zinc-500"
+          className="hidden sm:block absolute -top-[5px] right-24 w-12 h-[3px] bg-zinc-600 rounded-t-sm cursor-pointer "
           title="Top Button (Sleep/Wake)"
         />
 

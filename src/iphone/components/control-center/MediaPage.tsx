@@ -85,7 +85,7 @@ export const MediaPage: React.FC<Props> = ({ onOpenVolumeSheet }) => {
             className="w-full h-2 rounded-full bg-zinc-800/90 border border-white/10 cursor-pointer overflow-hidden relative group"
           >
             <div
-              className="h-full bg-white rounded-full transition-all group-hover:bg-blue-400"
+              className="h-full bg-white rounded-full transition-all "
               style={{ width: `${progressPercent}%` }}
             />
           </div>
@@ -99,14 +99,14 @@ export const MediaPage: React.FC<Props> = ({ onOpenVolumeSheet }) => {
         <div className="flex items-center justify-center gap-7">
           <button
             onClick={prevMediaTrack}
-            className="p-3 text-zinc-300 hover:text-white transition-colors active:scale-90"
+            className="p-3 text-zinc-300  transition-colors active:scale-90"
           >
             <SkipBack className="w-6 h-6 fill-current" />
           </button>
 
           <button
             onClick={toggleMediaPlay}
-            className="w-16 h-16 rounded-full bg-white text-zinc-950 flex items-center justify-center shadow-xl hover:scale-105 active:scale-95 transition-all"
+            className="w-16 h-16 rounded-full bg-white text-zinc-950 flex items-center justify-center shadow-xl  active:scale-95 transition-all"
           >
             {isPlayingMedia ? (
               <Pause className="w-7 h-7 fill-current" />
@@ -117,7 +117,7 @@ export const MediaPage: React.FC<Props> = ({ onOpenVolumeSheet }) => {
 
           <button
             onClick={nextMediaTrack}
-            className="p-3 text-zinc-300 hover:text-white transition-colors active:scale-90"
+            className="p-3 text-zinc-300  transition-colors active:scale-90"
           >
             <SkipForward className="w-6 h-6 fill-current" />
           </button>

@@ -50,7 +50,7 @@ export const ExpandedVolumeSheet: React.FC<Props> = ({ onClose }) => {
         </div>
         <button
           onClick={onClose}
-          className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-zinc-300 active:scale-95 transition-all"
+          className="w-7 h-7 rounded-full bg-white/10  flex items-center justify-center text-zinc-300 active:scale-95 transition-all"
         >
           <X className="w-4 h-4" />
         </button>
@@ -108,7 +108,7 @@ export const ExpandedVolumeSheet: React.FC<Props> = ({ onClose }) => {
               className={`p-2.5 rounded-2xl border flex items-center justify-between cursor-pointer transition-all ${
                 isSelected
                   ? 'bg-blue-600/30 border-blue-500/50 text-white'
-                  : 'bg-white/5 border-white/5 hover:bg-white/10 text-zinc-300'
+                  : 'bg-white/5 border-white/5  text-zinc-300'
               }`}
             >
               <div className="flex items-center gap-3">

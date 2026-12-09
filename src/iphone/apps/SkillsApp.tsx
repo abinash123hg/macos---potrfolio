@@ -58,7 +58,7 @@ export const SkillsApp: React.FC = () => {
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className={`p-0.5 transition-colors cursor-pointer ${isDark ? 'text-zinc-400 hover:text-zinc-200' : 'text-zinc-500 hover:text-zinc-800'}`}
+              className={`p-0.5 transition-colors cursor-pointer ${isDark ? 'text-zinc-400 ' : 'text-zinc-500 '}`}
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -72,7 +72,7 @@ export const SkillsApp: React.FC = () => {
           className={`px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 transition-all ${
             activeCategory === 'all'
               ? 'bg-purple-600 text-white shadow-md'
-              : isDark ? 'bg-zinc-800 text-zinc-400 hover:text-white' : 'bg-zinc-200 text-zinc-700'
+              : isDark ? 'bg-zinc-800 text-zinc-400 ' : 'bg-zinc-200 text-zinc-700'
           }`}
         >
           All Domains
@@ -84,7 +84,7 @@ export const SkillsApp: React.FC = () => {
             className={`px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 transition-all ${
               activeCategory === cat.category
                 ? 'bg-purple-600 text-white shadow-md'
-                : isDark ? 'bg-zinc-800 text-zinc-400 hover:text-white' : 'bg-zinc-200 text-zinc-700'
+                : isDark ? 'bg-zinc-800 text-zinc-400 ' : 'bg-zinc-200 text-zinc-700'
             }`}
           >
             {cat.category}
@@ -118,8 +118,8 @@ export const SkillsApp: React.FC = () => {
                   key={skill.name}
                   className={`p-2.5 rounded-2xl border flex items-center justify-between transition-colors ${
                     isDark
-                      ? 'bg-white/5 border-white/5 hover:bg-white/10'
-                      : 'bg-zinc-50 border-zinc-200/80 hover:bg-zinc-100'
+                      ? 'bg-white/5 border-white/5 '
+                      : 'bg-zinc-50 border-zinc-200/80 '
                   }`}
                 >
                   <div className="flex items-center gap-2 min-w-0">

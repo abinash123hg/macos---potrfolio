@@ -12,7 +12,8 @@ export const APPS_REGISTRY: AppDefinition[] = [
     iconName: 'Briefcase',
     gradient: 'from-sky-400 to-blue-600',
     category: 'professional',
-    badge: 'Hire',
+    // Badges are numbers on iOS. A red pill reading "Hire" is a dead giveaway.
+    badge: 1,
     dock: true
   },
   {
@@ -41,7 +42,7 @@ export const APPS_REGISTRY: AppDefinition[] = [
     iconName: 'MessageSquareText',
     gradient: 'from-violet-400 to-purple-600',
     category: 'professional',
-    badge: 'AI',
+    badge: 2,
     dock: true
   },
   {

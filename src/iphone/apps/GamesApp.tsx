@@ -157,7 +157,7 @@ export const GamesApp: React.FC = () => {
         <div className="text-center">
           <button
             onClick={jump}
-            className="w-full py-3 rounded-2xl bg-blue-600/30 hover:bg-blue-600/40 border border-blue-500/30 font-bold text-xs text-blue-300"
+            className="w-full py-3 rounded-2xl bg-blue-600/30  border border-blue-500/30 font-bold text-xs text-blue-300"
           >
             Tap Here or Game Stage to Jump
           </button>

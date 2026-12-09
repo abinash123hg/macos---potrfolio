@@ -11,8 +11,8 @@ const CARD_WIDTH = 210;
 
 /**
  * A real snapshot: the live window's DOM is cloned (not remounted), so the card
- * shows exactly what the app is displaying — its own text, images and scroll
- * position — without a second copy of its state, timers or media running.
+ * shows exactly what the app is displaying, its own text, images and scroll
+ * position, without a second copy of its state, timers or media running.
  */
 const buildSnapshot = (appId: AppId, live: HTMLElement, slot: HTMLElement): boolean => {
   const rect = live.getBoundingClientRect();
@@ -59,31 +59,21 @@ const CardPreview: React.FC<{ appId: AppId }> = ({ appId }) => {
   const app = APPS_REGISTRY.find((item) => item.id === appId);
   if (!app) return null;
 
+  /*
+    No skeleton bars, no gradient wash and no blurred glow orb. A fake loading
+    state inside an app card is a tell on its own, and iOS has no such thing.
+    When there is no live snapshot the card shows the app's own mark on the
+    standard dark surface, which is honest and reads as native.
+  */
   return (
-    <div className="relative flex-1 min-h-0 overflow-hidden">
-      <div className={`absolute inset-0 bg-gradient-to-br ${app.gradient} opacity-90`} />
-      <div className="absolute inset-0 bg-black/25" />
+    <div className="relative flex flex-1 min-h-0 flex-col items-center justify-center gap-3 overflow-hidden bg-[#1c1c1e]">
       <div
-        className="absolute -right-16 -top-10 w-56 h-56 rounded-full blur-3xl opacity-40"
-        style={{ background: 'radial-gradient(circle, rgba(255,255,255,0.85), transparent 60%)' }}
-      />
-      <div className="relative h-full flex flex-col p-4 text-white">
-        <div className="flex items-center gap-2">
-          <div className="w-6 h-6 rounded-[7px] bg-white/20 backdrop-blur-md flex items-center justify-center">
-            <AppIconGlyph name={app.iconName} className="w-3.5 h-3.5 text-white" />
-          </div>
-          <span className="text-[11px] font-semibold tracking-wide text-white/85">{app.name}</span>
-        </div>
-        <div className="mt-auto space-y-2">
-          <div className="h-2.5 w-3/4 rounded-full bg-white/35" />
-          <div className="h-2.5 w-1/2 rounded-full bg-white/22" />
-          <div className="mt-4 grid grid-cols-2 gap-2">
-            <div className="h-14 rounded-xl bg-white/14 border border-white/15" />
-            <div className="h-14 rounded-xl bg-white/10 border border-white/12" />
-          </div>
-          <div className="h-2 w-2/3 rounded-full bg-white/20" />
-        </div>
+        className="flex h-[46px] w-[46px] items-center justify-center rounded-[12px] text-white"
+        style={{ background: 'rgba(120, 120, 128, 0.32)' }}
+      >
+        <AppIconGlyph name={app.iconName} className="h-6 w-6" />
       </div>
+      <span className="text-[13px] font-semibold text-white/85">{app.name}</span>
     </div>
   );
 };
@@ -244,31 +234,26 @@ export const AppSwitcher: React.FC = () => {
                       }
                       openApp(appId);
                     }}
-                    className={`snap-center shrink-0 relative flex flex-col overflow-hidden cursor-pointer ${
-                      isActive ? 'ring-2 ring-white/55' : 'ring-1 ring-white/15'
-                    }`}
+                    aria-current={isActive ? 'true' : undefined}
+                    /*
+                      Real switcher cards are the screen at 393:852 (0.46) with a
+                      45-48px radius, no outline around the current app and a
+                      much softer shadow. The old 210x512 / 26px cards looked
+                      like Mission Control windows.
+                    */
+                    className="snap-center shrink-0 relative flex flex-col overflow-hidden cursor-pointer"
                     style={{
                       touchAction: 'pan-x',
                       width: CARD_WIDTH,
-                      height: 512,
-                      borderRadius: 26,
-                      background: '#101014',
-                      boxShadow: '0 24px 60px rgba(0,0,0,0.55)'
+                      height: 462,
+                      borderRadius: 46,
+                      background: '#000000',
+                      boxShadow: '0 10px 30px rgba(0,0,0,0.35)'
                     }}
                   >
-                    <div className="flex items-center gap-2 px-4 pt-3.5 pb-3">
-                      <div
-                        className={`w-[26px] h-[26px] rounded-[8px] bg-gradient-to-b ${app.gradient} flex items-center justify-center text-white`}
-                      >
-                        <AppIconGlyph name={app.iconName} className="w-4 h-4" />
-                      </div>
-                      <span className="text-[12px] font-semibold text-white/90 truncate">{app.name}</span>
-                      {isActive && (
-                        <span className="ml-auto text-[9px] font-semibold uppercase tracking-wider text-white/45">
-                          Open
-                        </span>
-                      )}
-                    </div>
+                    {/* No title bar: a real switcher card is the screenshot
+                        alone. The icon + name + "Open" header was what made
+                        these read as Mission Control windows. */}
                     <div className="relative flex-1 min-h-0 overflow-hidden">
                       <div
                         ref={(el) => {
@@ -286,9 +271,6 @@ export const AppSwitcher: React.FC = () => {
           </motion.div>
         )}
 
-        <div className="pointer-events-none text-center text-[11px] text-white/40 mt-1">
-          Swipe up to close · Tap outside for Home
-        </div>
       </motion.div>
       )}
     </AnimatePresence>

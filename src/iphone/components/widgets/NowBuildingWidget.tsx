@@ -18,7 +18,7 @@ export const NowBuildingWidget: React.FC<NowBuildingWidgetProps> = ({ size }) =>
   return (
     <div
       onClick={handleOpenDocuLens}
-      className="w-full h-full p-4 flex flex-col justify-between select-none cursor-pointer hover:opacity-95 transition-opacity"
+      className="w-full h-full p-4 flex flex-col justify-between select-none cursor-pointer  transition-opacity"
     >
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-1.5">
@@ -33,10 +33,10 @@ export const NowBuildingWidget: React.FC<NowBuildingWidgetProps> = ({ size }) =>
       <div className="my-auto">
         <div className="text-sm font-bold text-white flex items-center gap-1.5">
           <span>DocuLens & Handwriting Agent</span>
-          <ArrowRight className="w-3.5 h-3.5 text-zinc-400 group-hover:translate-x-0.5 transition-transform" />
+          <ArrowRight className="w-3.5 h-3.5 text-zinc-400  transition-transform" />
         </div>
         <p className="text-[11px] text-zinc-300 line-clamp-2 mt-0.5">
-          Offline document Q&A over PDFs, scans and handwritten pages — PyMuPDF and Tesseract extraction, nomic-embed-text into FAISS, qwen2.5:3b answering only from retrieved evidence.
+          Offline document Q&A over PDFs, scans and handwritten pages, PyMuPDF and Tesseract extraction, nomic-embed-text into FAISS, qwen2.5:3b answering only from retrieved evidence.
         </p>
 
         <div className="ios-widget-trim flex flex-wrap gap-1 mt-2">

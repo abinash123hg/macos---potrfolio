@@ -56,7 +56,7 @@ export const IPadStatusBar: React.FC<IPadStatusBarProps> = ({
           className={`flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-semibold transition-all cursor-pointer ${
             isStageManager
               ? 'bg-blue-500 text-white shadow-xs'
-              : isDark ? 'bg-white/10 hover:bg-white/20 text-white/70' : 'bg-black/10 hover:bg-black/15 text-zinc-700'
+              : isDark ? 'bg-white/10  text-white/70' : 'bg-black/10  text-zinc-700'
           }`}
           title={isStageManager ? 'Stage Manager Enabled' : 'Enable Stage Manager'}
         >
@@ -73,7 +73,7 @@ export const IPadStatusBar: React.FC<IPadStatusBarProps> = ({
             sound.tap();
             toggleControlCenter();
           }}
-          className="flex items-center gap-1 hover:opacity-80 transition-opacity cursor-pointer"
+          className="flex items-center gap-1  transition-opacity cursor-pointer"
           title="Open Control Center"
         >
           <span className="text-[11px] font-semibold font-mono">{batteryLevel === null ? '94' : batteryLevel}%</span>

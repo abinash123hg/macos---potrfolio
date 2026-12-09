@@ -132,7 +132,7 @@ export const AppContainer: React.FC = () => {
    * Transform that puts the window exactly on top of the icon that was tapped:
    * scaling around the window centre is enough because the target is centred,
    * so translating by the icon-centre offset lands the shrunken window in place.
-   * CSS transform only — no width/height animation.
+   * CSS transform only, no width/height animation.
    */
   const originTransform = React.useMemo(() => {
     if (!appOrigin || typeof document === 'undefined') return null;
@@ -334,8 +334,10 @@ export const AppContainer: React.FC = () => {
             onPointerMove={handleEdgeMove}
             onPointerUp={finishEdge}
             onPointerCancel={finishEdge}
+            /* iOS system backgrounds: #000 in dark, #F2F2F7 in light, not
+               Tailwind zinc-100, which is colder and slightly darker. */
             className={`absolute inset-0 flex flex-col overflow-hidden pt-[var(--ios-statusbar-total,3.4rem)] ${
-              isDark ? 'bg-black' : 'bg-zinc-100'
+              isDark ? 'bg-black' : 'bg-[#f2f2f7]'
             }`}
           >
             <motion.div className="flex-1 min-h-0 flex flex-col" style={{ x: edgeX }}>

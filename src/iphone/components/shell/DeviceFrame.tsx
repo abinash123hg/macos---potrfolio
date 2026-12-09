@@ -23,18 +23,20 @@ interface DeviceFrameProps {
   children: React.ReactNode;
 }
 
-// Natural titanium reads as a brushed horizontal sweep with a soft vertical
-// falloff, not the flat zinc gradient a phone case would have.
+// Natural titanium is a low-contrast warm grey. The old 96° gradient ran
+// through eleven stops between 96 and 226 luminance, which reads as brushed
+// foil; Apple's rail is almost flat, with one highlight where the polished
+// chamfer catches the light and a soft vertical falloff down the rail.
 const TITANIUM_BAND = [
-  'linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 22%, rgba(0,0,0,0.28) 100%)',
-  'linear-gradient(96deg, rgba(226,222,216,0.95) 0%, rgba(150,146,140,1) 9%, rgba(196,192,186,1) 20%, rgba(112,109,105,1) 34%, rgba(178,174,168,1) 48%, rgba(96,93,89,1) 62%, rgba(168,164,158,1) 78%, rgba(120,117,113,1) 90%, rgba(214,210,204,0.96) 100%)'
+  'linear-gradient(180deg, rgba(255,255,255,0.32) 0%, rgba(255,255,255,0.05) 3%, rgba(0,0,0,0.20) 100%)',
+  'linear-gradient(90deg, #6d6963 0%, #8f8b84 7%, #9a968f 50%, #8f8b84 93%, #6d6963 100%)'
 ].join(', ');
 
 const TITANIUM_BUTTON =
-  'linear-gradient(180deg, rgba(232,228,222,0.95) 0%, rgba(158,154,148,1) 45%, rgba(104,101,97,1) 100%)';
+  'linear-gradient(180deg, #a5a19a 0%, #8b8781 50%, #6f6b65 100%)';
 
 const SIDE_BUTTON_SHADOW =
-  'inset 0 1px 0 rgba(255,255,255,0.45), inset 0 -1px 0 rgba(0,0,0,0.35), 2px 2px 5px rgba(0,0,0,0.55)';
+  'inset 0 1px 0 rgba(255,255,255,0.35), inset 0 -1px 0 rgba(0,0,0,0.30), 1px 1px 3px rgba(0,0,0,0.45)';
 
 type SideHud = 'volume' | 'silent' | null;
 
@@ -155,7 +157,7 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = ({ children }) => {
 
       {/* The torch lives on the back of the device, so a browser cannot light
           the room. What it can do is spill that light onto the desk behind the
-          phone — the layer sits under the frame, so the glow only reads around
+          phone, the layer sits under the frame, so the glow only reads around
           the hardware, exactly where a real torch would bleed. */}
       {flashlight && (
         <div
@@ -173,18 +175,25 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = ({ children }) => {
           wrapper, because the band clips its own overflow and a button that
           protrudes past it would simply disappear. */}
       <div className="iphone-frame relative w-full max-w-[430px] h-[100dvh] min-h-0 sm:h-[860px] sm:max-h-[96dvh]">
+        {/*
+          Real iPhone 15 Pro proportions at a 430px frame: display corner radius
+          ≈53px, a ~6px black bezel, a ~3px metal rail. The previous build ran a
+          42px display radius behind a 9px bezel, which read as a 2015 handset
+          and left a visible black wedge in each corner where the clip and the
+          silhouette disagreed.
+        */}
         <div
-          className="relative w-full h-full flex flex-col overflow-hidden p-0 sm:p-[3px] sm:rounded-[54px]"
+          className="relative w-full h-full flex flex-col overflow-hidden p-0 sm:p-[3px] sm:rounded-[62px]"
           style={{
             background: TITANIUM_BAND,
             boxShadow:
-              '0 25px 60px -15px rgba(0,0,0,0.9), inset 0 0 0 1px rgba(255,255,255,0.22), inset 0 0 0 2px rgba(0,0,0,0.28)'
+              '0 2px 6px rgba(0,0,0,0.55), 0 18px 44px -18px rgba(0,0,0,0.85), inset 0 0 0 1px rgba(255,255,255,0.20), inset 0 0 0 2px rgba(0,0,0,0.30)'
           }}
         >
-          <div className="relative flex-1 min-h-0 w-full flex flex-col bg-black sm:rounded-[51px] sm:p-[9px]">
+          <div className="relative flex-1 min-h-0 w-full flex flex-col bg-black sm:rounded-[59px] sm:p-[6px]">
             <div
               ref={viewportRef}
-              className="ios-device-viewport relative flex-1 min-h-0 w-full sm:rounded-[42px] overflow-hidden flex flex-col bg-black text-white"
+              className="ios-device-viewport relative flex-1 min-h-0 w-full sm:rounded-[53px] overflow-hidden flex flex-col bg-black text-white"
               style={{ touchAction: 'pan-y' }}
             >
               {/* Wallpaper sits on its own layer so home-screen paging can slide it
@@ -203,7 +212,7 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = ({ children }) => {
                 />
               </div>
 
-              {/* Home / app content — below status bar. The Home Screen stays
+              {/* Home / app content, below status bar. The Home Screen stays
                   mounted under the app windows: they cache against it, so tearing
                   it down on every close would also throw away the cached windows. */}
               <div className="relative z-10 flex-1 min-h-0 w-full overflow-hidden flex flex-col">
@@ -217,7 +226,9 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = ({ children }) => {
               {/* The island lives outside the status bar's stacking context: the
                   Notification/Control Center drag hotspots (z 124/125) sit over the
                   entire top strip, so a nested island would never receive taps. */}
-              <div className="absolute inset-x-0 top-[5px] z-[126] flex justify-center pointer-events-none">
+              {/* 11px from the top edge, matching a 15 Pro, at 5px the island
+                  hugged the bezel and the status strip read as detached. */}
+              <div className="absolute inset-x-0 top-[11px] z-[126] flex justify-center pointer-events-none">
                 <div className="pointer-events-auto">
                   <DynamicIsland />
                 </div>
@@ -254,7 +265,7 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = ({ children }) => {
                       WebkitBackdropFilter: 'blur(14px) saturate(160%)'
                     }}
                   >
-                    {/* ScaleY on a composited layer — never animate height. */}
+                    {/* ScaleY on a composited layer, never animate height. */}
                     <div
                       className="absolute inset-0 origin-bottom rounded-full bg-white"
                       style={{
@@ -317,7 +328,7 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = ({ children }) => {
           type="button"
           onClick={() => toggleLock()}
           data-testid="side-button"
-          aria-label={isLocked ? 'Side button — wake the phone' : 'Side button — lock the phone'}
+          aria-label={isLocked ? 'Side button, wake the phone' : 'Side button, lock the phone'}
           title="Side Button (Lock / Power)"
           className="hidden sm:block absolute -right-[4px] top-[214px] w-[4px] h-[86px] rounded-r-md cursor-pointer transition-[filter] duration-100 active:brightness-70 focus:outline-none focus-visible:brightness-150"
           style={{ background: TITANIUM_BUTTON, boxShadow: SIDE_BUTTON_SHADOW }}
@@ -327,7 +338,7 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = ({ children }) => {
           onClick={pressActionButton}
           data-testid="action-button"
           aria-pressed={silentMode}
-          aria-label={`Action button — ${silentMode ? 'turn silent mode off' : 'turn silent mode on'}`}
+          aria-label={`Action button, ${silentMode ? 'turn silent mode off' : 'turn silent mode on'}`}
           title="Action Button (Silent Mode)"
           className="hidden sm:block absolute -left-[4px] top-[132px] w-[4px] h-[32px] rounded-l-md cursor-pointer transition-[filter] duration-100 active:brightness-70 focus:outline-none focus-visible:brightness-150"
           style={{ background: TITANIUM_BUTTON, boxShadow: SIDE_BUTTON_SHADOW }}

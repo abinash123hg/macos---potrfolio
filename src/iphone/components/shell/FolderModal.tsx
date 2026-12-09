@@ -46,7 +46,7 @@ export const FolderModal: React.FC = () => {
           {/* Close button in top right */}
           <button
             onClick={() => setActiveFolderId(null)}
-            className="absolute top-4 right-4 w-7 h-7 rounded-full bg-white/10 text-white/70 flex items-center justify-center hover:bg-white/20 transition-colors"
+            className="absolute top-4 right-4 w-7 h-7 rounded-full bg-white/10 text-white/70 flex items-center justify-center  transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -71,7 +71,7 @@ export const FolderModal: React.FC = () => {
                   className="flex flex-col items-center gap-1.5 cursor-pointer group"
                 >
                   <div
-                    className={`w-[56px] h-[56px] rounded-[16px] bg-gradient-to-tr ${app.gradient} flex items-center justify-center text-white shadow-lg group-hover:scale-105 transition-transform border border-white/20`}
+                    className={`w-[56px] h-[56px] rounded-[16px] bg-gradient-to-tr ${app.gradient} flex items-center justify-center text-white shadow-lg  transition-transform border border-white/20`}
                   >
                     <AppIconGlyph name={app.iconName} className="w-7 h-7 text-white drop-shadow-sm" />
                   </div>

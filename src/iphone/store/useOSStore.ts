@@ -207,7 +207,7 @@ const getStoredWallpaperId = (key: string, fallback: string): string => {
 };
 
 // Settings a real iPhone keeps across a reboot. Flashlight is deliberately
-// absent — iOS never restores the torch, and a persisted glow would light the
+// absent, iOS never restores the torch, and a persisted glow would light the
 // shell up again on every reload.
 const PERSISTED_OS_KEYS = [
   'brightness',
@@ -358,7 +358,7 @@ const BASE_STATE: OSState = {
   islandActivity: null,
   isNotificationCenterOpen: false,
   safariUrl: 'https://github.com/abinash123hg',
-  safariTitle: 'GitHub — abinash123hg',
+  safariTitle: 'GitHub, abinash123hg',
   safariPreviousApp: null
 };
 
@@ -407,7 +407,7 @@ if ((import.meta as { env?: { DEV?: boolean } }).env?.DEV && typeof window !== '
 
 // The root of every app icon is tagged with data-app-id. Remembering its rect
 // on pointerdown lets openApp zoom the window out of the actual squircle the
-// finger touched — grid, dock, App Library and search results all share it.
+// finger touched, grid, dock, App Library and search results all share it.
 let lastIconOrigin: OSState['appOrigin'] = null;
 if (typeof window !== 'undefined') {
   window.addEventListener(
@@ -1108,7 +1108,7 @@ export const useOSStore = () => {
       const mutedUntil = currentState.notificationMuted[notif.appId] || 0;
       const muted = mutedUntil > Date.now();
       // Focus, a per-app mute or quiet delivery silences the banner exactly the
-      // way iOS does — the notification itself still lands in the list.
+      // way iOS does, the notification itself still lands in the list.
       const quiet = muted || currentState.deliverQuietly || currentState.focusMode;
       if (!quiet) sound.notificationPing();
       setOSState((prev) => ({

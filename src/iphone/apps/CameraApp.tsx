@@ -177,7 +177,7 @@ export const CameraApp: React.FC = () => {
       data-testid="camera-app"
       className="ios-keep-dark flex-1 min-h-0 w-full bg-black text-white flex flex-col overflow-hidden select-none"
     >
-      {/* Live viewfinder — edge to edge, all chrome floats over it */}
+      {/* Live viewfinder, edge to edge, all chrome floats over it */}
       <div
         ref={viewfinderRef}
         onPointerDown={handleFocus}

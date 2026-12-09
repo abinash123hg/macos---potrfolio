@@ -238,7 +238,7 @@ export const ControlGrid: React.FC<Props> = ({ pageIndex, tiles, actions }) => {
 
         {tiles.length === 0 && (
           <div className="absolute inset-x-0 top-6 text-center text-[11px] text-white/55">
-            No controls yet — tap + to add one
+            No controls yet, tap + to add one
           </div>
         )}
       </div>

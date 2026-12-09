@@ -26,7 +26,7 @@ export const Spotlight: React.FC = () => {
     // Recruiter & Positioning
     list.push({
       id: 'recruiter-profile',
-      title: 'Abinash Swain — Candidate Brief',
+      title: 'Abinash Swain, Candidate Brief',
       category: 'Recruiter',
       appId: 'recruiter',
       description: `${PORTFOLIO_DATA.personal.targetRole}. Open to 2027 full-time roles.`,
@@ -78,7 +78,7 @@ export const Spotlight: React.FC = () => {
     PORTFOLIO_DATA.education.forEach((edu) => {
       list.push({
         id: `edu-${edu.id}`,
-        title: `${edu.degree} — ${edu.institution}`,
+        title: `${edu.degree}, ${edu.institution}`,
         category: 'Education',
         appId: 'education',
         description: edu.cgpa ? `CGPA: ${edu.cgpa} • ${edu.period}` : edu.period,
@@ -136,7 +136,12 @@ export const Spotlight: React.FC = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="absolute inset-0 z-50 bg-black/60 backdrop-blur-2xl p-4 pt-16 flex flex-col items-center select-none"
+        /*
+          iOS Spotlight blurs the home screen behind the search field; it never
+          drops a black scrim over it. A 60% black overlay is what made this
+          look like a web command palette.
+        */
+        className="absolute inset-0 z-[112] bg-black/25 backdrop-blur-2xl p-4 pt-14 flex flex-col items-center select-none"
         onClick={toggleSpotlight}
       >
         <div
@@ -145,40 +150,33 @@ export const Spotlight: React.FC = () => {
         >
           {/* Search Input Bar */}
           <div className="relative flex items-center w-full">
-            <Search className="absolute left-3.5 w-4 h-4 text-zinc-400 pointer-events-none" />
+            <Search className="absolute left-3 w-[15px] h-[15px] text-white/45 pointer-events-none" />
+            {/*
+              iOS search field: 10px radius, translucent fill, no focus border
+              and a one-word placeholder. The old 16px-radius zinc input with a
+              blue focus ring is a web form.
+            */}
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Spotlight Search (RAG, MCP, CUTM...)"
+              placeholder="Search"
               autoFocus
-              className="w-full h-11 pl-10 pr-9 rounded-2xl bg-zinc-800/90 text-white placeholder-zinc-400 text-sm border border-white/10 focus:outline-none focus:border-blue-500/80 shadow-xl"
+              className="w-full h-[38px] pl-9 pr-9 rounded-[10px] bg-white/15 text-white placeholder-white/45 text-[17px] border-0 outline-hidden"
             />
             {query && (
               <button
                 onClick={() => setQuery('')}
-                className="absolute right-3 w-5 h-5 rounded-full bg-zinc-700 text-zinc-300 flex items-center justify-center hover:bg-zinc-600"
+                className="absolute right-3 w-5 h-5 rounded-full bg-zinc-700 text-zinc-300 flex items-center justify-center "
               >
                 <X className="w-3 h-3" />
               </button>
             )}
           </div>
 
-          {/* Quick Suggestion Chips */}
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1 text-xs">
-            {['RAG', 'MCP', 'OCR', 'DocuLens', 'CUTM', 'Oracle', 'InternPe'].map((tag) => (
-              <button
-                key={tag}
-                onClick={() => setQuery(tag)}
-                className="px-2.5 py-1 rounded-full bg-white/10 text-zinc-300 hover:text-white hover:bg-white/20 transition-colors shrink-0 text-[11px]"
-              >
-                {tag}
-              </button>
-            ))}
-          </div>
 
           {/* Results List */}
-          <div className="max-h-[380px] overflow-y-auto no-scrollbar rounded-2xl bg-zinc-900/90 border border-white/10 p-1.5 divide-y divide-white/5 shadow-2xl">
+          <div className="max-h-[380px] overflow-y-auto no-scrollbar rounded-[14px] bg-[#1c1c1e]/80 p-1.5">
             {results.length === 0 ? (
               <div className="text-center text-zinc-400 text-xs py-8">
                 No matching portfolio records found for "{query}"
@@ -195,10 +193,10 @@ export const Spotlight: React.FC = () => {
                       openApp(res.appId);
                       toggleSpotlight();
                     }}
-                    className="flex items-center justify-between p-2.5 rounded-xl hover:bg-white/10 transition-colors cursor-pointer group"
+                    className="flex items-center justify-between p-2.5 rounded-xl  transition-colors cursor-pointer group"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-8 h-8 rounded-xl bg-blue-500/20 border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0 group-hover:scale-105 transition-transform">
+                      <div className="w-8 h-8 rounded-xl bg-blue-500/20 border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0  transition-transform">
                         <Icon className="w-4 h-4" />
                       </div>
                       <div className="text-left min-w-0">
@@ -215,16 +213,13 @@ export const Spotlight: React.FC = () => {
                         </p>
                       </div>
                     </div>
-                    <ChevronRight className="w-4 h-4 text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 transition-all shrink-0 ml-1" />
+                    <ChevronRight className="w-4 h-4 text-zinc-500   transition-all shrink-0 ml-1" />
                   </div>
                 );
               })
             )}
           </div>
 
-          <div className="text-center text-[10px] text-zinc-400">
-            Tap outside or click result to open app
-          </div>
         </div>
       </motion.div>
     </AnimatePresence>

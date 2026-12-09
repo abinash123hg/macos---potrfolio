@@ -192,7 +192,7 @@ export const CalendarApp: React.FC = () => {
         ))}
       </div>
 
-      {/* Month grid — drag sideways to change month */}
+      {/* Month grid, drag sideways to change month */}
       <motion.div
         key={`${year}-${month}`}
         drag="x"

@@ -21,7 +21,7 @@ const FILES: Record<string, FileItem[]> = {
       size: '25 KB',
       date: 'Nov 08, 2026',
       category: 'PDF Document',
-      content: `Official Candidate Resume for Abinash Swain.\nTarget: AI/ML Developer — RAG, Document AI & Predictive Systems.\nCGPA: ${PORTFOLIO_DATA.personal.cgpa} (Centurion University).`
+      content: `Official Candidate Resume for Abinash Swain.\nTarget: AI/ML Developer, RAG, Document AI & Predictive Systems.\nCGPA: ${PORTFOLIO_DATA.personal.cgpa} (Centurion University).`
     },
     {
       id: 'f2',
@@ -57,7 +57,7 @@ const FILES: Record<string, FileItem[]> = {
       size: '1.2 MB',
       date: 'Aug 17, 2026',
       category: 'Credential File',
-      content: `Oracle Agentic AI Certified Foundations Associate — Certificate of Recognition issued to Abinash Swain, credential 103519150AAI26OFA.`
+      content: `Oracle Agentic AI Certified Foundations Associate, Certificate of Recognition issued to Abinash Swain, credential 103519150AAI26OFA.`
     },
     {
       id: 'f6',
@@ -81,7 +81,7 @@ const FILES: Record<string, FileItem[]> = {
       size: '1.1 MB',
       date: '2026',
       category: 'Credential File',
-      content: `Anthropic Claude Certification Program — Claude Platform, Amazon Bedrock, Google Vertex AI, AI Fluency.`
+      content: `Anthropic Claude Certification Program, Claude Platform, Amazon Bedrock, Google Vertex AI, AI Fluency.`
     },
     {
       id: 'f9',
@@ -89,7 +89,7 @@ const FILES: Record<string, FileItem[]> = {
       size: '610 KB',
       date: 'Sep 01, 2026',
       category: 'Credential File',
-      content: `Adobe Certificate of Completion — "AI essentials for marketers: mindset, use cases and workflows", issued 1 September 2026.`
+      content: `Adobe Certificate of Completion, "AI essentials for marketers: mindset, use cases and workflows", issued 1 September 2026.`
     },
     {
       id: 'f10',
@@ -97,7 +97,7 @@ const FILES: Record<string, FileItem[]> = {
       size: '392 KB',
       date: 'Sep 06, 2026',
       category: 'Credential File',
-      content: `InternPe internship certificate — Data Analyst Intern, Bhubaneswar, Odisha, August 2026 to present. End-to-end machine learning projects in Python (Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn).`
+      content: `InternPe internship certificate, Data Analyst Intern, Bhubaneswar, Odisha, August 2026 to present. End-to-end machine learning projects in Python (Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn).`
     }
   ]
 };
@@ -134,8 +134,8 @@ export const FinderApp: React.FC = () => {
               activeFolder === folder
                 ? 'bg-blue-600 text-white shadow-md'
                 : isDark
-                ? 'bg-zinc-800 text-zinc-400 hover:text-white'
-                : 'bg-white text-zinc-600 hover:text-zinc-900 border border-zinc-200'
+                ? 'bg-zinc-800 text-zinc-400 '
+                : 'bg-white text-zinc-600  border border-zinc-200'
             }`}
           >
             <Folder className="w-3.5 h-3.5" />
@@ -150,7 +150,7 @@ export const FinderApp: React.FC = () => {
           <div
             key={file.id}
             onClick={() => setPreviewFile(file)}
-            className={`p-3.5 rounded-2xl border shadow-sm flex items-center justify-between cursor-pointer hover:border-blue-500/40 transition-all ${
+            className={`p-3.5 rounded-2xl border shadow-sm flex items-center justify-between cursor-pointer  transition-all ${
               isDark ? 'bg-zinc-900/70 border-white/10 text-white' : 'bg-white border-zinc-200 text-zinc-900'
             }`}
           >

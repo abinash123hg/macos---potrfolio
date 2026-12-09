@@ -121,14 +121,14 @@ export const ControlsGallerySheet: React.FC<Props> = ({ onClose }) => {
         <div className="flex items-center gap-2">
           <button
             onClick={resetCCTiles}
-            className="text-[11px] font-semibold text-zinc-400 hover:text-zinc-200 px-2 py-1 rounded-lg bg-white/5 active:scale-95"
+            className="text-[11px] font-semibold text-zinc-400  px-2 py-1 rounded-lg bg-white/5 active:scale-95"
           >
             Reset
           </button>
           <button
             onClick={onClose}
             aria-label="Close gallery"
-            className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-zinc-300 active:scale-95 transition-all"
+            className="w-7 h-7 rounded-full bg-white/10  flex items-center justify-center text-zinc-300 active:scale-95 transition-all"
           >
             <X className="w-4 h-4" />
           </button>
@@ -154,7 +154,7 @@ export const ControlsGallerySheet: React.FC<Props> = ({ onClose }) => {
             className={`px-3 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap transition-all ${
               selectedCat === cat
                 ? 'bg-white text-zinc-950 font-bold'
-                : 'bg-white/10 text-zinc-400 hover:bg-white/15'
+                : 'bg-white/10 text-zinc-400 '
             }`}
           >
             {cat}
@@ -170,7 +170,7 @@ export const ControlsGallerySheet: React.FC<Props> = ({ onClose }) => {
             <div
               key={control.id}
               className={`p-3 rounded-2xl border flex items-center justify-between transition-all ${
-                isAdded ? 'bg-zinc-900/80 border-white/15' : 'bg-white/5 border-white/5 hover:bg-white/10'
+                isAdded ? 'bg-zinc-900/80 border-white/15' : 'bg-white/5 border-white/5 '
               }`}
             >
               <div className="flex items-center gap-3 min-w-0">
@@ -193,8 +193,8 @@ export const ControlsGallerySheet: React.FC<Props> = ({ onClose }) => {
                 aria-label={isAdded ? `Remove ${control.label}` : `Add ${control.label}`}
                 className={`w-8 h-8 shrink-0 rounded-full flex items-center justify-center font-bold text-xs transition-all active:scale-90 ${
                   isAdded
-                    ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 hover:bg-red-500/20 hover:text-red-400 hover:border-red-500/40'
-                    : 'bg-blue-600 hover:bg-blue-500 text-white shadow-md'
+                    ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40   '
+                    : 'bg-blue-600  text-white shadow-md'
                 }`}
               >
                 {isAdded ? <Check className="w-4 h-4" /> : <Plus className="w-4 h-4" />}

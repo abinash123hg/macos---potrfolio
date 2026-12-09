@@ -77,7 +77,7 @@ export const WidgetGallery: React.FC = () => {
           </div>
           <button
             onClick={() => toggleWidgetGallery(false)}
-            className="w-7 h-7 rounded-full bg-zinc-800 text-zinc-300 flex items-center justify-center hover:bg-zinc-700 transition-colors"
+            className="w-7 h-7 rounded-full bg-zinc-800 text-zinc-300 flex items-center justify-center  transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -104,7 +104,7 @@ export const WidgetGallery: React.FC = () => {
               className={`px-3 py-1 rounded-full text-[11px] font-medium whitespace-nowrap transition-colors ${
                 activeCategory === cat
                   ? 'bg-sky-500 text-white'
-                  : 'bg-zinc-800/90 text-zinc-300 hover:bg-zinc-700'
+                  : 'bg-zinc-800/90 text-zinc-300 '
               }`}
             >
               {cat}
@@ -125,7 +125,7 @@ export const WidgetGallery: React.FC = () => {
                   className={`px-3 py-1 rounded-lg text-[10px] font-bold uppercase transition-all ${
                     selectedSize === size
                       ? 'bg-zinc-600 text-white shadow-xs'
-                      : 'text-zinc-400 hover:text-white'
+                      : 'text-zinc-400 '
                   }`}
                 >
                   {size}
@@ -155,7 +155,7 @@ export const WidgetGallery: React.FC = () => {
             {/* Add Widget Button */}
             <button
               onClick={handleAddCurrent}
-              className="mt-3 flex items-center gap-1.5 px-5 py-2 rounded-full bg-sky-500 hover:bg-sky-400 text-white text-xs font-bold shadow-lg shadow-sky-500/20 active:scale-95 transition-all"
+              className="mt-3 flex items-center gap-1.5 px-5 py-2 rounded-full bg-sky-500  text-white text-xs font-bold shadow-lg shadow-sky-500/20 active:scale-95 transition-all"
             >
               <Plus className="w-4 h-4" />
               <span>Add Widget (Page {homePageIndex + 1})</span>
@@ -177,7 +177,7 @@ export const WidgetGallery: React.FC = () => {
                     className={`flex items-center justify-between p-3 rounded-xl cursor-pointer transition-all border ${
                       isSelected
                         ? 'bg-sky-500/15 border-sky-500/40 text-white'
-                        : 'bg-zinc-800/50 border-white/5 text-zinc-300 hover:bg-zinc-800'
+                        : 'bg-zinc-800/50 border-white/5 text-zinc-300 '
                     }`}
                   >
                     <div>

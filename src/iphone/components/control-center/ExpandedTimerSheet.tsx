@@ -62,7 +62,7 @@ export const ExpandedTimerSheet: React.FC<Props> = ({ onClose }) => {
         </div>
         <button
           onClick={onClose}
-          className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-zinc-300 active:scale-95 transition-all"
+          className="w-7 h-7 rounded-full bg-white/10  flex items-center justify-center text-zinc-300 active:scale-95 transition-all"
         >
           <X className="w-4 h-4" />
         </button>
@@ -85,7 +85,7 @@ export const ExpandedTimerSheet: React.FC<Props> = ({ onClose }) => {
             className={`py-1.5 rounded-xl border text-[11px] font-semibold transition-all ${
               remaining === p.seconds
                 ? 'bg-amber-500 text-zinc-950 border-amber-400 font-bold'
-                : 'bg-white/10 border-white/10 text-zinc-300 hover:bg-white/15'
+                : 'bg-white/10 border-white/10 text-zinc-300 '
             }`}
           >
             {p.label}
@@ -100,7 +100,7 @@ export const ExpandedTimerSheet: React.FC<Props> = ({ onClose }) => {
             setIsRunning(false);
             setRemaining(300);
           }}
-          className="w-11 h-11 rounded-full bg-white/10 hover:bg-white/15 text-zinc-300 flex items-center justify-center active:scale-95 transition-all"
+          className="w-11 h-11 rounded-full bg-white/10  text-zinc-300 flex items-center justify-center active:scale-95 transition-all"
         >
           <RotateCcw className="w-4 h-4" />
         </button>

@@ -57,7 +57,7 @@ export const IPadDock: React.FC<IPadDockProps> = ({ onOpenAppLibrary }) => {
                   <div className="absolute -bottom-1 w-1 h-1 rounded-full bg-white shadow-xs" />
                 )}
                 {/* Tooltip */}
-                <div className="absolute -top-7 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none px-2 py-0.5 rounded-md bg-zinc-900/90 text-white text-[10px] font-medium shadow-md whitespace-nowrap">
+                <div className="absolute -top-7 opacity-0  transition-opacity pointer-events-none px-2 py-0.5 rounded-md bg-zinc-900/90 text-white text-[10px] font-medium shadow-md whitespace-nowrap">
                   {app.name}
                 </div>
               </motion.button>
@@ -76,7 +76,7 @@ export const IPadDock: React.FC<IPadDockProps> = ({ onOpenAppLibrary }) => {
             sound.tap();
             onOpenAppLibrary();
           }}
-          className="w-11 h-11 rounded-[12px] bg-white/15 hover:bg-white/25 border border-white/20 flex items-center justify-center text-white cursor-pointer shadow-md transition-colors"
+          className="w-11 h-11 rounded-[12px] bg-white/15  border border-white/20 flex items-center justify-center text-white cursor-pointer shadow-md transition-colors"
           title="App Library & Spotlight"
         >
           <LayoutGrid className="w-5 h-5" />

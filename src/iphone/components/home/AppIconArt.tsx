@@ -2,7 +2,7 @@ import React from 'react';
 
 /**
  * Original home-screen icon artwork. Every glyph here is hand-drawn vector art
- * written for this project in a flat iOS-like visual language — no third-party
+ * written for this project in a flat iOS-like visual language, no third-party
  * or vendor icon assets are embedded. The squircle mask in IconSurface clips
  * each tile to the same continuous-curve silhouette as the rest of the OS.
  *

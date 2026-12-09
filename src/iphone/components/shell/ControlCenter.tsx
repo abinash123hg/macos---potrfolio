@@ -333,10 +333,15 @@ export const ControlCenter: React.FC = () => {
               // before it can dismiss.
               touchAction: 'none',
               willChange: 'transform',
-              background: 'rgba(12,14,20,0.62)',
-              backdropFilter: 'blur(24px) saturate(170%)',
-              WebkitBackdropFilter: 'blur(24px) saturate(170%)',
-              boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.10), 0 24px 60px rgba(0,0,0,0.45)'
+              /*
+                iOS 18 Control Center is the wallpaper itself, blurred. There is
+                no inner highlight and no drop shadow, those two layers turned
+                a full-bleed surface into a floating card.
+              */
+              background: 'rgba(12, 14, 20, 0.42)',
+              backdropFilter: 'blur(30px) saturate(170%)',
+              WebkitBackdropFilter: 'blur(30px) saturate(170%)',
+              boxShadow: 'none'
             }}
             onPointerDown={handlePanelPointerDown}
             onPointerMove={handlePanelPointerMove}
@@ -375,7 +380,7 @@ export const ControlCenter: React.FC = () => {
               </button>
             </div>
 
-            {/* Pages — horizontal track, so the vertical axis is free for dismiss */}
+            {/* Pages, horizontal track, so the vertical axis is free for dismiss */}
             <div
               ref={pageAreaRef}
               data-testid="cc-pages"
@@ -409,25 +414,29 @@ export const ControlCenter: React.FC = () => {
                   <button
                     key={item.id}
                     type="button"
-                    aria-label={`Control Center page ${index + 1} — ${item.name}`}
+                    aria-label={`Control Center page ${index + 1}, ${item.name}`}
                     onClick={() => {
                       setControlCenterPage(index);
                       setPreviewPage(index);
                     }}
-                    className={`w-[5px] rounded-full transition-all ${
-                      index === page ? 'h-[18px] bg-white' : 'h-[5px] bg-white/35'
+                    /*
+                      iOS keeps every page dot the same size and only brightens
+                      the current one; stretching the active dot into an 18px
+                      pill is a web carousel convention.
+                    */
+                    className={`w-[5px] h-[5px] rounded-full transition-colors ${
+                      index === page ? 'bg-white' : 'bg-white/35'
                     }`}
                   />
                 ))}
               </div>
             )}
 
-            {/* Page name — iOS shows it only while switching */}
+            {/* Page name, shown while switching, with no grabber pill. */}
             <div
               data-testid="cc-page-name"
-              className="shrink-0 pb-3 flex flex-col items-center gap-1 text-[10px] font-medium text-white/40"
+              className="shrink-0 pb-3 flex items-center justify-center text-[11px] font-medium text-white/35"
             >
-              <span className="h-1 w-8 rounded-full bg-white/25" />
               {ccPages[page]?.name}
             </div>
           </motion.div>

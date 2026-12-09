@@ -90,7 +90,7 @@ Based in Bhubaneswar, Odisha, India, I am actively seeking AI/ML engineering int
     },
     {
       id: 'docurag-engine',
-      title: 'DocuRAG — Multimodal Document RAG & Knowledge Engine',
+      title: 'DocuRAG, Multimodal Document RAG & Knowledge Engine',
       category: 'LLM & RAG Systems',
       subtitle: 'Enterprise Knowledge Retrieval Engine with Hybrid Search & Cross-Encoder Re-Ranking',
       description: 'High-precision RAG pipeline over complex technical PDFs, financial reports, and system RFCs utilizing parent-child chunking, BM25 + dense embedding hybrid search, and cross-encoder re-ranking.',
@@ -146,7 +146,7 @@ Based in Bhubaneswar, Odisha, India, I am actively seeking AI/ML engineering int
     },
     {
       id: 'team-copilot-agent',
-      title: 'TeamCopilot — Autonomous Engineering & Support Copilot',
+      title: 'TeamCopilot, Autonomous Engineering & Support Copilot',
       category: 'AI Assistants & Agents',
       subtitle: 'Multi-Tool Agentic RAG Copilot for Automated Incident Triage & Runbook Resolution',
       description: 'Autonomous engineering assistant connecting vector search over internal runbooks with live API tool calling (GitHub PRs, Jira tickets, Slack threads) to accelerate incident triage.',
@@ -202,7 +202,7 @@ Based in Bhubaneswar, Odisha, India, I am actively seeking AI/ML engineering int
     },
     {
       id: 'neuralrank-explain',
-      title: 'NeuralRank & Explain — Two-Stage Search Ranking with LLM Attribution',
+      title: 'NeuralRank & Explain, Two-Stage Search Ranking with LLM Attribution',
       category: 'ML Ranking & Search',
       subtitle: 'High-Throughput Neural Candidate Retrieval & Gradient Boosted Re-Ranking with LLM Explanations',
       description: 'Two-stage search and recommendation engine combining fast bi-encoder candidate retrieval with an XGBoost/LambdaMART ranking model and an LLM natural-language explanation layer.',
@@ -285,7 +285,7 @@ Based in Bhubaneswar, Odisha, India, I am actively seeking AI/ML engineering int
   certificates: [
     {
       id: 'cert-oracle-agentic',
-      title: 'Oracle Certified Associate — Agentic AI',
+      title: 'Oracle Certified Associate, Agentic AI',
       issuer: 'Oracle / Oracle University',
       date: 'August 17, 2026',
       credentialId: '103519150AAI26OFA',
@@ -663,7 +663,7 @@ Based in Bhubaneswar, Odisha, India, I am actively seeking AI/ML engineering int
     },
     {
       id: 'cert-oracle-agentic',
-      title: 'Oracle Certified Associate — Agentic AI',
+      title: 'Oracle Certified Associate, Agentic AI',
       category: 'Certificates',
       type: 'image',
       thumbnail: 'assets/certifications/oracle_page-0001.jpg',
@@ -841,7 +841,7 @@ Based in Bhubaneswar, Odisha, India, I am actively seeking AI/ML engineering int
     {
       id: 'cal-1',
       category: 'Certification',
-      title: 'Oracle Certified Associate — Agentic AI',
+      title: 'Oracle Certified Associate, Agentic AI',
       date: '17 August 2026',
       time: '10:00 AM',
       description: 'Earned official Oracle University certification in Agentic AI and enterprise workflows.',
@@ -947,8 +947,8 @@ Status: Open to Full-Time Roles & High-Impact Opportunities
 Positioning: Specializing in production RAG pipelines, autonomous tool-calling copilots, and AI/ML automation systems with a focus on MLOps and grounded analysis.
 Key Projects & Case Studies:
 1. MLOps & Autonomous Data Agent with MCP (MCP server automation for profiling, preprocessing, model training, evaluation, ChromaDB RAG, Ollama inference, and Streamlit reporting)
-2. DocuRAG — Multimodal Document RAG & Knowledge Engine (Hybrid search + FlashRank cross-encoder, -42% hallucinations)
-3. TeamCopilot — Autonomous Incident Triage Copilot (LangGraph agent with dynamic Jira/GitHub tool calling, 68% MTTA reduction)
+2. DocuRAG, Multimodal Document RAG & Knowledge Engine (Hybrid search + FlashRank cross-encoder, -42% hallucinations)
+3. TeamCopilot, Autonomous Incident Triage Copilot (LangGraph agent with dynamic Jira/GitHub tool calling, 68% MTTA reduction)
 4. NeuralRank & Explain (Two-stage Faiss + LambdaMART ranking with streaming LLM attribution, 0.892 NDCG@10)
 
 Education: B.Tech AI/ML @ Centurion University CUTM (9.01 CGPA)

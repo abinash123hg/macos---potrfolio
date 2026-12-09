@@ -60,7 +60,7 @@ export const NotesApp: React.FC = () => {
           selectedNote && (
             <button
               onClick={() => handleCopy(selectedNote.content)}
-              className="p-1.5 rounded-full hover:bg-white/10 text-amber-400"
+              className="p-1.5 rounded-full  text-amber-400"
               title="Copy Note"
             >
               {copied ? <CheckCircle2 className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
@@ -104,7 +104,7 @@ export const NotesApp: React.FC = () => {
               <div
                 key={note.id}
                 onClick={() => setSelectedNote(note)}
-                className={`p-3.5 rounded-2xl border shadow-sm cursor-pointer transition-all hover:border-amber-500/40 ${
+                className={`p-3.5 rounded-2xl border shadow-sm cursor-pointer transition-all  ${
                   isDark ? 'bg-zinc-900/70 border-white/10 text-white' : 'bg-white border-zinc-200 text-zinc-900'
                 }`}
               >

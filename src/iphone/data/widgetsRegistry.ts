@@ -1,4 +1,4 @@
-﻿﻿﻿import { AppId } from '../types';
+﻿﻿import { AppId } from '../types';
 
 export type WidgetSize = 'small' | 'medium' | 'large';
 

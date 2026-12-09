@@ -23,7 +23,7 @@ const EMAILS: EmailItem[] = [
     senderEmail: 'talent@recruitingmail.com',
     subject: 'We liked your portfolio',
     time: '10:42 AM',
-    preview: 'Thanks for sharing your projects — we would love to connect...',
+    preview: 'Thanks for sharing your projects, we would love to connect...',
     body: `Hi Abinash,\n\nWe went through your portfolio and your project demos. We liked what we saw and would love to talk with you about future engineering roles.\n\nCan you reply with a good time this week?\n\nBest,\nTalent Team`
   },
   {
@@ -39,10 +39,10 @@ const EMAILS: EmailItem[] = [
     id: 'mail-3',
     sender: 'InternPe',
     senderEmail: 'team@internpe.in',
-    subject: 'Data Analyst internship — weekly project review',
+    subject: 'Data Analyst internship, weekly project review',
     time: 'Sep 10',
     preview: 'Your four end-to-end ML projects have been reviewed and approved...',
-    body: `Hi Abinash,\n\nYour four end-to-end machine learning projects have been reviewed and approved — preprocessing, EDA and feature engineering all look good. Keep the used-car price regression and the breast cancer classification write-ups ready for the next review.\n\nKeep it up.\n\nInternPe Team`
+    body: `Hi Abinash,\n\nYour four end-to-end machine learning projects have been reviewed and approved, preprocessing, EDA and feature engineering all look good. Keep the used-car price regression and the breast cancer classification write-ups ready for the next review.\n\nKeep it up.\n\nInternPe Team`
   }
 ];
 
@@ -154,7 +154,7 @@ export const MailApp: React.FC = () => {
           !isComposing && !selectedEmail && (
             <button
               onClick={() => setIsComposing(true)}
-              className="p-1.5 rounded-full hover:bg-white/10 text-blue-400"
+              className="p-1.5 rounded-full  text-blue-400"
               title="Compose"
             >
               <Mail className="w-4 h-4" />
@@ -255,7 +255,7 @@ export const MailApp: React.FC = () => {
               <button
                 type="submit"
                 disabled={sending}
-                className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-60 font-bold text-white shadow-md flex items-center justify-center gap-2 transition-all"
+                className="w-full py-2.5 rounded-xl bg-[#0A84FF] disabled:opacity-60 font-semibold text-white flex items-center justify-center gap-2 active:opacity-70 transition-opacity"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>{sending ? 'Sending…' : 'Send Email'}</span>
@@ -295,7 +295,7 @@ export const MailApp: React.FC = () => {
               setSelectedEmail(null);
               setIsComposing(true);
             }}
-            className="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-blue-400 border border-white/10 flex items-center justify-center gap-1.5 transition-colors"
+            className="w-full py-2.5 rounded-xl bg-white/10  text-xs font-semibold text-blue-400 border border-white/10 flex items-center justify-center gap-1.5 transition-colors"
           >
             <Send className="w-3.5 h-3.5" />
             <span>Reply to Thread</span>
@@ -303,24 +303,36 @@ export const MailApp: React.FC = () => {
         </div>
       ) : (
         /* Email List Screen */
-        <div className="flex-1 p-3 overflow-y-auto no-scrollbar space-y-2">
+        /*
+          iOS Mail is a plain list: unread dot, 17pt semibold sender, 15pt
+          subject and a two-line 15pt snippet, separated by hairlines. It was
+          previously a column of rounded bordered cards at 12px, and Mail is the
+          app every visitor knows by heart, so the deviation hurt most here.
+        */
+        <div className="flex-1 overflow-y-auto no-scrollbar">
           {EMAILS.map((email) => (
-            <div
+            <button
               key={email.id}
+              type="button"
               onClick={() => setSelectedEmail(email)}
-              className={`p-3.5 rounded-2xl border shadow-sm cursor-pointer transition-all hover:border-blue-500/40 ${
-                isDark ? 'bg-zinc-900/70 border-white/10 text-white' : 'bg-white border-zinc-200 text-zinc-900'
-              }`}
+              className="relative flex w-full items-start gap-2 border-b border-white/10 px-4 py-2.5 text-left active:bg-white/10"
             >
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-blue-400 truncate">{email.sender}</span>
-                <span className="text-[10px] text-zinc-500 font-mono">{email.time}</span>
-              </div>
-              <h4 className="text-xs font-semibold text-white mt-1 truncate">{email.subject}</h4>
-              <p className="text-[11px] text-zinc-400 mt-0.5 line-clamp-1 leading-relaxed">
-                {email.preview}
-              </p>
-            </div>
+              <span
+                className="mt-[7px] h-[9px] w-[9px] shrink-0 rounded-full"
+                style={{ background: email.unread ? '#0A84FF' : 'transparent' }}
+                aria-hidden="true"
+              />
+              <span className="min-w-0 flex-1">
+                <span className="flex items-baseline gap-2">
+                  <span className="min-w-0 flex-1 truncate text-[17px] font-semibold">{email.sender}</span>
+                  <span className="shrink-0 text-[15px] text-white/45">{email.time}</span>
+                </span>
+                <span className="block truncate text-[15px]">{email.subject}</span>
+                <span className="mt-[1px] block text-[15px] leading-snug text-white/55 line-clamp-2">
+                  {email.preview}
+                </span>
+              </span>
+            </button>
           ))}
         </div>
       )}

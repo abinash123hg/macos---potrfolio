@@ -173,7 +173,7 @@ export const LockScreen: React.FC = () => {
   const monthDay = now.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
   const timeString = `${now.getHours() % 12 || 12}:${now.getMinutes().toString().padStart(2, '0')}`;
 
-  // Group the newest notifications by app — iOS stacks repeats into one card.
+  // Group the newest notifications by app, iOS stacks repeats into one card.
   const groups = React.useMemo(() => {
     const map = new Map<string, typeof notifications>();
     notifications.forEach((notif) => {
@@ -286,10 +286,15 @@ export const LockScreen: React.FC = () => {
     window.addEventListener('pointercancel', finish);
   };
 
+  /*
+    iOS draws the lock clock at ~96pt in a medium weight with an almost
+    invisible shadow. The old 86px weight-300 setting plus a 26px blur shadow
+    read as a poster headline rather than a system clock.
+  */
   const clockStyle: React.CSSProperties = lockClockStyle.rainbow
     ? {
         fontFamily: FONT_STACKS[lockClockStyle.font],
-        fontWeight: 300,
+        fontWeight: 500,
         backgroundImage: RAINBOW,
         backgroundSize: '220% 100%',
         WebkitBackgroundClip: 'text',
@@ -298,9 +303,9 @@ export const LockScreen: React.FC = () => {
       }
     : {
         fontFamily: FONT_STACKS[lockClockStyle.font],
-        fontWeight: 300,
+        fontWeight: 500,
         color: lockClockStyle.color,
-        textShadow: '0 8px 26px rgba(0,0,0,0.35)'
+        textShadow: '0 2px 10px rgba(0,0,0,0.18)'
       };
 
   const activateCorner = (id: string) => {
@@ -320,7 +325,7 @@ export const LockScreen: React.FC = () => {
       style={{ touchAction: 'none' }}
       onPointerDown={handlePointerDown}
     >
-      {/* Wallpaper — scales and blurs as you pull up */}
+      {/* Wallpaper, scales and blurs as you pull up */}
       <motion.div
         aria-hidden="true"
         className={`absolute inset-0 ${lockWallpaper.className}`}
@@ -330,7 +335,9 @@ export const LockScreen: React.FC = () => {
           filter: wallpaperFilter
         }}
       />
-      <div className="absolute inset-0 bg-black/35 pointer-events-none" />
+      {/* A permanent 35% scrim flattened every wallpaper. iOS relies on the
+          image itself plus a gentle vignette. */}
+      <div className="absolute inset-0 bg-black/15 pointer-events-none" />
 
       {/* Depth background: ridgelines behind the clock and cards */}
       <motion.div style={{ opacity: contentOpacity }} className="absolute inset-0 z-10 pointer-events-none">
@@ -344,14 +351,10 @@ export const LockScreen: React.FC = () => {
         <div className="h-7 flex items-center justify-center">
           <AnimatePresence mode="wait">
             {faceId ? (
-              <motion.div
-                key="faceid"
-                initial={{ scale: 0.85, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                className="flex items-center gap-1.5 text-[11px] font-medium text-emerald-300 bg-emerald-950/60 border border-emerald-500/30 px-3 py-1 rounded-full"
-              >
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>Face ID</span>
+              <motion.div key="faceid" initial={{ scale: 0.85, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>
+                {/* iOS swaps the padlock for an open one. It has no green
+                    "Face ID" status pill. */}
+                <Unlock className="w-4 h-4 text-white/85" />
               </motion.div>
             ) : (
               <motion.div key="lock" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
@@ -361,14 +364,16 @@ export const LockScreen: React.FC = () => {
           </AnimatePresence>
         </div>
 
-        <div className="mt-1 text-[12px] font-semibold tracking-wide uppercase text-white/85 drop-shadow">
+        {/* iOS sets the date at 15pt semibold, sentence case. The old 12px
+            uppercase version read as an editorial kicker. */}
+        <div className="mt-1 text-[15px] font-semibold tracking-[-0.2px] text-white/90">
           {dayName}, {monthDay}
         </div>
 
         <div
           data-testid="lock-clock"
-          className={`leading-none tracking-tight mt-1 ${lockClockStyle.rainbow ? 'lock-rainbow pr-2' : ''}`}
-          style={{ ...clockStyle, fontSize: '86px' }}
+          className={`leading-none mt-1 ${lockClockStyle.rainbow ? 'lock-rainbow pr-2' : ''}`}
+          style={{ ...clockStyle, fontSize: '96px', letterSpacing: '-2px' }}
         >
           {timeString}
         </div>
@@ -377,7 +382,7 @@ export const LockScreen: React.FC = () => {
         <div className="mt-2 flex items-center gap-2" data-lock-control data-testid="lock-widgets">
           <div
             data-testid="lock-weather-chip"
-            className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/40 backdrop-blur-xl border border-white/15 text-[11px] text-white"
+            className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/30 backdrop-blur-xl text-[13px] text-white"
           >
             <WeatherIcon className={`w-3.5 h-3.5 ${wx.isDay ? 'text-amber-400' : 'text-indigo-300'}`} />
             <span className="font-semibold">{wx.temp === null ? '—°' : `${wx.temp}°`}</span>
@@ -387,7 +392,7 @@ export const LockScreen: React.FC = () => {
           <button
             type="button"
             onClick={() => requestUnlock('systeminfo')}
-            className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/40 backdrop-blur-xl border border-white/15 text-[11px] text-white active:scale-95 transition-transform"
+            className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/30 backdrop-blur-xl text-[13px] text-white active:scale-95 transition-transform"
           >
             <Battery className="w-3.5 h-3.5 text-emerald-400" />
             <span className="font-semibold">{Math.round(batteryLevel ?? 83)}%</span>
@@ -396,7 +401,7 @@ export const LockScreen: React.FC = () => {
           <button
             type="button"
             onClick={() => requestUnlock('calendar')}
-            className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/40 backdrop-blur-xl border border-white/15 text-[11px] text-white active:scale-95 transition-transform"
+            className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/30 backdrop-blur-xl text-[13px] text-white active:scale-95 transition-transform"
           >
             <CalendarIcon className="w-3.5 h-3.5 text-rose-400" />
             <span className="font-semibold">AI Review</span>
@@ -427,8 +432,9 @@ export const LockScreen: React.FC = () => {
                   if (movedRef.current) return;
                   requestUnlock(latest.appId);
                 }}
-                className={`w-full p-3 rounded-[20px] border flex items-start gap-2.5 text-left shadow-lg active:scale-[0.985] transition-transform shrink-0 ${
-                  theme === 'light' ? 'bg-white/80 border-black/10' : 'bg-[#1c1c1e]/72 border-white/12'
+                /* iOS notification cards: ~24px radius, no border, no shadow. */
+                className={`w-full p-3.5 rounded-[24px] flex items-start gap-2.5 text-left shrink-0 ${
+                  theme === 'light' ? 'bg-white/85' : 'bg-[#2c2c2e]/70'
                 }`}
                 style={{ backdropFilter: 'blur(18px) saturate(140%)', WebkitBackdropFilter: 'blur(18px) saturate(140%)' }}
               >
@@ -439,16 +445,17 @@ export const LockScreen: React.FC = () => {
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[11px] font-semibold truncate text-white/75">{latest.appName}</span>
+                    {/* iOS: app name 12pt, title 15pt semibold, body 15pt. */}
+                    <span className="text-[12px] font-semibold truncate text-white/60">{latest.appName}</span>
                     {group.length > 1 && (
-                      <span className="text-[9px] font-semibold text-white/45 bg-white/10 rounded-full px-1.5">
+                      <span className="text-[11px] font-semibold text-white/60 bg-white/15 rounded-full px-1.5">
                         {group.length}
                       </span>
                     )}
-                    <span className="text-[10px] shrink-0 ml-auto text-white/45">{latest.time}</span>
+                    <span className="text-[12px] shrink-0 ml-auto text-white/50">{latest.time}</span>
                   </div>
-                  <p className="text-[12px] font-semibold truncate text-white">{latest.title}</p>
-                  <p className="text-[11px] leading-snug line-clamp-2 text-white/75">{latest.body}</p>
+                  <p className="text-[15px] font-semibold truncate text-white">{latest.title}</p>
+                  <p className="text-[15px] leading-snug line-clamp-2 text-white/85">{latest.body}</p>
                 </div>
               </motion.button>
             );
@@ -471,19 +478,9 @@ export const LockScreen: React.FC = () => {
         className="absolute inset-x-0 bottom-0 z-[80] px-7 pb-6 flex flex-col items-center gap-3"
         style={{ y: contentY, opacity: contentOpacity }}
       >
-        <AnimatePresence>
-          {hintVisible && !isLockCustomizing && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="flex flex-col items-center text-[10px] font-medium text-white/70"
-            >
-              <Unlock className="w-3.5 h-3.5 mb-0.5 animate-bounce" />
-              <span>Swipe up to unlock</span>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {/* iOS prints no unlock instruction, the home bar invites the gesture.
+            "Swipe up to unlock" with a bouncing arrow was the cheapest-looking
+            element on the lock screen. */}
 
         <div className="w-full flex items-center justify-between" data-testid="lock-corner-controls">
           <CornerControl
