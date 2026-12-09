@@ -51,12 +51,12 @@ export const WidgetTile: React.FC<WidgetTileProps> = ({ widget }) => {
         className={`ios-home-widget ios-wallpaper-text relative min-w-0 rounded-[22px] overflow-hidden transition-transform duration-200 ${
           isDark ? 'ios-widget-dark' : 'ios-widget-light'
         } ${isHomeEditing ? 'animate-jiggle select-none' : 'ios-press-active'}`}
-        style={{
-          height: isLarge ? 'var(--ios-widget-height-lg)' : 'var(--ios-widget-height)',
-          boxShadow: isDark
-            ? '0 10px 30px -5px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.15)'
-            : '0 8px 24px -4px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.6)'
-        }}
+        /*
+          iOS widgets sit flat on the wallpaper. The previous drop shadow plus a
+          white inset highlight made every tile look like a raised glass panel,
+          which is the single strongest web tell on this screen.
+        */
+        style={{ height: isLarge ? 'var(--ios-widget-height-lg)' : 'var(--ios-widget-height)' }}
       >
         {/* Remove Button in Edit Mode */}
         {isHomeEditing && (
@@ -81,7 +81,7 @@ export const WidgetTile: React.FC<WidgetTileProps> = ({ widget }) => {
 
       {/* iOS prints the owning app's name under a home-screen widget. */}
       {definition && (
-        <span className="mt-1.5 text-center text-[11px] leading-none text-white/80 [text-shadow:0_1px_2px_rgba(0,0,0,0.45)]">
+        <span className="mt-[6px] text-center text-[11px] font-normal leading-none text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.28)]">
           {definition.homeLabel}
         </span>
       )}
