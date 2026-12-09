@@ -34,7 +34,10 @@ export const StudioScreen: React.FC<StudioScreenProps> = ({
   bottomInset,
   overlay
 }) => {
-  const theme = useOSStore((state) => state.theme);
+  /* useOSStore takes no selector: it is a useState/useEffect store, so the whole
+     state comes back and the theme is read off it. Passing a selector returned
+     the store object itself, which silently left every app in light mode. */
+  const { theme } = useOSStore();
   const hasTabs = Boolean(tabs && tabs.length > 0 && activeTab);
 
   return (

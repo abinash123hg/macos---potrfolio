@@ -13,6 +13,7 @@ export {
   StudioRow,
   StudioButton,
   StudioIconButton,
-  StudioEmpty
+  StudioEmpty,
+  StudioSwitch
 } from './StudioPrimitives';
 export type { StudioStat } from './StudioPrimitives';

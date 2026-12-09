@@ -1,326 +1,266 @@
-import React, { useEffect, useState, useRef } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import React, { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { ChevronLeft, ChevronRight, Maximize2, Pause, Play, X } from 'lucide-react';
 import {
-  Video as VideoIcon,
-  Play,
-  Pause,
-  Volume2,
-  VolumeX,
-  X,
-  ChevronLeft,
-  ChevronRight,
-  Maximize2,
-  Sparkles,
-  Film,
-  Layers,
-  Clock,
-  Tag
-} from 'lucide-react';
-import { AppHeader } from '../components/ui/AppHeader';
+  StudioScreen,
+  StudioTopBar,
+  StudioHeadline,
+  StudioCard,
+  StudioChip,
+  StudioIconButton
+} from '../components/studio';
 import { useOSStore } from '../store/useOSStore';
 import { PORTFOLIO_DATA } from '../data/portfolio';
 import { VideoItem } from '../types';
 import { resolveMediaWebm } from '../utils/mediaResolver';
+import { IOS_SPRING_SNAP } from '../utils/motion';
 
 export const VideosApp: React.FC = () => {
-  const { theme, showToast, recordedVideos } = useOSStore();
-  const isDark = theme === 'dark';
+  const { recordedVideos } = useOSStore();
   const videos: VideoItem[] = [...recordedVideos, ...(PORTFOLIO_DATA.videos || [])];
 
-  const [selectedCategory, setSelectedCategory] = useState<string>('All');
-  const [activeVideoIndex, setActiveVideoIndex] = useState<number | null>(null);
-  const [isPlaying, setIsPlaying] = useState<boolean>(true);
-  const [isMuted, setIsMuted] = useState<boolean>(false);
-  const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
+  const [category, setCategory] = useState('All');
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [playing, setPlaying] = useState(true);
+  const [muted, setMuted] = useState(false);
+  const [fullscreen, setFullscreen] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
-  const categories = ['All', ...Array.from(new Set(videos.map((v) => v.category)))];
+  const categories = ['All', ...Array.from(new Set(videos.map((video) => video.category)))];
+  const list = category === 'All' ? videos : videos.filter((video) => video.category === category);
+  const active = activeIndex !== null ? list[activeIndex] : null;
 
-  const filteredVideos = selectedCategory === 'All'
-    ? videos
-    : videos.filter((v) => v.category === selectedCategory);
-
-  const activeVideo = activeVideoIndex !== null ? filteredVideos[activeVideoIndex] : null;
-
-  const handleOpenVideo = (index: number) => {
-    setActiveVideoIndex(index);
-    setIsPlaying(true);
-    setIsFullscreen(false);
-  };
-
-  const handleCloseModal = () => {
-    setActiveVideoIndex(null);
-    setIsPlaying(false);
-    setIsFullscreen(false);
-  };
-
-  // Back from the player returns to the video list, not to Home.
   useEffect(() => {
     const onEdgeBack = (event: Event) => {
-      if (isFullscreen) {
+      if (fullscreen) {
         event.preventDefault();
-        setIsFullscreen(false);
+        setFullscreen(false);
         return;
       }
-      if (activeVideoIndex === null) return;
+      if (activeIndex === null) return;
       event.preventDefault();
-      setActiveVideoIndex(null);
-      setIsPlaying(false);
+      setActiveIndex(null);
+      setPlaying(false);
     };
     window.addEventListener('ios:edge-back', onEdgeBack);
     return () => window.removeEventListener('ios:edge-back', onEdgeBack);
-  }, [activeVideoIndex, isFullscreen]);
+  }, [activeIndex, fullscreen]);
 
-  const handleNext = (e?: React.MouseEvent) => {
-    e?.stopPropagation();
-    if (activeVideoIndex !== null) {
-      const next = (activeVideoIndex + 1) % filteredVideos.length;
-      setActiveVideoIndex(next);
-      setIsPlaying(true);
-    }
+  const open = (index: number) => {
+    setActiveIndex(index);
+    setPlaying(true);
+    setFullscreen(false);
   };
 
-  const handlePrev = (e?: React.MouseEvent) => {
-    e?.stopPropagation();
-    if (activeVideoIndex !== null) {
-      const prev = (activeVideoIndex - 1 + filteredVideos.length) % filteredVideos.length;
-      setActiveVideoIndex(prev);
-      setIsPlaying(true);
-    }
+  const step = (delta: number) => {
+    if (activeIndex === null) return;
+    setActiveIndex((activeIndex + delta + list.length) % list.length);
+    setPlaying(true);
   };
 
   const togglePlay = () => {
-    if (videoRef.current) {
-      if (videoRef.current.paused) {
-        videoRef.current.play();
-        setIsPlaying(true);
-      } else {
-        videoRef.current.pause();
-        setIsPlaying(false);
-      }
+    const node = videoRef.current;
+    if (!node) return;
+    if (node.paused) {
+      node.play();
+      setPlaying(true);
+    } else {
+      node.pause();
+      setPlaying(false);
     }
   };
 
   const toggleMute = () => {
-    if (videoRef.current) {
-      videoRef.current.muted = !videoRef.current.muted;
-      setIsMuted(videoRef.current.muted);
-    }
+    const node = videoRef.current;
+    if (!node) return;
+    node.muted = !node.muted;
+    setMuted(node.muted);
   };
 
   return (
-    <div className={`flex-1 min-h-0 w-full flex flex-col justify-between overflow-hidden pb-16 select-none ${
-      isDark ? 'bg-zinc-950 text-white' : 'bg-zinc-50 text-zinc-900'
-    }`}>
-      <AppHeader
-        title="Videos"
-        subtitle="Visual Motion & Technical Reels"
-        rightAction={
-          <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-400 border border-blue-500/30">
-            {videos.length} Videos
-          </span>
+    <StudioScreen>
+      <StudioTopBar
+        actions={
+          <StudioIconButton label="Play the reel" onClick={() => open(0)}>
+            <Play size={16} strokeWidth={1.9} />
+          </StudioIconButton>
         }
       />
 
-      {/* Category Filter Tabs */}
-      <div className="px-3.5 pt-2 pb-2 flex gap-2 overflow-x-auto no-scrollbar border-b border-white/5">
-        {categories.map((cat) => (
-          <button
-            key={cat}
-            onClick={() => setSelectedCategory(cat)}
-            className={`px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap transition-all ${
-              selectedCategory === cat
-                ? 'bg-blue-600 text-white shadow-md'
-                : isDark
-                ? 'bg-zinc-900/90 text-zinc-400  border border-white/5'
-                : 'bg-zinc-200 text-zinc-700  border border-zinc-300'
-            }`}
-          >
-            {cat}
-          </button>
+      <StudioHeadline title="Videos" caption={`${videos.length} rendered motion studies, ${list.length} in this view.`} />
+
+      <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1" style={{ scrollbarWidth: 'none' }}>
+        {categories.map((entry) => (
+          <StudioChip key={entry} active={entry === category} onClick={() => setCategory(entry)}>
+            {entry}
+          </StudioChip>
         ))}
       </div>
 
-      {/* Videos List / Grid */}
-      <div className="flex-1 overflow-y-auto no-scrollbar p-3.5 space-y-3.5">
-        {filteredVideos.map((video, idx) => (
-          <motion.div
-            key={video.id}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: idx * 0.05 }}
-            onClick={() => handleOpenVideo(idx)}
-            className={`group rounded-3xl border overflow-hidden cursor-pointer shadow-lg transition-all active:scale-[0.98] ${
-              isDark
-                ? 'bg-zinc-900/80 border-white/10 '
-                : 'bg-white border-zinc-200  shadow-sm'
-            }`}
-          >
-            {/* Video Preview Container */}
-            <div className="relative w-full aspect-video bg-black overflow-hidden flex items-center justify-center">
-              <video
-                muted
-                playsInline
-                preload="metadata"
-                className="w-full h-full object-cover  transition-transform duration-500 opacity-80 "
-              >
-                {resolveMediaWebm(video.url) && (
-                  <source src={resolveMediaWebm(video.url)} type="video/webm" />
-                )}
+      <div className="flex flex-col gap-3">
+        {list.map((video, index) => (
+          <StudioCard key={video.id} onClick={() => open(index)} padded={false} className="overflow-hidden">
+            <div className="relative w-full" style={{ aspectRatio: '16 / 9', background: '#000' }}>
+              <video muted playsInline preload="metadata" className="h-full w-full object-cover">
+                {resolveMediaWebm(video.url) ? <source src={resolveMediaWebm(video.url)} type="video/webm" /> : null}
                 <source src={video.url} type="video/mp4" />
               </video>
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-
-              {/* Play Icon Pill */}
-              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                <div className="w-12 h-12 rounded-full bg-blue-600/90 text-white flex items-center justify-center shadow-xl  transition-transform backdrop-blur-sm">
-                  <Play className="w-5 h-5 fill-white translate-x-0.5" />
-                </div>
-              </div>
-
-              {/* Duration Badge */}
-              <div className="absolute top-3 right-3 px-2 py-0.5 rounded-lg bg-black/70 backdrop-blur-md border border-white/10 text-[10px] font-mono font-semibold text-white flex items-center gap-1">
-                <Clock className="w-3 h-3 text-blue-400" />
-                <span>{video.duration}</span>
-              </div>
-
-              {/* Category Badge */}
-              <div className="absolute top-3 left-3 px-2 py-0.5 rounded-lg bg-blue-500/80 backdrop-blur-md text-[10px] font-semibold text-white uppercase tracking-wider">
-                {video.category}
-              </div>
-
-              {/* Bottom Video Title Overlay */}
-              <div className="absolute bottom-2.5 left-3 right-3 text-left">
-                <h3 className="text-sm font-bold text-white tracking-tight drop-shadow truncate">
-                  {video.title}
-                </h3>
-              </div>
-            </div>
-
-            {/* Video Card Details */}
-            <div className="p-3.5 space-y-1 text-left">
-              <p className={`text-xs leading-relaxed ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
-                {video.description}
-              </p>
-              <div className="pt-1 flex items-center justify-end text-[10px] text-zinc-500">
-                <span className="text-blue-400 font-medium flex items-center gap-1">
-                  <Film className="w-3 h-3" /> Tap to Watch
+              <div className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+                <span
+                  className="flex items-center justify-center rounded-full"
+                  style={{ width: 46, height: 46, background: 'rgba(255,255,255,0.9)', color: '#111113' }}
+                >
+                  <Play size={18} strokeWidth={2.2} style={{ marginLeft: 2 }} />
                 </span>
               </div>
+              <span
+                className="st-pill absolute"
+                style={{ top: 10, right: 10, background: 'rgba(0,0,0,0.55)', color: '#fff' }}
+              >
+                {video.duration}
+              </span>
             </div>
-          </motion.div>
+
+            <div className="flex flex-col gap-1.5" style={{ padding: 15 }}>
+              <div className="flex items-center justify-between gap-2">
+                <StudioChip>{video.category}</StudioChip>
+                <span className="st-caption">{String(index + 1).padStart(2, '0')}</span>
+              </div>
+              <h3 className="st-heading">{video.title}</h3>
+              <p className="st-caption" style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+                {video.description}
+              </p>
+            </div>
+          </StudioCard>
         ))}
       </div>
 
-      {/* Fullscreen Video Modal Player */}
       <AnimatePresence>
-        {activeVideo && (
+        {active && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.93, y: 36 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.93, y: 36 }}
-            transition={{ type: 'spring', stiffness: 350, damping: 30 }}
-            className="absolute inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col justify-between"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 24 }}
+            transition={IOS_SPRING_SNAP}
+            className="absolute inset-0 z-50 flex flex-col"
+            style={{ background: '#000', color: '#fff' }}
           >
-            {/* Modal Header, hidden in fullscreen so the video owns the screen */}
-            {!isFullscreen && (
-              <div className="p-4 flex items-center justify-between border-b border-white/10">
-                <div className="flex-1 truncate pr-2 text-left">
-                  <span className="text-[10px] font-semibold text-blue-400 uppercase tracking-wider">
-                    {activeVideo.category} · {activeVideo.duration}
-                  </span>
-                  <h2 className="text-sm font-bold text-white truncate">
-                    {activeVideo.title}
+            {!fullscreen && (
+              <div className="flex items-start justify-between gap-3 px-4 pb-3 pt-4">
+                <div className="min-w-0">
+                  <p style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', opacity: 0.6 }}>
+                    {active.category} · {active.duration}
+                  </p>
+                  <h2 style={{ fontSize: 16, fontWeight: 600, letterSpacing: '-0.01em' }} className="truncate">
+                    {active.title}
                   </h2>
                 </div>
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="flex shrink-0 items-center gap-2">
                   <button
-                    onClick={() => setIsFullscreen(true)}
+                    type="button"
+                    onClick={() => setFullscreen(true)}
                     aria-label="Fullscreen"
-                    className="w-8 h-8 rounded-full bg-white/10  flex items-center justify-center text-white transition-colors"
+                    className="flex h-9 w-9 items-center justify-center rounded-full"
+                    style={{ background: 'rgba(255,255,255,0.14)' }}
                   >
-                    <Maximize2 className="w-4 h-4" />
+                    <Maximize2 size={16} strokeWidth={1.9} />
                   </button>
                   <button
-                    onClick={handleCloseModal}
-                    aria-label="Close"
-                    className="w-8 h-8 rounded-full bg-white/10  flex items-center justify-center text-white transition-colors"
+                    type="button"
+                    onClick={() => setActiveIndex(null)}
+                    aria-label="Close player"
+                    className="flex h-9 w-9 items-center justify-center rounded-full"
+                    style={{ background: 'rgba(255,255,255,0.14)' }}
                   >
-                    <X className="w-5 h-5" />
+                    <X size={17} strokeWidth={2} />
                   </button>
                 </div>
               </div>
             )}
 
-            {/* Main Video Screen */}
-            <div className={`relative flex-1 flex items-center justify-center ${isFullscreen ? '' : 'p-3'}`}>
+            <div className="relative flex flex-1 items-center justify-center px-2">
               <video
                 ref={videoRef}
                 autoPlay
                 playsInline
                 controls
                 controlsList="nofullscreen nodownload noremoteplayback"
-                onPlay={() => setIsPlaying(true)}
-                onPause={() => setIsPlaying(false)}
-                className={
-                  isFullscreen
-                    ? 'absolute inset-0 w-full h-full bg-black object-contain'
-                    : 'w-full max-h-[65vh] rounded-2xl shadow-2xl bg-black object-contain'
-                }
+                onPlay={() => setPlaying(true)}
+                onPause={() => setPlaying(false)}
+                className={fullscreen ? 'h-full w-full object-contain' : 'max-h-[62vh] w-full rounded-2xl object-contain'}
               >
-                {resolveMediaWebm(activeVideo.url) && (
-                  <source src={resolveMediaWebm(activeVideo.url)} type="video/webm" />
-                )}
-                <source src={activeVideo.url} type="video/mp4" />
+                {resolveMediaWebm(active.url) ? <source src={resolveMediaWebm(active.url)} type="video/webm" /> : null}
+                <source src={active.url} type="video/mp4" />
               </video>
 
-              {/* Fullscreen exit affordance */}
-              {isFullscreen && (
+              {fullscreen ? (
                 <button
-                  onClick={() => setIsFullscreen(false)}
+                  type="button"
+                  onClick={() => setFullscreen(false)}
                   aria-label="Exit fullscreen"
-                  className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/55  border border-white/15 flex items-center justify-center text-white transition-colors backdrop-blur-md"
+                  className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full"
+                  style={{ background: 'rgba(0,0,0,0.55)' }}
                 >
-                  <X className="w-5 h-5" />
+                  <X size={17} strokeWidth={2} />
                 </button>
-              )}
-
-              {!isFullscreen && (
+              ) : (
                 <>
-                  {/* Prev / Next Floating Arrows */}
                   <button
-                    onClick={handlePrev}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60  border border-white/10 flex items-center justify-center text-white transition-all backdrop-blur-md"
+                    type="button"
+                    onClick={() => step(-1)}
+                    aria-label="Previous video"
+                    className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full"
+                    style={{ background: 'rgba(0,0,0,0.55)' }}
                   >
-                    <ChevronLeft className="w-5 h-5" />
+                    <ChevronLeft size={18} strokeWidth={2} />
                   </button>
                   <button
-                    onClick={handleNext}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60  border border-white/10 flex items-center justify-center text-white transition-all backdrop-blur-md"
+                    type="button"
+                    onClick={() => step(1)}
+                    aria-label="Next video"
+                    className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full"
+                    style={{ background: 'rgba(0,0,0,0.55)' }}
                   >
-                    <ChevronRight className="w-5 h-5" />
+                    <ChevronRight size={18} strokeWidth={2} />
                   </button>
                 </>
               )}
             </div>
 
-            {/* Video Footer Info */}
-            {!isFullscreen && (
-              <div className="p-4 bg-zinc-900/80 border-t border-white/10 text-left space-y-1.5">
-                <p className="text-xs text-zinc-300 leading-relaxed">
-                  {activeVideo.description}
-                </p>
-                <div className="flex items-center justify-end text-[10px] text-zinc-500 pt-1">
-                  <span>Video {(activeVideoIndex ?? 0) + 1} of {filteredVideos.length}</span>
+            {!fullscreen && (
+              <div className="flex flex-col gap-3 px-4 pb-6 pt-3">
+                <p style={{ fontSize: 13, lineHeight: 1.5, opacity: 0.78 }}>{active.description}</p>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={togglePlay}
+                    aria-label={playing ? 'Pause' : 'Play'}
+                    className="flex h-10 flex-1 items-center justify-center gap-2 rounded-full"
+                    style={{ background: '#fff', color: '#111113', fontSize: 13, fontWeight: 600 }}
+                  >
+                    {playing ? <Pause size={15} strokeWidth={2} /> : <Play size={15} strokeWidth={2} />}
+                    {playing ? 'Pause' : 'Play'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={toggleMute}
+                    aria-label={muted ? 'Unmute' : 'Mute'}
+                    className="flex h-10 items-center justify-center gap-2 rounded-full px-4"
+                    style={{ background: 'rgba(255,255,255,0.14)', fontSize: 13, fontWeight: 600 }}
+                  >
+                    {muted ? 'Muted' : 'Sound'}
+                  </button>
                 </div>
+                <p style={{ fontSize: 11, opacity: 0.5 }}>
+                  Video {(activeIndex ?? 0) + 1} of {list.length}
+                </p>
               </div>
             )}
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+    </StudioScreen>
   );
 };
 
 export default VideosApp;
-

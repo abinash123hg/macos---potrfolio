@@ -1,97 +1,170 @@
-import React from 'react';
-import { Building2, MapPin, Calendar, CheckCircle2 } from 'lucide-react';
-import { AppHeader } from '../components/ui/AppHeader';
+import React, { useState } from 'react';
+import { Building2, CheckCircle2, Cpu, MapPin, Briefcase } from 'lucide-react';
+import {
+  StudioScreen,
+  StudioTopBar,
+  StudioHeadline,
+  StudioSection,
+  StudioCard,
+  StudioChip,
+  StudioStatStrip,
+  StudioButton,
+  StudioTab
+} from '../components/studio';
 import { PORTFOLIO_DATA } from '../data/portfolio';
 import { useOSStore } from '../store/useOSStore';
 
-export const ExperienceApp: React.FC = () => {
-  const { theme } = useOSStore();
-  const isDark = theme === 'dark';
+const TABS: StudioTab[] = [
+  { id: 'roles', label: 'Roles', icon: <Briefcase /> },
+  { id: 'impact', label: 'Work', icon: <CheckCircle2 /> },
+  { id: 'stack', label: 'Stack', icon: <Cpu /> }
+];
 
-  const muted = isDark ? 'text-zinc-400' : 'text-zinc-500';
-  const primary = isDark ? 'text-white' : 'text-zinc-900';
+export const ExperienceApp: React.FC = () => {
+  const { openApp } = useOSStore();
+  const [tab, setTab] = useState('roles');
+  const roles = PORTFOLIO_DATA.experience;
+  const primary = roles[0];
 
   return (
-    <div className="flex-1 min-h-0 w-full flex flex-col overflow-y-auto no-scrollbar pb-16">
-      <AppHeader title="Experience" subtitle="Career & Internships" />
+    <StudioScreen tabs={TABS} activeTab={tab} onTabChange={setTab}>
+      <StudioTopBar />
 
-      <div className="p-4 space-y-4">
-        {PORTFOLIO_DATA.experience.map((item, idx) => (
-          <div
-            key={item.id}
-            className={`p-4 rounded-3xl border shadow-xl relative ${
-              isDark ? 'bg-zinc-900/80 border-white/10 text-white' : 'bg-white border-zinc-200 text-zinc-900'
-            }`}
-          >
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-teal-500 via-emerald-600 to-green-700 flex items-center justify-center text-white shadow-md">
-                  <Building2 className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className={`text-sm font-bold tracking-tight ${primary}`}>
-                    {item.company}
-                  </h3>
-                  <p className="text-xs font-semibold text-emerald-500 mt-0.5">{item.role}</p>
-                </div>
-              </div>
-              <span
-                className={`text-[10px] font-medium px-2 py-0.5 rounded-full ${
-                  isDark ? 'bg-white/10 text-zinc-300' : 'bg-zinc-100 text-zinc-600'
-                }`}
-              >
-                {idx === 0 ? 'Present' : 'Completed'}
-              </span>
-            </div>
+      {tab === 'roles' && (
+        <>
+          <StudioHeadline title="Experience" caption="Where the work has been done so far, with dates and scope." />
 
-            <div className={`mt-3 flex items-center gap-3 text-xs ${muted}`}>
-              <div className="flex items-center gap-1">
-                <Calendar className={`w-3.5 h-3.5 ${isDark ? 'text-zinc-500' : 'text-zinc-400'}`} />
-                <span>{item.period}</span>
-              </div>
-              <div className="flex items-center gap-1">
-                <MapPin className={`w-3.5 h-3.5 ${isDark ? 'text-zinc-500' : 'text-zinc-400'}`} />
-                <span>{item.location}</span>
-              </div>
-            </div>
+          <StudioStatStrip
+            stats={[
+              { value: String(roles.length), label: 'Role' },
+              { value: '4', label: 'ML projects' },
+              { value: '0.83', label: 'Best R²' }
+            ]}
+          />
 
-            <div
-              className={`mt-3.5 pt-3 border-t space-y-2 text-xs ${
-                isDark ? 'border-white/10 text-zinc-300' : 'border-zinc-200 text-zinc-700'
-              }`}
-            >
-              <h4 className={`text-[10px] font-bold uppercase tracking-wider ${muted}`}>
-                Key Contributions & Responsibilities
-              </h4>
-              {item.responsibilities.map((resp, i) => (
-                <div key={i} className="flex items-start gap-2 leading-relaxed">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
-                  <span>{resp}</span>
-                </div>
-              ))}
-            </div>
-
-            <div
-              className={`mt-3.5 pt-3 border-t flex flex-wrap gap-1 ${
-                isDark ? 'border-white/10' : 'border-zinc-200'
-              }`}
-            >
-              {item.skills.map((skill) => (
-                <span
-                  key={skill}
-                  className={`px-2 py-0.5 rounded-lg border text-[10px] font-medium ${
-                    isDark
-                      ? 'bg-white/5 border-white/10 text-zinc-300'
-                      : 'bg-zinc-100 border-zinc-200 text-zinc-700'
-                  }`}
-                >
-                  {skill}
+          {roles.map((role) => (
+            <StudioCard key={role.id} className="flex flex-col gap-3">
+              <div className="flex items-start gap-3">
+                <span className="st-row__lead">
+                  <Building2 size={18} strokeWidth={1.8} />
                 </span>
+                <div className="flex flex-1 flex-col gap-0.5">
+                  <h2 className="st-heading">{role.role}</h2>
+                  <span className="st-caption">{role.company}</span>
+                </div>
+                <StudioChip active>{role.period.includes('Present') ? 'Current' : 'Past'}</StudioChip>
+              </div>
+
+              <div className="flex flex-wrap gap-1.5">
+                <StudioChip icon={<MapPin size={12} strokeWidth={2} />}>{role.location}</StudioChip>
+                <StudioChip>{role.period}</StudioChip>
+              </div>
+
+              <div className="st-divider" />
+
+              <div className="flex flex-wrap gap-1.5">
+                {role.skills.map((skill) => (
+                  <StudioChip key={skill}>{skill}</StudioChip>
+                ))}
+              </div>
+            </StudioCard>
+          ))}
+
+          <StudioButton variant="solid" full onClick={() => openApp('contact')}>
+            Ask about the work
+          </StudioButton>
+        </>
+      )}
+
+      {tab === 'impact' && (
+        <>
+          <StudioHeadline title="What was delivered" caption={primary ? `${primary.company}, ${primary.period}` : 'Delivered work'} />
+
+          <StudioSection title="Responsibilities">
+            <StudioCard padded={false}>
+              {(primary?.responsibilities ?? []).map((item) => (
+                <div key={item} className="st-row" style={{ alignItems: 'flex-start' }}>
+                  <span className="st-row__body">
+                    <span className="st-row__caption" style={{ whiteSpace: 'normal', fontSize: 13.5, color: 'var(--st-ink-2)' }}>
+                      {item}
+                    </span>
+                  </span>
+                </div>
+              ))}
+            </StudioCard>
+          </StudioSection>
+
+          <StudioSection title="Models trained" action={{ label: 'Projects', onClick: () => openApp('projects') }}>
+            <StudioCard padded={false}>
+              <div className="st-row">
+                <span className="st-row__body">
+                  <span className="st-row__title">Used-car price regression</span>
+                  <span className="st-row__caption">Random Forest, R² 0.83, scored with MAE and RMSE</span>
+                </span>
+              </div>
+              <div className="st-row">
+                <span className="st-row__body">
+                  <span className="st-row__title">Breast cancer classification</span>
+                  <span className="st-row__caption">Neural network over a cleaned feature set</span>
+                </span>
+              </div>
+              <div className="st-row">
+                <span className="st-row__body">
+                  <span className="st-row__title">Diabetes risk classification</span>
+                  <span className="st-row__caption">Pipeline with preprocessing and threshold tuning</span>
+                </span>
+              </div>
+              <div className="st-row">
+                <span className="st-row__body">
+                  <span className="st-row__title">IPL match outcome</span>
+                  <span className="st-row__caption">One-hot encoded categorical model</span>
+                </span>
+              </div>
+            </StudioCard>
+          </StudioSection>
+        </>
+      )}
+
+      {tab === 'stack' && (
+        <>
+          <StudioHeadline title="Tools used" caption="The stack behind the internship work." />
+
+          <StudioSection title="Internship stack">
+            <div className="flex flex-wrap gap-1.5">
+              {(primary?.skills ?? []).map((skill) => (
+                <StudioChip key={skill}>{skill}</StudioChip>
               ))}
             </div>
-          </div>
-        ))}
-      </div>
-    </div>
+          </StudioSection>
+
+          <StudioSection title="Where it is documented">
+            <StudioCard padded={false}>
+              <div
+                className="st-row st-row--tap"
+                role="button"
+                tabIndex={0}
+                onClick={() => openApp('resume')}
+              >
+                <span className="st-row__body">
+                  <span className="st-row__title">Resume</span>
+                  <span className="st-row__caption">One page, sections in the same order as this app</span>
+                </span>
+              </div>
+              <div
+                className="st-row st-row--tap"
+                role="button"
+                tabIndex={0}
+                onClick={() => openApp('skills')}
+              >
+                <span className="st-row__body">
+                  <span className="st-row__title">Skills</span>
+                  <span className="st-row__caption">Depth per area, including what is still being learned</span>
+                </span>
+              </div>
+            </StudioCard>
+          </StudioSection>
+        </>
+      )}
+    </StudioScreen>
   );
 };

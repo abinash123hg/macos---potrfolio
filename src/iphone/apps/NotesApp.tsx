@@ -1,6 +1,16 @@
-import React, { useState } from 'react';
-import { StickyNote, ChevronRight, Search, Copy, CheckCircle2, X } from 'lucide-react';
-import { AppHeader } from '../components/ui/AppHeader';
+import React, { useEffect, useState } from 'react';
+import { Check, Copy, Layers, Search, StickyNote, X } from 'lucide-react';
+import {
+  StudioScreen,
+  StudioTopBar,
+  StudioHeadline,
+  StudioSection,
+  StudioCard,
+  StudioChip,
+  StudioEmpty,
+  StudioIconButton,
+  StudioTab
+} from '../components/studio';
 import { useOSStore } from '../store/useOSStore';
 import { PORTFOLIO_DATA } from '../data/portfolio';
 
@@ -18,111 +28,152 @@ const NOTES: NoteItem[] = PORTFOLIO_DATA.notes.map((note) => ({
   snippet: note.content.split('\n')[0]
 }));
 
+const TABS: StudioTab[] = [
+  { id: 'all', label: 'Notes', icon: <StickyNote /> },
+  { id: 'topics', label: 'Topics', icon: <Layers /> }
+];
 
 export const NotesApp: React.FC = () => {
-  const { theme } = useOSStore();
-  const [selectedNote, setSelectedNote] = useState<NoteItem | null>(null);
+  const [tab, setTab] = useState('all');
+  const [selected, setSelected] = useState<NoteItem | null>(null);
   const [copied, setCopied] = useState(false);
   const [query, setQuery] = useState('');
-  const isDark = theme === 'dark';
 
-  React.useEffect(() => {
+  useEffect(() => {
     const onEdgeBack = (event: Event) => {
-      if (!selectedNote) return;
+      if (!selected) return;
       event.preventDefault();
-      setSelectedNote(null);
+      setSelected(null);
     };
     window.addEventListener('ios:edge-back', onEdgeBack);
     return () => window.removeEventListener('ios:edge-back', onEdgeBack);
-  }, [selectedNote]);
+  }, [selected]);
 
-  const filteredNotes = NOTES.filter(
-    (n) =>
-      n.title.toLowerCase().includes(query.toLowerCase()) ||
-      n.snippet.toLowerCase().includes(query.toLowerCase()) ||
-      n.content.toLowerCase().includes(query.toLowerCase())
-  );
+  const filtered = NOTES.filter((note) => {
+    const q = query.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      note.title.toLowerCase().includes(q) ||
+      note.snippet.toLowerCase().includes(q) ||
+      note.category.toLowerCase().includes(q)
+    );
+  });
 
-  const handleCopy = (text: string) => {
-    navigator.clipboard?.writeText(text);
+  const copyNote = () => {
+    if (!selected) return;
+    navigator.clipboard?.writeText(selected.content);
     setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    window.setTimeout(() => setCopied(false), 1800);
   };
 
+  const topics = Array.from(new Set(NOTES.map((note) => note.category)));
+
+  if (selected) {
+    return (
+      <StudioScreen>
+        <StudioTopBar
+          onBack={() => setSelected(null)}
+          backLabel="Notes"
+          actions={
+            <StudioIconButton label="Copy note" onClick={copyNote}>
+              {copied ? <Check size={16} strokeWidth={2} /> : <Copy size={16} strokeWidth={1.8} />}
+            </StudioIconButton>
+          }
+        />
+        <StudioHeadline title={selected.title} caption={`${selected.category} · ${selected.date}`} />
+        <StudioCard>
+          <p className="st-body" style={{ whiteSpace: 'pre-wrap' }}>
+            {selected.content}
+          </p>
+        </StudioCard>
+      </StudioScreen>
+    );
+  }
+
   return (
-    <div className="flex-1 min-h-0 w-full flex flex-col justify-between overflow-hidden pb-16">
-      <AppHeader
-        title={selectedNote ? 'Note' : 'Notes'}
-        subtitle={selectedNote ? selectedNote.category : `${NOTES.length} Technical Notes`}
-        onBack={selectedNote ? () => setSelectedNote(null) : undefined}
-        backLabel={selectedNote ? 'Notes' : 'Home'}
-        rightAction={
-          selectedNote && (
-            <button
-              onClick={() => handleCopy(selectedNote.content)}
-              className="p-1.5 rounded-full  text-amber-400"
-              title="Copy Note"
-            >
-              {copied ? <CheckCircle2 className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
-            </button>
-          )
-        }
-      />
+    <StudioScreen tabs={TABS} activeTab={tab} onTabChange={setTab}>
+      <StudioTopBar />
 
-      {selectedNote ? (
-        /* Note Detail Screen */
-        <div className="flex-1 p-4 overflow-y-auto no-scrollbar space-y-3">
-          <div className="text-[11px] text-zinc-400 font-mono">{selectedNote.date}</div>
-          <h2 className="text-base font-bold text-amber-400">{selectedNote.title}</h2>
-          <div
-            className={`p-4 rounded-3xl border whitespace-pre-wrap font-sans text-xs leading-relaxed ${
-              isDark ? 'bg-zinc-900/80 border-white/10 text-zinc-200' : 'bg-white border-zinc-200 text-zinc-800'
-            }`}
-          >
-            {selectedNote.content}
-          </div>
-        </div>
-      ) : (
-        /* Notes List Screen */
-        <div className="flex-1 flex flex-col overflow-hidden">
-          {/* Search bar */}
-          <div className="p-3 pb-2">
-            <div className="relative">
-              <Search className="w-3.5 h-3.5 absolute left-3 top-3 text-zinc-400" />
-              <input
-                type="text"
-                placeholder="Search notes..."
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 rounded-2xl bg-zinc-800/80 border border-white/10 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500"
-              />
-            </div>
-          </div>
+      {tab === 'all' && (
+        <>
+          <StudioHeadline title="Notes" caption={`${NOTES.length} working notes on retrieval, OCR and evaluation.`} />
 
-          <div className="flex-1 p-3 overflow-y-auto no-scrollbar space-y-2.5">
-            {filteredNotes.map((note) => (
-              <div
-                key={note.id}
-                onClick={() => setSelectedNote(note)}
-                className={`p-3.5 rounded-2xl border shadow-sm cursor-pointer transition-all  ${
-                  isDark ? 'bg-zinc-900/70 border-white/10 text-white' : 'bg-white border-zinc-200 text-zinc-900'
-                }`}
+          <div className="relative">
+            <Search
+              size={15}
+              strokeWidth={1.9}
+              className="absolute left-3 top-1/2 -translate-y-1/2"
+              style={{ color: 'var(--st-muted)' }}
+              aria-hidden="true"
+            />
+            <input
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search the notes"
+              aria-label="Search notes"
+              className="st-input"
+              style={{ paddingLeft: 36, paddingRight: query ? 36 : 14 }}
+            />
+            {query ? (
+              <button
+                type="button"
+                onClick={() => setQuery('')}
+                aria-label="Clear search"
+                className="absolute right-3 top-1/2 -translate-y-1/2"
+                style={{ color: 'var(--st-muted)' }}
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] text-amber-400 font-semibold uppercase tracking-wider">
-                    {note.category}
-                  </span>
-                  <span className="text-[10px] text-zinc-500">{note.date}</span>
+                <X size={15} strokeWidth={2.2} />
+              </button>
+            ) : null}
+          </div>
+
+          <div className="flex flex-col gap-3">
+            {filtered.map((note) => (
+              <StudioCard key={note.id} onClick={() => setSelected(note)} className="flex flex-col gap-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <StudioChip>{note.category}</StudioChip>
+                  <span className="st-caption">{note.date}</span>
                 </div>
-                <h3 className="text-xs font-bold mt-1 tracking-tight truncate">{note.title}</h3>
-                <p className="text-[11px] text-zinc-400 mt-0.5 line-clamp-2 leading-relaxed">
+                <h3 className="st-heading">{note.title}</h3>
+                <p
+                  className="st-caption"
+                  style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}
+                >
                   {note.snippet}
                 </p>
-              </div>
+              </StudioCard>
             ))}
+            {filtered.length === 0 && <StudioEmpty title="No note matches" caption="Try retrieval, OCR or evaluation." />}
           </div>
-        </div>
+        </>
       )}
-    </div>
+
+      {tab === 'topics' && (
+        <>
+          <StudioHeadline title="By topic" caption="Grouped the way the work was done." />
+
+          {topics.map((topic) => (
+            <StudioSection key={topic} title={topic}>
+              <StudioCard padded={false}>
+                {NOTES.filter((note) => note.category === topic).map((note) => (
+                  <div
+                    key={note.id}
+                    className="st-row st-row--tap"
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setSelected(note)}
+                  >
+                    <span className="st-row__body">
+                      <span className="st-row__title">{note.title}</span>
+                      <span className="st-row__caption">{note.date}</span>
+                    </span>
+                  </div>
+                ))}
+              </StudioCard>
+            </StudioSection>
+          ))}
+        </>
+      )}
+    </StudioScreen>
   );
 };

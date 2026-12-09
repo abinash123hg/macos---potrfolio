@@ -4339,6 +4339,82 @@ html.light .ios-navbar--raised {
   stroke-width: 1.7;
 }
 
+/* ----------------------------------------------------------------- switch  */
+
+/* A monochrome switch. iOS green is the one place a system colour belongs, but
+   the Studio surface keeps a single accent, so on equals ink. */
+.st-switch {
+  position: relative;
+  width: 48px;
+  height: 28px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: var(--st-surface-2);
+  box-shadow: inset 0 0 0 1px var(--st-line);
+  transition: background-color 180ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.st-switch[aria-checked='true'] {
+  background: var(--st-ink);
+  box-shadow: none;
+}
+
+.st-switch__knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--st-surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+  transition: transform 180ms cubic-bezier(0.32, 0.72, 0, 1), background-color 180ms;
+}
+
+.st-switch[aria-checked='true'] .st-switch__knob {
+  transform: translateX(20px);
+  background: var(--st-bg);
+}
+
+/* Range input, drawn in ink so it matches the segmented control. */
+.st-range {
+  width: 100%;
+  height: 22px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+}
+
+.st-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--st-surface-2);
+}
+
+.st-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;
+  border-radius: 999px;
+  background: var(--st-ink);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.24);
+}
+
+.st-range::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--st-surface-2);
+}
+
+.st-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--st-ink);
+}
+
 /* ------------------------------------------------------------------- misc  */
 
 .st-empty {

@@ -1,222 +1,229 @@
 import React, { useState } from 'react';
+import { Check, Download, FileText, Share2, Briefcase, GraduationCap, Boxes, Award } from 'lucide-react';
 import {
-  FileText,
-  Download,
-  Share2,
-  ExternalLink,
-  CheckCircle2,
-  GraduationCap,
-  Briefcase,
-  Boxes,
-  Cpu,
-  Award,
-  Sparkles
-} from 'lucide-react';
-import { AppHeader } from '../components/ui/AppHeader';
+  StudioScreen,
+  StudioTopBar,
+  StudioHeadline,
+  StudioSection,
+  StudioCard,
+  StudioChip,
+  StudioButton,
+  StudioIconButton,
+  StudioRow,
+  StudioTab
+} from '../components/studio';
 import { PORTFOLIO_DATA } from '../data/portfolio';
 import { useOSStore } from '../store/useOSStore';
 
+const TABS: StudioTab[] = [
+  { id: 'preview', label: 'Preview', icon: <FileText /> },
+  { id: 'sections', label: 'Sections', icon: <Boxes /> },
+  { id: 'download', label: 'Download', icon: <Download /> }
+];
+
 export const ResumeApp: React.FC = () => {
-  const { setDynamicIslandMode, theme } = useOSStore();
+  const { setDynamicIslandMode, openApp } = useOSStore();
+  const [tab, setTab] = useState('preview');
   const [downloading, setDownloading] = useState(false);
   const [shared, setShared] = useState(false);
-  const isDark = theme === 'dark';
+  const { personal, education, experience, projects, certifications } = PORTFOLIO_DATA;
 
-  const handleDownload = () => {
+  const download = () => {
     setDownloading(true);
     setDynamicIslandMode('resume');
-
     const link = document.createElement('a');
-    link.href = '/Abinash-Swain-Resume.pdf';
+    link.href = `/${personal.resumeFileName}`;
     link.download = 'Abinash_Swain_Resume.pdf';
     link.target = '_blank';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-
-    setTimeout(() => setDownloading(false), 2000);
+    window.setTimeout(() => setDownloading(false), 2000);
   };
 
-  const handleShare = () => {
+  const share = () => {
     if (navigator.share) {
-      navigator.share({
-        title: 'Abinash Swain - AI/ML Resume',
-        text: `${PORTFOLIO_DATA.personal.name}, ${PORTFOLIO_DATA.personal.title} Resume`,
-        url: window.location.href
-      }).catch(() => {});
-    } else {
-      navigator.clipboard?.writeText(window.location.href);
-      setShared(true);
-      setTimeout(() => setShared(false), 2000);
+      navigator
+        .share({
+          title: 'Abinash Swain, AI/ML engineer',
+          text: `${personal.name}, ${personal.title}`,
+          url: window.location.href
+        })
+        .catch(() => {});
+      return;
     }
+    navigator.clipboard?.writeText(window.location.href);
+    setShared(true);
+    window.setTimeout(() => setShared(false), 2000);
   };
 
   return (
-    <div className="flex-1 min-h-0 w-full flex flex-col overflow-y-auto no-scrollbar pb-16">
-      <AppHeader
-        title="Resume"
-        subtitle={PORTFOLIO_DATA.personal.resumeFileName}
-        rightAction={
-          <div className="flex items-center gap-2">
-            <button
-              onClick={handleShare}
-              className="p-1.5 rounded-full  text-blue-400 active:scale-95 transition-all"
-              title="Share"
-            >
-              {shared ? <CheckCircle2 className="w-4 h-4 text-emerald-400" /> : <Share2 className="w-4 h-4" />}
-            </button>
-            <button
-              onClick={handleDownload}
-              className="p-1.5 rounded-full  text-amber-400 active:scale-95 transition-all"
-              title="Download PDF"
-            >
-              <Download className="w-4 h-4" />
-            </button>
-          </div>
+    <StudioScreen tabs={TABS} activeTab={tab} onTabChange={setTab}>
+      <StudioTopBar
+        actions={
+          <>
+            <StudioIconButton label="Share this page" onClick={share}>
+              {shared ? <Check size={16} strokeWidth={2} /> : <Share2 size={16} strokeWidth={1.8} />}
+            </StudioIconButton>
+            <StudioIconButton label="Download PDF" onClick={download}>
+              <Download size={16} strokeWidth={1.8} />
+            </StudioIconButton>
+          </>
         }
       />
 
-      <div className="p-4 space-y-4">
-        {/* Document Header & Quick Actions */}
-        <div
-          className={`p-4 rounded-3xl border shadow-lg flex items-center justify-between ${
-            isDark ? 'bg-zinc-900/80 border-white/10 text-white' : 'bg-white border-zinc-200 text-zinc-900'
-          }`}
-        >
-          <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-amber-500/20 text-amber-400 border border-amber-500/30 flex items-center justify-center">
-              <FileText className="w-6 h-6" />
-            </div>
-            <div>
-              <h2 className="text-xs font-bold text-white tracking-tight">
-                {PORTFOLIO_DATA.personal.resumeFileName}
+      {tab === 'preview' && (
+        <>
+          <StudioHeadline title="Resume" caption={`${personal.resumeFileName} · one page`} />
+
+          <StudioCard className="flex flex-col gap-4" padded>
+            <div className="flex flex-col gap-1">
+              <h2 className="st-heading" style={{ fontSize: 19 }}>
+                {personal.name}
               </h2>
-              <p className="text-[11px] text-zinc-400">Updated for 2027 Opportunities</p>
+              <p className="st-caption">{personal.title}</p>
+              <p className="st-caption">
+                {personal.location} · {personal.email} · {personal.phone}
+              </p>
             </div>
-          </div>
 
-          <button
-            onClick={handleDownload}
-            disabled={downloading}
-            className="px-3 py-1.5 rounded-xl bg-amber-500  text-zinc-950 font-bold text-xs flex items-center gap-1.5 shadow-md active:scale-95 transition-all"
-          >
-            {downloading ? (
-              <span>Saving...</span>
-            ) : (
-              <>
-                <Download className="w-3.5 h-3.5" />
-                <span>Download</span>
-              </>
-            )}
-          </button>
-        </div>
+            <div className="st-divider" />
 
-        {/* Paper Document Preview Frame */}
-        <div className="p-5 rounded-3xl bg-zinc-900/90 border border-white/10 shadow-2xl text-left text-xs text-zinc-300 space-y-4 font-sans leading-relaxed">
-          {/* Header block */}
-          <div className="border-b border-white/10 pb-3">
-            <h1 className="text-lg font-bold text-white tracking-tight">{PORTFOLIO_DATA.personal.name}</h1>
-            <p className="text-xs font-semibold text-blue-400">{PORTFOLIO_DATA.personal.title}</p>
-            <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-zinc-400">
-              <span>{PORTFOLIO_DATA.personal.location}</span>
-              <span>•</span>
-              <span>{PORTFOLIO_DATA.personal.email}</span>
-              <span>•</span>
-              <span>{PORTFOLIO_DATA.personal.phone}</span>
+            <div className="flex flex-col gap-1.5">
+              <span className="st-label">Summary</span>
+              <p className="st-body">{personal.bio}</p>
             </div>
-          </div>
 
-          {/* Professional Summary */}
-          <div>
-            <h3 className="text-[11px] font-bold uppercase tracking-wider text-amber-400 mb-1 flex items-center gap-1">
-              <Sparkles className="w-3 h-3" />
-              <span>Summary</span>
-            </h3>
-            <p className="text-xs text-zinc-300">{PORTFOLIO_DATA.personal.bio}</p>
-          </div>
+            <div className="st-divider" />
 
-          {/* Education */}
-          <div>
-            <h3 className="text-[11px] font-bold uppercase tracking-wider text-blue-400 mb-1.5 flex items-center gap-1">
-              <GraduationCap className="w-3.5 h-3.5" />
-              <span>Education</span>
-            </h3>
-            <div className="space-y-1">
-              {PORTFOLIO_DATA.education.slice(0, 2).map((edu) => (
-                <div key={edu.id} className="space-y-0.5">
-                  <div className="flex justify-between font-semibold text-white">
-                    <span>{edu.institution}</span>
-                    {edu.cgpa && (
-                      <span className="text-emerald-400 font-mono">
-                        {edu.degree.toLowerCase().includes('b.tech') ? 'CGPA: ' : ''}
-                        {edu.cgpa}
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-[11px] text-zinc-400">
-                    {edu.degree}
-                    {edu.specialization ? ` (${edu.specialization})` : ''} • {edu.period}
-                  </p>
+            <div className="flex flex-col gap-2">
+              <span className="st-label">Education</span>
+              {education.slice(0, 2).map((entry: any) => (
+                <div key={entry.id} className="flex flex-col gap-0.5">
+                  <span className="st-row__title" style={{ whiteSpace: 'normal' }}>{entry.institution}</span>
+                  <span className="st-row__caption" style={{ whiteSpace: 'normal' }}>
+                    {entry.degree} · {entry.period}
+                    {entry.cgpa ? ` · CGPA ${entry.cgpa}` : ''}
+                  </span>
                 </div>
               ))}
             </div>
-          </div>
 
-          {/* Experience */}
-          <div>
-            <h3 className="text-[11px] font-bold uppercase tracking-wider text-emerald-400 mb-1.5 flex items-center gap-1">
-              <Briefcase className="w-3.5 h-3.5" />
-              <span>Experience</span>
-            </h3>
-            <div className="space-y-2.5">
-              {PORTFOLIO_DATA.experience.map((exp) => (
-                <div key={exp.id} className="space-y-0.5">
-                  <div className="flex justify-between font-semibold text-white">
-                    <span>{exp.company}, {exp.role}</span>
-                    <span className="text-[10px] text-zinc-400">{exp.period}</span>
-                  </div>
-                  <p className="text-[11px] text-zinc-300 line-clamp-2">
-                    {exp.responsibilities[0]}
-                  </p>
+            <div className="st-divider" />
+
+            <div className="flex flex-col gap-2">
+              <span className="st-label">Experience</span>
+              {experience.map((role: any) => (
+                <div key={role.id} className="flex flex-col gap-0.5">
+                  <span className="st-row__title" style={{ whiteSpace: 'normal' }}>
+                    {role.role}, {role.company}
+                  </span>
+                  <span className="st-row__caption">{role.period}</span>
+                  <span className="st-row__caption" style={{ whiteSpace: 'normal' }}>
+                    {role.responsibilities[0]}
+                  </span>
                 </div>
               ))}
             </div>
-          </div>
 
-          {/* Core Projects */}
-          <div>
-            <h3 className="text-[11px] font-bold uppercase tracking-wider text-purple-400 mb-1.5 flex items-center gap-1">
-              <Boxes className="w-3.5 h-3.5" />
-              <span>Featured Projects</span>
-            </h3>
-            <div className="space-y-2.5">
-              {PORTFOLIO_DATA.projects.map((proj) => (
-                <div key={proj.id} className="space-y-0.5">
-                  <div className="flex justify-between font-semibold text-white">
-                    <span>{proj.title}</span>
-                    <span className="text-[10px] text-blue-400">{proj.category}</span>
-                  </div>
-                  <p className="text-[11px] text-zinc-300">{proj.description}</p>
-                  <p className="text-[10px] text-zinc-400 font-mono">
-                    Tech: {proj.technologies.slice(0, 5).join(', ')}
-                  </p>
+            <div className="st-divider" />
+
+            <div className="flex flex-col gap-2">
+              <span className="st-label">Projects</span>
+              {projects.map((project: any) => (
+                <div key={project.id} className="flex flex-col gap-0.5">
+                  <span className="st-row__title" style={{ whiteSpace: 'normal' }}>{project.title}</span>
+                  <span className="st-row__caption" style={{ whiteSpace: 'normal' }}>{project.tagline}</span>
                 </div>
               ))}
             </div>
-          </div>
+          </StudioCard>
+        </>
+      )}
 
-          {/* Certifications Snapshot */}
-          <div>
-            <h3 className="text-[11px] font-bold uppercase tracking-wider text-amber-400 mb-1 flex items-center gap-1">
-              <Award className="w-3.5 h-3.5" />
-              <span>Verified Certifications</span>
-            </h3>
-            <p className="text-[11px] text-zinc-300">
-              {PORTFOLIO_DATA.certifications.map((c) => `${c.title} (${c.issuer})`).join(', ')}.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
+      {tab === 'sections' && (
+        <>
+          <StudioHeadline title="Sections" caption="Each section opens the app that holds the full detail." />
+
+          <StudioCard padded={false}>
+            <StudioRow
+              title="Summary"
+              caption={`${personal.primaryAreas.length} focus areas`}
+              leading={<FileText size={17} strokeWidth={1.8} />}
+              chevron
+              onClick={() => openApp('about')}
+            />
+            <StudioRow
+              title="Experience"
+              caption={`${experience.length} role, ${experience[0]?.company ?? ''}`}
+              leading={<Briefcase size={17} strokeWidth={1.8} />}
+              chevron
+              onClick={() => openApp('experience')}
+            />
+            <StudioRow
+              title="Education"
+              caption={`${education.length} programmes, CGPA ${personal.cgpa.split(' ')[0]}`}
+              leading={<GraduationCap size={17} strokeWidth={1.8} />}
+              chevron
+              onClick={() => openApp('education')}
+            />
+            <StudioRow
+              title="Projects"
+              caption={`${projects.length} systems with measured results`}
+              leading={<Boxes size={17} strokeWidth={1.8} />}
+              chevron
+              onClick={() => openApp('projects')}
+            />
+            <StudioRow
+              title="Certifications"
+              caption={`${certifications.length} credentials`}
+              leading={<Award size={17} strokeWidth={1.8} />}
+              chevron
+              onClick={() => openApp('certifications')}
+            />
+          </StudioCard>
+
+          <StudioSection title="Skills">
+            <div className="flex flex-wrap gap-1.5">
+              {personal.primaryAreas.map((area: string) => (
+                <StudioChip key={area}>{area}</StudioChip>
+              ))}
+            </div>
+          </StudioSection>
+        </>
+      )}
+
+      {tab === 'download' && (
+        <>
+          <StudioHeadline title="Download" caption="A single PDF, kept in step with the content of this site." />
+
+          <StudioCard className="flex items-center gap-3">
+            <span className="st-row__lead" style={{ width: 46, height: 46, borderRadius: 14 }}>
+              <FileText size={20} strokeWidth={1.7} />
+            </span>
+            <div className="flex flex-1 flex-col gap-0.5">
+              <span className="st-row__title" style={{ whiteSpace: 'normal' }}>{personal.resumeFileName}</span>
+              <span className="st-row__caption">PDF · one page · ATS readable</span>
+            </div>
+          </StudioCard>
+
+          <StudioButton variant="solid" full icon={<Download size={16} strokeWidth={1.9} />} onClick={download}>
+            {downloading ? 'Opening the file' : 'Download the PDF'}
+          </StudioButton>
+
+          <StudioSection title="Or read it here">
+            <StudioCard padded={false}>
+              <StudioRow title="Preview" caption="The same document, rendered as text" onClick={() => setTab('preview')} chevron />
+              <StudioRow
+                title="Share the portfolio"
+                caption={shared ? 'Link copied' : 'Copy a link to this site'}
+                onClick={share}
+                chevron
+              />
+            </StudioCard>
+          </StudioSection>
+        </>
+      )}
+    </StudioScreen>
   );
 };

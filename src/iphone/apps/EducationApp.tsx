@@ -1,80 +1,150 @@
-import React from 'react';
-import { GraduationCap, MapPin, Calendar } from 'lucide-react';
-import { AppHeader } from '../components/ui/AppHeader';
+import React, { useState } from 'react';
+import { GraduationCap, BookOpen, MapPin, Award } from 'lucide-react';
+import {
+  StudioScreen,
+  StudioTopBar,
+  StudioHeadline,
+  StudioSection,
+  StudioCard,
+  StudioChip,
+  StudioStatStrip,
+  StudioButton,
+  StudioTab
+} from '../components/studio';
 import { PORTFOLIO_DATA } from '../data/portfolio';
 import { useOSStore } from '../store/useOSStore';
 
-export const EducationApp: React.FC = () => {
-  const { theme } = useOSStore();
-  const isDark = theme === 'dark';
+const TABS: StudioTab[] = [
+  { id: 'degree', label: 'Degree', icon: <GraduationCap /> },
+  { id: 'study', label: 'Study', icon: <BookOpen /> },
+  { id: 'campus', label: 'Campus', icon: <MapPin /> }
+];
 
-  const muted = isDark ? 'text-zinc-400' : 'text-zinc-500';
-  const primary = isDark ? 'text-white' : 'text-zinc-900';
-  const secondary = isDark ? 'text-zinc-300' : 'text-zinc-700';
+export const EducationApp: React.FC = () => {
+  const { openApp } = useOSStore();
+  const [tab, setTab] = useState('degree');
+  const entries = PORTFOLIO_DATA.education;
 
   return (
-    <div className="flex-1 min-h-0 w-full flex flex-col overflow-y-auto no-scrollbar pb-16">
-      <AppHeader title="Education" subtitle="Academic Background" />
+    <StudioScreen tabs={TABS} activeTab={tab} onTabChange={setTab}>
+      <StudioTopBar />
 
-      <div className="p-4 space-y-4">
-        {PORTFOLIO_DATA.education.map((edu) => (
-          <div
-            key={edu.id}
-            className={`p-4 rounded-3xl border shadow-xl ${
-              isDark ? 'bg-zinc-900/80 border-white/10 text-white' : 'bg-white border-zinc-200 text-zinc-900'
-            }`}
-          >
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-cyan-500 via-sky-600 to-blue-700 flex items-center justify-center text-white shadow-md">
-                  <GraduationCap className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className={`text-sm font-bold tracking-tight ${primary}`}>{edu.degree}</h3>
-                  {edu.specialization && (
-                    <p className="text-xs font-semibold text-blue-500 mt-0.5">
-                      Spec: {edu.specialization}
-                    </p>
-                  )}
+      {tab === 'degree' && (
+        <>
+          <StudioHeadline title="Education" caption="Degree, grades, and the years either side." />
+
+          <StudioStatStrip
+            stats={[
+              { value: '9.01', label: 'CGPA' },
+              { value: '2028', label: 'Graduating' },
+              { value: String(entries.length), label: 'Programmes' }
+            ]}
+          />
+
+          {entries.map((entry) => (
+            <StudioCard key={entry.id} className="flex flex-col gap-3">
+              <div className="flex items-start gap-3">
+                <span className="st-row__lead">
+                  <GraduationCap size={18} strokeWidth={1.8} />
+                </span>
+                <div className="flex flex-1 flex-col gap-0.5">
+                  <h2 className="st-heading">{entry.degree}</h2>
+                  <span className="st-caption">{entry.institution}</span>
                 </div>
               </div>
 
-              {edu.cgpa && (
-                <div className="text-right">
-                  <span className={`text-[10px] block uppercase ${muted}`}>CGPA</span>
-                  <span className="text-xs font-bold text-emerald-500">{edu.cgpa}</span>
-                </div>
-              )}
-            </div>
+              <div className="flex flex-wrap gap-1.5">
+                <StudioChip>{entry.period}</StudioChip>
+                {entry.cgpa ? <StudioChip active>CGPA {entry.cgpa}</StudioChip> : null}
+              </div>
 
-            <div
-              className={`mt-3 pt-2.5 border-t space-y-1.5 text-xs ${
-                isDark ? 'border-white/10' : 'border-zinc-200'
-              }`}
-            >
-              <div className={`font-medium ${primary}`}>{edu.institution}</div>
-              <div className={`flex items-center gap-3 ${muted}`}>
-                <div className="flex items-center gap-1">
-                  <Calendar className={`w-3.5 h-3.5 ${isDark ? 'text-zinc-500' : 'text-zinc-400'}`} />
-                  <span>{edu.period}</span>
-                </div>
-                {edu.location && (
-                  <div className="flex items-center gap-1">
-                    <MapPin className={`w-3.5 h-3.5 ${isDark ? 'text-zinc-500' : 'text-zinc-400'}`} />
-                    <span>{edu.location}</span>
+              {entry.specialization ? (
+                <>
+                  <div className="st-divider" />
+                  <p className="st-body">{entry.specialization}</p>
+                </>
+              ) : null}
+            </StudioCard>
+          ))}
+        </>
+      )}
+
+      {tab === 'study' && (
+        <>
+          <StudioHeadline title="What is studied" caption="Coursework and the topics the degree is built around." />
+
+          <StudioSection title="Specialisation">
+            <div className="flex flex-wrap gap-1.5">
+              {(entries[0]?.specialization ?? 'Computer Science').split(/[,&]/).map((part) => (
+                <StudioChip key={part}>{part.trim()}</StudioChip>
+              ))}
+            </div>
+          </StudioSection>
+
+          <StudioSection title="Focus areas">
+            <StudioCard padded={false}>
+              {(entries[0]?.focus ?? '')
+                .split(',')
+                .filter(Boolean)
+                .map((topic) => (
+                  <div key={topic} className="st-row">
+                    <span className="st-row__body">
+                      <span className="st-row__title">{topic.trim()}</span>
+                    </span>
                   </div>
-                )}
-              </div>
-              {edu.focus && (
-                <div className={`mt-2 text-xs leading-relaxed ${muted}`}>
-                  <span className={`font-semibold ${secondary}`}>Focus: </span>
-                  {edu.focus}
-                </div>
-              )}
+                ))}
+            </StudioCard>
+          </StudioSection>
+
+          <StudioButton full icon={<Award size={16} strokeWidth={1.8} />} onClick={() => openApp('certifications')}>
+            Credentials earned alongside
+          </StudioButton>
+        </>
+      )}
+
+      {tab === 'campus' && (
+        <>
+          <StudioHeadline title="Centurion University" caption="Bhubaneswar, Odisha. B.Tech in Computer Science and Engineering." />
+
+          <StudioCard padded={false}>
+            <div className="st-row">
+              <span className="st-row__lead">
+                <MapPin size={17} strokeWidth={1.8} />
+              </span>
+              <span className="st-row__body">
+                <span className="st-row__title">Campus</span>
+                <span className="st-row__caption">{entries[0]?.location ?? 'Bhubaneswar, Odisha, India'}</span>
+              </span>
             </div>
-          </div>
-        ))}
-      </div>
-    </div>
+            <div className="st-row">
+              <span className="st-row__lead">
+                <GraduationCap size={17} strokeWidth={1.8} />
+              </span>
+              <span className="st-row__body">
+                <span className="st-row__title">Programme</span>
+                <span className="st-row__caption">{entries[0]?.degree}</span>
+              </span>
+            </div>
+            <div className="st-row">
+              <span className="st-row__lead">
+                <BookOpen size={17} strokeWidth={1.8} />
+              </span>
+              <span className="st-row__body">
+                <span className="st-row__title">Years</span>
+                <span className="st-row__caption">{entries[0]?.period}</span>
+              </span>
+            </div>
+          </StudioCard>
+
+          <StudioSection title="University-level course">
+            <StudioCard>
+              <p className="st-body">
+                Elements of AI, 2 ECTS credits, completed through the University of Helsinki and MinnaLearn.
+              </p>
+            </StudioCard>
+          </StudioSection>
+        </>
+      )}
+    </StudioScreen>
   );
 };

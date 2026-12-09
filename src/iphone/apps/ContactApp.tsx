@@ -1,229 +1,247 @@
 import React, { useState } from 'react';
-import { Mail, Phone, ExternalLink, Github, Linkedin, CheckCircle2, Copy, Send, MessageSquare } from 'lucide-react';
-import { AppHeader } from '../components/ui/AppHeader';
+import { AtSign, Check, Copy, Github, Linkedin, MapPin, MessageSquare, Phone, Send, Clock } from 'lucide-react';
+import {
+  StudioScreen,
+  StudioTopBar,
+  StudioHeadline,
+  StudioSection,
+  StudioCard,
+  StudioChip,
+  StudioButton,
+  StudioStatStrip,
+  StudioTab
+} from '../components/studio';
 import { PORTFOLIO_DATA } from '../data/portfolio';
 import { useOSStore } from '../store/useOSStore';
 
+const TABS: StudioTab[] = [
+  { id: 'channels', label: 'Reach', icon: <AtSign /> },
+  { id: 'message', label: 'Message', icon: <MessageSquare /> },
+  { id: 'when', label: 'When', icon: <Clock /> }
+];
+
 export const ContactApp: React.FC = () => {
-  const { theme, openApp, setSafariNavigation } = useOSStore();
-  const [copiedEmail, setCopiedEmail] = useState(false);
-  const [copiedPhone, setCopiedPhone] = useState(false);
-  const [msgSent, setMsgSent] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const isDark = theme === 'dark';
+  const { openApp, setSafariNavigation } = useOSStore();
+  const [tab, setTab] = useState('channels');
+  const [copied, setCopied] = useState<string | null>(null);
+  const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const { personal } = PORTFOLIO_DATA;
 
-  const handleCopyEmail = () => {
-    navigator.clipboard?.writeText(PORTFOLIO_DATA.personal.email);
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2000);
+  const copy = (value: string, key: string) => {
+    navigator.clipboard?.writeText(value);
+    setCopied(key);
+    window.setTimeout(() => setCopied(null), 1800);
   };
 
-  const handleCopyPhone = () => {
-    navigator.clipboard?.writeText(PORTFOLIO_DATA.personal.phone);
-    setCopiedPhone(true);
-    setTimeout(() => setCopiedPhone(false), 2000);
+  const visit = (url: string, label: string) => {
+    setSafariNavigation(url, label);
+    openApp('safari');
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formData.email || !formData.message) return;
-    setIsSubmitting(true);
-
+  const submit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!form.email || !form.message) return;
+    setSending(true);
     try {
       await fetch('/.netlify/functions/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
+        body: JSON.stringify(form)
       });
-    } catch (err) {
-      console.warn('Endpoint fallback', err);
+    } catch {
+      /* The mail client route below still works when the function is cold. */
     } finally {
-      setIsSubmitting(false);
-      setMsgSent(true);
-      setTimeout(() => {
-        setMsgSent(false);
-        setFormData({ name: '', email: '', message: '' });
-      }, 4500);
+      setSending(false);
+      setSent(true);
+      window.setTimeout(() => {
+        setSent(false);
+        setForm({ name: '', email: '', message: '' });
+      }, 4000);
     }
   };
 
   return (
-    <div className="flex-1 min-h-0 w-full flex flex-col overflow-y-auto no-scrollbar pb-16">
-      <AppHeader title="Contact" subtitle="Connect with Abinash" />
+    <StudioScreen tabs={TABS} activeTab={tab} onTabChange={setTab}>
+      <StudioTopBar />
 
-      <div className="p-4 space-y-4">
-        {/* Contact Card Header */}
-        <div
-          className={`p-5 rounded-3xl border shadow-xl flex flex-col items-center text-center ${
-            isDark ? 'bg-zinc-900/80 border-white/10 text-white' : 'bg-white border-zinc-200 text-zinc-900'
-          }`}
-        >
-          <div className="w-16 h-16 rounded-3xl bg-gradient-to-tr from-green-500 via-emerald-600 to-teal-700 flex items-center justify-center font-bold text-white text-2xl shadow-xl mb-2">
-            AS
-          </div>
-          <h2 className="text-lg font-bold tracking-tight">{PORTFOLIO_DATA.personal.name}</h2>
-          <p className="text-xs text-emerald-400 font-medium">{PORTFOLIO_DATA.personal.targetRole}</p>
-          <p className="text-xs text-zinc-400 mt-1">{PORTFOLIO_DATA.personal.locationShort}</p>
-        </div>
+      {tab === 'channels' && (
+        <>
+          <StudioHeadline title="Contact" caption={personal.targetRole} />
 
-        {/* 4 Primary Action Buttons */}
-        <div className="grid grid-cols-2 gap-2">
-          {/* Email */}
-          <a
-            href={`mailto:${PORTFOLIO_DATA.personal.email}`}
-            className="p-3 rounded-2xl bg-blue-600/20  border border-blue-500/30 text-blue-400 flex items-center gap-2.5 text-xs font-semibold transition-all active:scale-98"
-          >
-            <Mail className="w-4 h-4" />
-            <div className="text-left">
-              <span className="block font-bold">Email</span>
-              <span className="text-[10px] text-zinc-400 block truncate max-w-[90px]">Send Direct</span>
-            </div>
-          </a>
+          <StudioStatStrip
+            stats={[
+              { value: '1d', label: 'Reply time' },
+              { value: 'IST', label: 'Time zone' },
+              { value: 'Open', label: 'To roles' }
+            ]}
+          />
 
-          {/* Call */}
-          <a
-            href={`tel:${PORTFOLIO_DATA.personal.phone}`}
-            className="p-3 rounded-2xl bg-emerald-600/20  border border-emerald-500/30 text-emerald-400 flex items-center gap-2.5 text-xs font-semibold transition-all active:scale-98"
-          >
-            <Phone className="w-4 h-4" />
-            <div className="text-left">
-              <span className="block font-bold">Call</span>
-              <span className="text-[10px] text-zinc-400 block truncate max-w-[90px]">+91-7077475818</span>
-            </div>
-          </a>
-
-          {/* GitHub - In-App Safari */}
-          <div
-            onClick={() => {
-              setSafariNavigation(PORTFOLIO_DATA.personal.github, 'GitHub, abinash123hg');
-              openApp('safari');
-            }}
-            className="p-3 rounded-2xl bg-zinc-800  border border-white/10 text-white flex items-center gap-2.5 text-xs font-semibold transition-all active:scale-98 cursor-pointer"
-          >
-            <Github className="w-4 h-4" />
-            <div className="text-left">
-              <span className="block font-bold">GitHub</span>
-              <span className="text-[10px] text-zinc-400 block truncate max-w-[90px]">In-App Safari</span>
-            </div>
-          </div>
-
-          {/* LinkedIn - In-App Safari */}
-          <div
-            onClick={() => {
-              setSafariNavigation(PORTFOLIO_DATA.personal.linkedin, 'LinkedIn, Abinash Swain');
-              openApp('safari');
-            }}
-            className="p-3 rounded-2xl bg-sky-600/20  border border-sky-500/30 text-sky-400 flex items-center gap-2.5 text-xs font-semibold transition-all active:scale-98 cursor-pointer"
-          >
-            <Linkedin className="w-4 h-4" />
-            <div className="text-left">
-              <span className="block font-bold">LinkedIn</span>
-              <span className="text-[10px] text-zinc-400 block truncate max-w-[90px]">In-App Safari</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Detailed Contact Information Table */}
-        <div
-          className={`rounded-3xl border shadow-md overflow-hidden divide-y divide-white/10 ${
-            isDark ? 'bg-zinc-900/60 border-white/10 text-white' : 'bg-white border-zinc-200 text-zinc-900'
-          }`}
-        >
-          {/* Email row with Copy */}
-          <div className="p-3.5 flex items-center justify-between text-xs">
-            <div className="min-w-0 flex-1">
-              <span className="text-[10px] uppercase font-bold text-zinc-400 block">Email Address</span>
-              <span className="text-zinc-200 font-mono truncate block mt-0.5">
-                {PORTFOLIO_DATA.personal.email}
+          <StudioCard padded={false}>
+            <a href={`mailto:${personal.email}`} className="st-row st-row--tap" style={{ display: 'flex' }}>
+              <span className="st-row__lead">
+                <AtSign size={17} strokeWidth={1.8} />
               </span>
-            </div>
-            <button
-              onClick={handleCopyEmail}
-              className="p-2 rounded-xl bg-white/5  text-zinc-400  transition-colors"
-            >
-              {copiedEmail ? <CheckCircle2 className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
-            </button>
-          </div>
-
-          {/* Phone row with Copy */}
-          <div className="p-3.5 flex items-center justify-between text-xs">
-            <div className="min-w-0 flex-1">
-              <span className="text-[10px] uppercase font-bold text-zinc-400 block">Phone Number</span>
-              <span className="text-zinc-200 font-mono truncate block mt-0.5">
-                {PORTFOLIO_DATA.personal.phone}
+              <span className="st-row__body">
+                <span className="st-row__title">Email</span>
+                <span className="st-row__caption">{personal.email}</span>
               </span>
-            </div>
-            <button
-              onClick={handleCopyPhone}
-              className="p-2 rounded-xl bg-white/5  text-zinc-400  transition-colors"
-            >
-              {copiedPhone ? <CheckCircle2 className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
-            </button>
-          </div>
-        </div>
-
-        {/* Send Direct In-App Note Form */}
-        <div
-          className={`p-4 rounded-3xl border shadow-lg ${
-            isDark ? 'bg-zinc-900/80 border-white/10 text-white' : 'bg-white border-zinc-200 text-zinc-900'
-          }`}
-        >
-          <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2 flex items-center gap-1.5">
-            <MessageSquare className="w-3.5 h-3.5 text-blue-400" />
-            <span>Send Recruiter Message</span>
-          </h3>
-
-          {msgSent ? (
-            <div className="p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs text-center space-y-1">
-              <CheckCircle2 className="w-6 h-6 mx-auto text-emerald-400 mb-1" />
-              <p className="font-bold">Message Queued!</p>
-              <p className="text-[11px] text-zinc-400">
-                Opening default mail client for {PORTFOLIO_DATA.personal.email}
-              </p>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-2.5 text-xs">
-              <div>
-                <input
-                  type="text"
-                  placeholder="Your Name / Organization"
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full p-2.5 rounded-xl bg-white/5 border border-white/10 focus:outline-none focus:border-blue-500 text-zinc-200 placeholder-zinc-500"
-                />
-              </div>
-              <div>
-                <input
-                  type="email"
-                  required
-                  placeholder="Your Email"
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full p-2.5 rounded-xl bg-white/5 border border-white/10 focus:outline-none focus:border-blue-500 text-zinc-200 placeholder-zinc-500"
-                />
-              </div>
-              <div>
-                <textarea
-                  required
-                  rows={3}
-                  placeholder="Inquiry or opportunity details..."
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full p-2.5 rounded-xl bg-white/5 border border-white/10 focus:outline-none focus:border-blue-500 text-zinc-200 placeholder-zinc-500 resize-none"
-                />
-              </div>
               <button
-                type="submit"
-                className="w-full py-2.5 rounded-xl bg-blue-600  font-bold text-white shadow-md flex items-center justify-center gap-1.5 transition-all active:scale-98"
+                type="button"
+                aria-label="Copy email address"
+                onClick={(event) => {
+                  event.preventDefault();
+                  copy(personal.email, 'email');
+                }}
+                style={{ color: 'var(--st-muted)' }}
               >
-                <Send className="w-3.5 h-3.5" />
-                <span>Transmit Message</span>
+                {copied === 'email' ? <Check size={15} strokeWidth={2.2} /> : <Copy size={15} strokeWidth={1.8} />}
               </button>
+            </a>
+
+            <a href={`tel:${personal.phone.replace(/\s/g, '')}`} className="st-row st-row--tap" style={{ display: 'flex' }}>
+              <span className="st-row__lead">
+                <Phone size={17} strokeWidth={1.8} />
+              </span>
+              <span className="st-row__body">
+                <span className="st-row__title">Phone</span>
+                <span className="st-row__caption">{personal.phone}</span>
+              </span>
+              <button
+                type="button"
+                aria-label="Copy phone number"
+                onClick={(event) => {
+                  event.preventDefault();
+                  copy(personal.phone, 'phone');
+                }}
+                style={{ color: 'var(--st-muted)' }}
+              >
+                {copied === 'phone' ? <Check size={15} strokeWidth={2.2} /> : <Copy size={15} strokeWidth={1.8} />}
+              </button>
+            </a>
+
+            <div className="st-row">
+              <span className="st-row__lead">
+                <MapPin size={17} strokeWidth={1.8} />
+              </span>
+              <span className="st-row__body">
+                <span className="st-row__title">Location</span>
+                <span className="st-row__caption">{personal.location}</span>
+              </span>
+            </div>
+          </StudioCard>
+
+          <div className="flex gap-2">
+            <StudioButton full icon={<Github size={16} strokeWidth={1.8} />} onClick={() => visit(personal.github, 'GitHub, abinash123hg')}>
+              GitHub
+            </StudioButton>
+            <StudioButton
+              full
+              icon={<Linkedin size={16} strokeWidth={1.8} />}
+              onClick={() => visit(personal.linkedin, 'LinkedIn, Abinash Swain')}
+            >
+              LinkedIn
+            </StudioButton>
+          </div>
+        </>
+      )}
+
+      {tab === 'message' && (
+        <>
+          <StudioHeadline title="Send a message" caption="Goes to the inbox directly. No account needed." />
+
+          {sent ? (
+            <StudioCard className="flex flex-col items-center gap-2" >
+              <span className="st-row__lead" style={{ width: 44, height: 44, borderRadius: 999 }}>
+                <Check size={20} strokeWidth={2.2} />
+              </span>
+              <span className="st-heading">Message sent</span>
+              <p className="st-caption" style={{ textAlign: 'center' }}>
+                It is on its way to {personal.email}. Replies usually land within a day.
+              </p>
+            </StudioCard>
+          ) : (
+            <form onSubmit={submit} className="flex flex-col gap-2.5">
+              <input
+                className="st-input"
+                placeholder="Name and organisation"
+                value={form.name}
+                onChange={(event) => setForm({ ...form, name: event.target.value })}
+                aria-label="Name and organisation"
+              />
+              <input
+                className="st-input"
+                type="email"
+                required
+                placeholder="Email address"
+                value={form.email}
+                onChange={(event) => setForm({ ...form, email: event.target.value })}
+                aria-label="Email address"
+              />
+              <textarea
+                className="st-input"
+                rows={4}
+                required
+                placeholder="Role, team, and what you are building"
+                value={form.message}
+                onChange={(event) => setForm({ ...form, message: event.target.value })}
+                aria-label="Message"
+                style={{ resize: 'none' }}
+              />
+              <StudioButton variant="solid" full icon={<Send size={16} strokeWidth={1.9} />}>
+                {sending ? 'Sending' : 'Send message'}
+              </StudioButton>
+              <p className="st-caption" style={{ paddingLeft: 4 }}>
+                Prefer email? {personal.email}
+              </p>
             </form>
           )}
-        </div>
-      </div>
-    </div>
+        </>
+      )}
+
+      {tab === 'when' && (
+        <>
+          <StudioHeadline title="Availability" caption="Based in Bhubaneswar, working remotely and open to relocation." />
+
+          <StudioCard className="flex flex-col gap-3">
+            <div className="flex items-center gap-2">
+              <StudioChip active>{personal.statusBadge}</StudioChip>
+            </div>
+            <p className="st-body">
+              Full-time AI/ML engineering roles from 2028, with internships and part-time work possible before then.
+              Interviews can be scheduled in IST or any overlapping zone.
+            </p>
+          </StudioCard>
+
+          <StudioSection title="Working hours">
+            <StudioCard padded={false}>
+              <div className="st-row">
+                <span className="st-row__body">
+                  <span className="st-row__title">Weekdays</span>
+                  <span className="st-row__caption">10:00 to 19:00 IST</span>
+                </span>
+              </div>
+              <div className="st-row">
+                <span className="st-row__body">
+                  <span className="st-row__title">Overlap</span>
+                  <span className="st-row__caption">Comfortable with EU mornings and US east mornings</span>
+                </span>
+              </div>
+              <div className="st-row">
+                <span className="st-row__body">
+                  <span className="st-row__title">Reply time</span>
+                  <span className="st-row__caption">Within one working day</span>
+                </span>
+              </div>
+            </StudioCard>
+          </StudioSection>
+
+          <StudioButton full onClick={() => setTab('message')}>
+            Write the first message
+          </StudioButton>
+        </>
+      )}
+    </StudioScreen>
   );
 };

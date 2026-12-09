@@ -16,6 +16,7 @@ import { resolveMediaAvif, resolveMediaUrl } from '../utils/mediaResolver';
 import { PhotoItem } from '../types';
 import { IOS_SPRING_SNAP } from '../utils/motion';
 import { sound } from '../utils/audioHaptics';
+import { StudioTabBar } from '../components/studio';
 
 type Segment = 'years' | 'months' | 'all';
 type Tab = 'library' | 'albums' | 'search';
@@ -24,7 +25,8 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 const MONTH_INDEX: Record<string, number> = {
   Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11
 };
-const ACCENT = '#0a84ff';
+/** Studio keeps one accent: ink. Selection reads through contrast, not hue. */
+const ACCENT = 'var(--st-ink)';
 
 interface PhotoGroup {
   key: string;
@@ -181,7 +183,8 @@ export const PhotosApp: React.FC = () => {
             type="button"
             data-testid={`photo-${photo.id}`}
             onClick={() => openViewer(list, index)}
-            className="relative aspect-square overflow-hidden bg-zinc-800 active:opacity-80"
+            className="relative aspect-square overflow-hidden active:opacity-80"
+            style={{ background: 'var(--st-surface-2)' }}
           >
             <PhotoImage photo={photo} className="w-full h-full object-cover" />
             {favorites.has(photo.id) && (
@@ -367,28 +370,29 @@ export const PhotosApp: React.FC = () => {
   return (
     <div
       data-testid="photos-app"
-      className={`flex-1 min-h-0 w-full flex flex-col overflow-hidden ${isDark ? 'bg-black text-white' : 'bg-white text-black'}`}
+      className="st-screen"
+      data-theme={isDark ? 'dark' : 'light'}
     >
       <div className="flex-1 min-h-0 flex flex-col">
         <div className="shrink-0 px-4 pt-0.5">
-          <h1 className="text-[32px] leading-tight font-bold tracking-tight">Photos</h1>
+          <h1 className="st-title">Photos</h1>
         </div>
 
         {tab === 'library' && (
-          <div className="shrink-0 px-4 pt-2 pb-1">
-            <div className={`flex p-0.5 rounded-lg ${isDark ? 'bg-white/10' : 'bg-black/5'}`}>
+          <div className="shrink-0 px-4 pt-3 pb-1">
+            <div className="st-segmented">
               {segments.map((entry) => (
                 <button
                   key={entry.id}
                   type="button"
+                  role="tab"
+                  aria-selected={segment === entry.id}
                   data-testid={`photos-segment-${entry.id}`}
                   onClick={() => {
                     sound.tap();
                     setSegment(entry.id);
                   }}
-                  className={`flex-1 py-1.5 rounded-md text-[13px] font-medium transition-colors ${
-                    segment === entry.id ? (isDark ? 'bg-white/20 text-white' : 'bg-white text-black shadow-sm') : isDark ? 'text-white/60' : 'text-black/50'
-                  }`}
+                  className="st-segment"
                 >
                   {entry.label}
                 </button>
@@ -397,34 +401,21 @@ export const PhotosApp: React.FC = () => {
           </div>
         )}
 
-        <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar pb-2">
+        <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar" style={{ paddingBottom: 110 }}>
           {tab === 'library' && renderLibrary()}
           {tab === 'albums' && renderAlbums()}
           {tab === 'search' && renderSearch()}
         </div>
 
-        <div className={`shrink-0 grid grid-cols-3 border-t ${isDark ? 'border-white/10 bg-[#121212]/95' : 'border-black/10 bg-white/95'} backdrop-blur-xl`}>
-          {tabs.map((entry) => {
-            const active = tab === entry.id;
-            return (
-              <button
-                key={entry.id}
-                type="button"
-                data-testid={`photos-tab-${entry.id}`}
-                onClick={() => {
-                  sound.tap();
-                  setTab(entry.id);
-                  if (entry.id !== 'albums') setAlbumFilter(null);
-                }}
-                className="flex flex-col items-center gap-0.5 pt-2 pb-1.5"
-                style={{ color: active ? ACCENT : isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.4)' }}
-              >
-                {entry.icon}
-                <span className="text-[10px] font-medium">{entry.label}</span>
-              </button>
-            );
-          })}
-        </div>
+        <StudioTabBar
+          tabs={tabs}
+          active={tab}
+          onChange={(next) => {
+            sound.tap();
+            setTab(next as Tab);
+            if (next !== 'albums') setAlbumFilter(null);
+          }}
+        />
       </div>
 
       {/* Full-screen viewer */}

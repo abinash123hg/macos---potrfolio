@@ -149,6 +149,29 @@ export const StudioChip: React.FC<StudioChipProps> = ({ children, active, icon, 
 };
 
 /* -------------------------------------------------------------------------- */
+/* Switch                                                                     */
+/* -------------------------------------------------------------------------- */
+
+interface StudioSwitchProps {
+  checked: boolean;
+  onChange?: () => void;
+  label: string;
+}
+
+export const StudioSwitch: React.FC<StudioSwitchProps> = ({ checked, onChange, label }) => (
+  <button
+    type="button"
+    role="switch"
+    aria-checked={checked}
+    aria-label={label}
+    onClick={onChange}
+    className="st-switch"
+  >
+    <span className="st-switch__knob" />
+  </button>
+);
+
+/* -------------------------------------------------------------------------- */
 /* Metric strip                                                               */
 /* -------------------------------------------------------------------------- */
 

@@ -1,159 +1,208 @@
 import React, { useState } from 'react';
-import { Cpu, Sparkles, Layers, Terminal, CheckCircle2, Search, X } from 'lucide-react';
-import { AppHeader } from '../components/ui/AppHeader';
+import { Cpu, Search, X, Layers, BookOpen } from 'lucide-react';
+import {
+  StudioScreen,
+  StudioTopBar,
+  StudioHeadline,
+  StudioSection,
+  StudioCard,
+  StudioChip,
+  StudioStatStrip,
+  StudioEmpty,
+  StudioTab
+} from '../components/studio';
 import { PORTFOLIO_DATA } from '../data/portfolio';
 import { useOSStore } from '../store/useOSStore';
 
+const TABS: StudioTab[] = [
+  { id: 'stack', label: 'Stack', icon: <Cpu /> },
+  { id: 'depth', label: 'Depth', icon: <Layers /> },
+  { id: 'learning', label: 'Learning', icon: <BookOpen /> }
+];
+
+/** Five steps of signal, drawn in ink so the page keeps one accent. */
+const LevelBars: React.FC<{ level: number }> = ({ level }) => (
+  <span className="flex items-end gap-1" aria-label={`Level ${level} of 5`}>
+    {[1, 2, 3, 4, 5].map((bar) => (
+      <span
+        key={bar}
+        style={{
+          width: 3,
+          height: bar * 3.2,
+          borderRadius: 1,
+          background: bar <= level ? 'var(--st-ink)' : 'var(--st-line)'
+        }}
+      />
+    ))}
+  </span>
+);
+
 export const SkillsApp: React.FC = () => {
-  const { theme } = useOSStore();
-  const [activeCategory, setActiveCategory] = useState<string>('all');
-  const [searchQuery, setSearchQuery] = useState<string>('');
-  const isDark = theme === 'dark';
+  const { openApp } = useOSStore();
+  const [tab, setTab] = useState('stack');
+  const [category, setCategory] = useState('All');
+  const [query, setQuery] = useState('');
 
-  const categories = PORTFOLIO_DATA.skillsCategorized;
+  const groups = PORTFOLIO_DATA.skillsCategorized;
+  const total = groups.reduce((sum: number, group: any) => sum + group.skills.length, 0);
 
-  const filteredCategories = categories
-    .filter((c) => activeCategory === 'all' || c.category.toLowerCase().includes(activeCategory.toLowerCase()))
-    .map((group) => {
-      if (!searchQuery.trim()) return group;
-      const q = searchQuery.toLowerCase().trim();
-      const catMatches = group.category.toLowerCase().includes(q);
-      if (catMatches) return group;
-      const matchingSkills = group.skills.filter((s) => s.name.toLowerCase().includes(q));
-      return {
-        ...group,
-        skills: matchingSkills
-      };
+  const filtered = groups
+    .filter((group: any) => category === 'All' || group.category === category)
+    .map((group: any) => {
+      const q = query.trim().toLowerCase();
+      if (!q) return group;
+      if (group.category.toLowerCase().includes(q)) return group;
+      return { ...group, skills: group.skills.filter((skill: any) => skill.name.toLowerCase().includes(q)) };
     })
-    .filter((group) => group.skills.length > 0);
+    .filter((group: any) => group.skills.length > 0);
 
-  const totalSkillsCount = filteredCategories.reduce((acc, g) => acc + g.skills.length, 0);
+  const strong = groups
+    .flatMap((group: any) => group.skills.map((skill: any) => ({ ...skill, category: group.category })))
+    .filter((skill: any) => (skill.level ?? 0) >= 5)
+    .slice(0, 8);
+
+  const learning = groups
+    .flatMap((group: any) => group.skills.map((skill: any) => ({ ...skill, category: group.category })))
+    .filter((skill: any) => (skill.level ?? 5) <= 4);
 
   return (
-    <div className="flex-1 min-h-0 w-full flex flex-col overflow-y-auto no-scrollbar pb-16">
-      <AppHeader
-        title="Skills & Stack"
-        subtitle="AI/ML Core Capabilities"
-        rightAction={
-          <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-400">
-            {totalSkillsCount}
-          </span>
-        }
-      />
+    <StudioScreen tabs={TABS} activeTab={tab} onTabChange={setTab}>
+      <StudioTopBar />
 
-      <div className="px-3 pt-2">
-        <div
-          className={`relative flex items-center rounded-2xl border px-3 py-2 transition-all ${
-            isDark ? 'bg-zinc-900/90 border-white/10 text-white' : 'bg-zinc-100 border-zinc-200 text-zinc-900'
-          }`}
-        >
-          <Search className="w-3.5 h-3.5 text-zinc-400 mr-2 shrink-0" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search AI/ML competencies, PyTorch, RAG, MCP..."
-            className="w-full bg-transparent text-xs placeholder:text-zinc-500 focus:outline-none"
-          />
-          {searchQuery && (
-            <button
-              onClick={() => setSearchQuery('')}
-              className={`p-0.5 transition-colors cursor-pointer ${isDark ? 'text-zinc-400 ' : 'text-zinc-500 '}`}
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
-          )}
-        </div>
-      </div>
+      {tab === 'stack' && (
+        <>
+          <StudioHeadline title="Skills" caption={`${total} competencies across ${groups.length} areas.`} />
 
-      <div className="p-3 pt-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-        <button
-          onClick={() => setActiveCategory('all')}
-          className={`px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 transition-all ${
-            activeCategory === 'all'
-              ? 'bg-purple-600 text-white shadow-md'
-              : isDark ? 'bg-zinc-800 text-zinc-400 ' : 'bg-zinc-200 text-zinc-700'
-          }`}
-        >
-          All Domains
-        </button>
-        {categories.map((cat) => (
-          <button
-            key={cat.category}
-            onClick={() => setActiveCategory(cat.category)}
-            className={`px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 transition-all ${
-              activeCategory === cat.category
-                ? 'bg-purple-600 text-white shadow-md'
-                : isDark ? 'bg-zinc-800 text-zinc-400 ' : 'bg-zinc-200 text-zinc-700'
-            }`}
-          >
-            {cat.category}
-          </button>
-        ))}
-      </div>
+          <div className="relative">
+            <Search
+              size={15}
+              strokeWidth={1.9}
+              className="absolute left-3 top-1/2 -translate-y-1/2"
+              style={{ color: 'var(--st-muted)' }}
+              aria-hidden="true"
+            />
+            <input
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search FAISS, reranking, FastAPI"
+              aria-label="Search skills"
+              className="st-input"
+              style={{ paddingLeft: 36, paddingRight: query ? 36 : 14 }}
+            />
+            {query ? (
+              <button
+                type="button"
+                onClick={() => setQuery('')}
+                aria-label="Clear search"
+                className="absolute right-3 top-1/2 -translate-y-1/2"
+                style={{ color: 'var(--st-muted)' }}
+              >
+                <X size={15} strokeWidth={2.2} />
+              </button>
+            ) : null}
+          </div>
 
-      <div className="p-4 space-y-4">
-        {filteredCategories.map((group) => (
-          <div
-            key={group.category}
-            className={`p-4 rounded-3xl border shadow-xl ${
-              isDark ? 'bg-zinc-900/80 border-white/10 text-white' : 'bg-white border-zinc-200 text-zinc-900'
-            }`}
-          >
-            <div className={`flex items-center justify-between pb-3 border-b ${isDark ? 'border-white/10' : 'border-zinc-200'}`}>
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-400">
-                  <Cpu className="w-4 h-4" />
-                </div>
-                <h3 className={`text-sm font-bold tracking-tight ${isDark ? 'text-white' : 'text-zinc-900'}`}>{group.category}</h3>
-              </div>
-              <span className="text-[10px] text-zinc-400 font-mono">
-                {group.skills.length} {group.skills.some((s) => s.level) ? 'competencies' : 'interests'}
-              </span>
-            </div>
+          <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1" style={{ scrollbarWidth: 'none' }}>
+            <StudioChip active={category === 'All'} onClick={() => setCategory('All')}>
+              All
+            </StudioChip>
+            {groups.map((group: any) => (
+              <StudioChip key={group.category} active={category === group.category} onClick={() => setCategory(group.category)}>
+                {group.category}
+              </StudioChip>
+            ))}
+          </div>
 
-            <div className="mt-3 grid grid-cols-1 gap-2">
-              {group.skills.map((skill) => (
-                <div
-                  key={skill.name}
-                  className={`p-2.5 rounded-2xl border flex items-center justify-between transition-colors ${
-                    isDark
-                      ? 'bg-white/5 border-white/5 '
-                      : 'bg-zinc-50 border-zinc-200/80 '
-                  }`}
-                >
-                  <div className="flex items-center gap-2 min-w-0">
-                    {skill.highlight ? (
-                      <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                    ) : (
-                      <div className="w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0" />
-                    )}
-                    <span className={`text-xs font-medium truncate ${isDark ? 'text-zinc-200' : 'text-zinc-800'}`}>
-                      {skill.name}
+          {filtered.map((group: any) => (
+            <StudioSection key={group.category} title={group.category}>
+              <StudioCard padded={false}>
+                {group.skills.map((skill: any) => (
+                  <div key={skill.name} className="st-row">
+                    <span className="st-row__body">
+                      <span className="st-row__title">{skill.name}</span>
                     </span>
+                    {skill.level ? <LevelBars level={skill.level} /> : null}
                   </div>
+                ))}
+              </StudioCard>
+            </StudioSection>
+          ))}
 
-                  {skill.level ? (
-                    <div className="flex items-end gap-1 shrink-0 ml-2" title={`Proficiency ${skill.level}/5`}>
-                      {[1, 2, 3, 4, 5].map((bar) => (
-                        <div
-                          key={bar}
-                          className={`w-1 rounded-xs transition-all ${
-                            bar <= skill.level
-                              ? skill.highlight ? 'bg-amber-400' : 'bg-blue-400'
-                              : isDark ? 'bg-zinc-700' : 'bg-zinc-300'
-                          }`}
-                          style={{ height: `${bar * 3.2}px` }}
-                        />
-                      ))}
-                    </div>
-                  ) : null}
+          {filtered.length === 0 && <StudioEmpty title="Nothing matches that" caption="Try a tool name such as FAISS." />}
+        </>
+      )}
+
+      {tab === 'depth' && (
+        <>
+          <StudioHeadline title="Where I am strong" caption="Rated on five steps, based on what has been built and shipped." />
+
+          <StudioStatStrip
+            stats={[
+              { value: String(strong.length), label: 'At level 5' },
+              { value: '3', label: 'Backend' },
+              { value: '2', label: 'RAG stacks' }
+            ]}
+          />
+
+          <StudioSection title="Level 5">
+            <StudioCard padded={false}>
+              {strong.map((skill: any) => (
+                <div key={`${skill.category}-${skill.name}`} className="st-row">
+                  <span className="st-row__body">
+                    <span className="st-row__title">{skill.name}</span>
+                    <span className="st-row__caption">{skill.category}</span>
+                  </span>
+                  <LevelBars level={5} />
                 </div>
               ))}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
+            </StudioCard>
+          </StudioSection>
+
+          <StudioSection title="Proof">
+            <StudioCard padded={false}>
+              <div className="st-row st-row--tap" role="button" tabIndex={0} onClick={() => openApp('projects')}>
+                <span className="st-row__body">
+                  <span className="st-row__title">RAG, embeddings and reranking</span>
+                  <span className="st-row__caption">DocuLens and HandwriteRAG, both measured</span>
+                </span>
+              </div>
+              <div className="st-row st-row--tap" role="button" tabIndex={0} onClick={() => openApp('experience')}>
+                <span className="st-row__body">
+                  <span className="st-row__title">Scikit-learn and neural networks</span>
+                  <span className="st-row__caption">Four models trained during the InternPe internship</span>
+                </span>
+              </div>
+            </StudioCard>
+          </StudioSection>
+        </>
+      )}
+
+      {tab === 'learning' && (
+        <>
+          <StudioHeadline title="Still learning" caption="Rated below five, and listed here without rounding up." />
+
+          <StudioCard padded={false}>
+            {learning.slice(0, 10).map((skill: any) => (
+              <div key={`${skill.category}-${skill.name}`} className="st-row">
+                <span className="st-row__body">
+                  <span className="st-row__title">{skill.name}</span>
+                  <span className="st-row__caption">{skill.category}</span>
+                </span>
+                <LevelBars level={skill.level ?? 4} />
+              </div>
+            ))}
+          </StudioCard>
+
+          <StudioSection title="Next">
+            <StudioCard>
+              <p className="st-body">
+                Fine-tuning and evaluation tooling are the two areas being worked on next. Until a benchmark exists for them,
+                no number is claimed on this page.
+              </p>
+            </StudioCard>
+          </StudioSection>
+        </>
+      )}
+    </StudioScreen>
   );
 };

@@ -1,6 +1,6 @@
 import React from 'react';
-import { Sparkles, ArrowLeft, Smartphone } from 'lucide-react';
-import { AppHeader } from '../components/ui/AppHeader';
+import { ChevronLeft, Smartphone } from 'lucide-react';
+import { StudioScreen, StudioTopBar, StudioButton } from '../components/studio';
 import { useOSStore } from '../store/useOSStore';
 
 interface EmptyStateProps {
@@ -10,44 +10,44 @@ interface EmptyStateProps {
   actionLabel?: string;
 }
 
+/**
+ * A screen for an app that has no content of its own. Kept quiet: an outlined
+ * module mark, the title, one line of what it would hold, and the way back.
+ */
 export const EmptyState: React.FC<EmptyStateProps> = ({
-  title = 'App Ready',
-  message = 'This module is configured and active in the portfolio environment.',
+  title = 'Not built yet',
+  message = 'This module exists in the shell but has no content of its own.',
   onAction,
-  actionLabel = 'Return to Home'
+  actionLabel = 'Back to Home'
 }) => {
-  const { closeApp, theme } = useOSStore();
-  const isDark = theme === 'dark';
+  const { closeApp } = useOSStore();
 
   return (
-    <div className="flex-1 min-h-0 w-full flex flex-col justify-between overflow-y-auto no-scrollbar pb-16">
-      <AppHeader title={title} />
+    <StudioScreen>
+      <StudioTopBar />
+      <div className="flex flex-col items-center gap-4" style={{ paddingTop: 54 }}>
+        <span
+          className="st-dashed flex items-center justify-center"
+          style={{ width: 84, height: 84, borderRadius: 24, color: 'var(--st-muted)' }}
+          aria-hidden="true"
+        >
+          <Smartphone size={30} strokeWidth={1.5} />
+        </span>
 
-      <div className="my-auto p-6 flex flex-col items-center justify-center text-center">
-        <div className="w-16 h-16 rounded-3xl bg-gradient-to-tr from-blue-500 to-indigo-600 flex items-center justify-center text-white shadow-xl mb-4">
-          <Smartphone className="w-8 h-8" />
-        </div>
-
-        <h2 className={`text-base font-bold mb-1.5 ${isDark ? 'text-white' : 'text-zinc-900'}`}>
+        <h1 className="st-title" style={{ fontSize: 22, textAlign: 'center' }}>
           {title}
-        </h2>
-        <p className={isDark ? 'text-xs text-zinc-400 max-w-[260px] leading-relaxed mb-6' : 'text-xs text-zinc-500 max-w-[260px] leading-relaxed mb-6'}>
+        </h1>
+        <p className="st-caption" style={{ maxWidth: 260, textAlign: 'center' }}>
           {message}
         </p>
 
-        <button
-          onClick={onAction || closeApp}
-          className="px-5 py-2.5 rounded-full bg-blue-600  text-white text-xs font-semibold flex items-center gap-2 shadow-lg shadow-blue-500/25 active:scale-95 transition-all cursor-pointer"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>{actionLabel}</span>
-        </button>
+        <div style={{ paddingTop: 8, width: '100%', maxWidth: 280 }}>
+          <StudioButton full variant="solid" onClick={onAction ?? closeApp} icon={<ChevronLeft size={16} strokeWidth={2} />}>
+            {actionLabel}
+          </StudioButton>
+        </div>
       </div>
-
-      <div className="p-4 text-center">
-        <span className="text-[10px] text-zinc-500 font-mono">Portfolio OS • iOS 18</span>
-      </div>
-    </div>
+    </StudioScreen>
   );
 };
 
