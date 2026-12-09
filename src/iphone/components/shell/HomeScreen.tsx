@@ -55,38 +55,12 @@ export const HomeScreen: React.FC = () => {
   const touchStart = useRef<{ x: number; y: number; at: number } | null>(null);
   const lastPullToggle = useRef(0);
 
-  /**
-   * True only while a horizontal page swipe is in flight. Blurred materials on
-   * the dock and the App Library are swapped for flat translucency for its
-   * duration: a live backdrop blur re-samples on every frame of the slide and
-   * that, not the transform, is what made paging feel heavy on a phone.
-   */
-  const [paging, setPaging] = useState(false);
-  const pagingRef = useRef(false);
-  const pagingTimer = useRef<number | null>(null);
-
-  const beginPaging = () => {
-    if (pagingTimer.current) {
-      window.clearTimeout(pagingTimer.current);
-      pagingTimer.current = null;
-    }
-    if (pagingRef.current) return;
-    pagingRef.current = true;
-    setPaging(true);
-  };
-
-  const endPaging = () => {
-    if (pagingTimer.current) window.clearTimeout(pagingTimer.current);
-    pagingTimer.current = window.setTimeout(() => {
-      pagingRef.current = false;
-      setPaging(false);
-    }, 220);
-  };
-
-  useEffect(() => () => {
-    if (pagingTimer.current) window.clearTimeout(pagingTimer.current);
-  }, []);
-
+  /*
+    There is deliberately no paging flag any more. Driving one meant a state
+    update at the exact moment a finger started moving, and it used to swap the
+    dock and App Library materials for flat fills, so the home screen changed
+    colour mid-swipe. The swipe is now a pure transform on the track.
+  */
   const dockApps = APPS_REGISTRY.filter((app) => app.dock);
 
   const commitPage = (next: number, animateIt = true) => {
@@ -237,7 +211,6 @@ export const HomeScreen: React.FC = () => {
       if (Math.abs(dx) > 8 && Math.abs(dx) >= Math.abs(dy)) {
         drag.axis = 'x';
         clearEmptyPress(drag);
-        beginPaging();
         // Take the pointer now that this is definitively a page swipe, so
         // lifting outside the pager still delivers pointerup and the page
         // settles instead of freezing mid-slide.
@@ -299,13 +272,11 @@ export const HomeScreen: React.FC = () => {
       else if (moved < -width * 0.3) next += 1;
       else if (moved > width * 0.3) next -= 1;
       commitPage(next);
-      endPaging();
     } else if (drag.axis === 'y') {
       const pulled = e.clientY - drag.startY;
       animate(pullY, 0, IOS_SPRING_FAST);
       if (pulled > 64) openSpotlightFromPull();
     }
-    endPaging();
   };
 
   const openFolderById = (id: string) => setActiveFolderId(id);
@@ -320,7 +291,6 @@ export const HomeScreen: React.FC = () => {
         e.preventDefault();
         toggleHomeEditing(!isHomeEditing);
       }}
-      data-paging={paging ? 'true' : undefined}
       className="ios-wallpaper-text iphone-home-screen relative flex-1 min-h-0 w-full flex flex-col select-none overflow-hidden"
     >
       <h1 className="sr-only">Abinash Swain, AI/ML Portfolio</h1>
@@ -433,9 +403,7 @@ export const HomeScreen: React.FC = () => {
               // The pager already ends above the dots and dock, so the pill
               // hugs the pager's own bottom edge like iOS 18.
               bottom: '2px',
-              boxShadow: '0 2px 8px rgba(0,0,0,0.18)',
-              backdropFilter: paging ? 'none' : undefined,
-              WebkitBackdropFilter: paging ? 'none' : undefined
+              boxShadow: '0 2px 8px rgba(0,0,0,0.18)'
             }}
             aria-label="Search portfolio"
           >
@@ -482,10 +450,7 @@ export const HomeScreen: React.FC = () => {
         style={{
           bottom: 'var(--ios-dock-bottom)',
           height: 'var(--ios-dock-height)',
-          borderRadius: 'var(--ios-dock-radius)',
-          backdropFilter: paging ? 'none' : undefined,
-          WebkitBackdropFilter: paging ? 'none' : undefined,
-          backgroundColor: paging ? 'rgba(255,255,255,0.28)' : undefined
+          borderRadius: 'var(--ios-dock-radius)'
         }}
       >
         {dockApps.map((app) => (

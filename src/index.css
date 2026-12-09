@@ -3360,22 +3360,11 @@ a:hover .swash__initial {
 
 /* ---------------------------------------------------------------------------
    iOS home paging
-   While a page swipe is in flight the dock, the search pill and the App
-   Library drop their live backdrop blur. Re-sampling a 20–36px blur every
-   frame over a sliding wallpaper is the single most expensive thing in the
-   gesture; a flat translucent fill looks the same at speed and keeps the
-   swipe compositor-only.
+   The dock, the search pill and the App Library keep their real material for
+   the whole swipe. The previous rules dropped the backdrop blur and repainted
+   the App Library dark as soon as a swipe began, which is why the home screen
+   visibly changed colour the instant you started dragging.
    --------------------------------------------------------------------------- */
-.iphone-home-screen[data-paging='true'] .backdrop-blur-xl,
-.iphone-home-screen[data-paging='true'] .backdrop-blur-2xl,
-.iphone-home-screen[data-paging='true'] .ios-app-library {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-
-.iphone-home-screen[data-paging='true'] .ios-app-library {
-  background: rgba(10, 10, 14, 0.72) !important;
-}
 
 .ios-home-parallax-layer {
   will-change: transform;
